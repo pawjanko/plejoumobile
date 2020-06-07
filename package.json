@@ -1,6 +1,11 @@
 {
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
+    "before-commit": "npm run typescript-lint && npm run fix-syntax",
+    "static-check": "npm run typescript-lint && npm run verify-syntax",
+    "typescript-lint": "npx tsc",
+    "fix-syntax": "npx prettier@2.0.5 . --write --ignore-path .gitignore",
+    "verify-syntax": "npx prettier@2.0.5 . --check --ignore-path .gitignore",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
@@ -19,10 +24,11 @@
     "react-native-web": "^0.11.7"
   },
   "devDependencies": {
+    "@babel/core": "^7.0.0",
     "@types/react": "^16.9.11",
     "@types/react-native": "^0.60.22",
-    "@babel/core": "^7.0.0",
     "babel-preset-expo": "^8.1.0",
+    "prettier": "2.0.5",
     "typescript": "^3.8.3"
   },
   "private": true

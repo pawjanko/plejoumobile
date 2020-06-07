@@ -15,24 +15,23 @@
 //     backgroundColor: '#fff',
 //     alignItems: 'center',
 //     justifyContent: 'center',
-//   }, 
+//   },
 // });
 
-
-import React from 'react';
-import * as eva from '@eva-design/eva';
-import {ApplicationProvider, Button, Layout, Text} from '@ui-kitten/components';
+import React from "react";
+import * as eva from "@eva-design/eva";
+import { ApplicationProvider, Button, Layout } from "@ui-kitten/components";
 
 const HomeScreen = () => (
-    <Layout style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-        <Layout style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <Button>HOME</Button>
-        </Layout>
+  <Layout style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+    <Layout style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <Button>HOME</Button>
     </Layout>
+  </Layout>
 );
 
 export default () => (
-    <ApplicationProvider {...eva} theme={eva.light}>
-      <HomeScreen />
-    </ApplicationProvider>
+  <ApplicationProvider {...eva} theme={eva.light}>
+    <HomeScreen />
+  </ApplicationProvider>
 );
