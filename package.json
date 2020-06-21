@@ -1,16 +1,31 @@
 {
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "before-commit": "npm run typescript-lint && npm run fix-syntax",
+    "before-commit": "npm run typescript-lint && npm run fix-syntax && npm run test",
     "static-check": "npm run typescript-lint && npm run verify-syntax",
     "typescript-lint": "npx tsc",
     "fix-syntax": "npx prettier@2.0.5 . --write --ignore-path .gitignore",
     "verify-syntax": "npx prettier@2.0.5 . --check --ignore-path .gitignore",
+    "coverage": "jest --coverage=true",
+    "test": "jest",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "transformIgnorePatterns": [
+      "node_modules/(?!(jest-)?react-native|react-clone-referenced-element|@react-native-community|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|@sentry/.*|@ui-kitten/.*)"
+    ],
+    "collectCoverageFrom": [
+      "**/*.{ts,tsx}",
+      "!**/coverage/**",
+      "!**/node_modules/**",
+      "!**/babel.config.js",
+      "!**/jest.setup.js"
+    ]
   },
   "dependencies": {
     "@eva-design/eva": "latest",
@@ -28,7 +43,11 @@
     "@types/react": "^16.9.11",
     "@types/react-native": "^0.60.22",
     "babel-preset-expo": "^8.1.0",
+    "jest-expo": "^37.0.0",
+    "@types/jest": "^26.0.0",
     "prettier": "2.0.5",
+    "react-test-renderer": "^16.13.1",
+    "@types/react-test-renderer": "^16.9.2",
     "typescript": "^3.8.3"
   },
   "private": true
