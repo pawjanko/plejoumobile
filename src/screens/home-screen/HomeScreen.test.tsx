@@ -4,10 +4,21 @@ import * as eva from "@eva-design/eva";
 import { ApplicationProvider } from "@ui-kitten/components";
 import { HomeScreen } from "./HomeScreen";
 
+const createTestProps = (props: Object) => ({
+  navigation: {
+    navigate: jest.fn(),
+  },
+  ...props,
+});
+
 describe("HomeScreen tests", () => {
+  let props: any;
+  beforeEach(() => {
+    props = createTestProps({});
+  });
   let uut = (
     <ApplicationProvider {...eva} theme={eva.light}>
-      <HomeScreen buttonName="HOME" />
+      <HomeScreen {...props} />
     </ApplicationProvider>
   );
   it("Should have 1 child", () => {
