@@ -9,7 +9,7 @@ import {
   useStyleSheet,
 } from "@ui-kitten/components";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { keyboardAvoidingViewDefaultProps } from "../../../components/shared/KeyboardAvoidingView";
+import { keyboardAvoidingViewDefaultProps } from "../../../components/ui/KeyboardAvoidingView";
 
 import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
