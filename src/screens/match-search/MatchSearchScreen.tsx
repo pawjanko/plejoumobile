@@ -8,6 +8,10 @@ import { TouchableButton } from "../../components/ui/TouchableButton";
 import { Input } from "../../components/ui/Input";
 import { MatchCard } from "../../components/match/MatchCard";
 import { Location } from "../../model/match/Location";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "../../../App";
+import { SortingOption } from "../../model/match/SortingOption";
+import { sortMatches } from "../../store/actions/matches";
 
 type MatchSearchScreenNavigationProp = StackNavigationProp<
   MatchStackParamList,
@@ -19,7 +23,8 @@ type Props = {
 };
 
 export const MatchSearchScreen = ({ navigation }: Props) => {
-  const matches: Match[] = require("../../data/matches.json");
+  const matches = useSelector((state: RootState) => state.matches.matches);
+  const dispatch = useDispatch();
 
   //TODO default value should be set with usage of user's localization
   const [location, setLocation] = useState<Location>({
@@ -27,11 +32,15 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
     streetNumber: "123",
     city: "Breslau",
   });
-  //TODO only one of them can be active at the time
-  const [sortByDistance, setSortByDistance] = useState<boolean>(true);
-  const [sortByParticipants, setSortByParticipants] = useState<boolean>(false);
-  const [sortByFree, setSortByFree] = useState<boolean>(false);
-  const [sortByDate, setSortByDate] = useState<boolean>(false);
+
+  const [sortingOption, setSortingOption] = useState<SortingOption>(
+    SortingOption.DISTANCE
+  );
+
+  const sortByHandler = (sortingOption: SortingOption) => {
+    setSortingOption(sortingOption);
+    dispatch(sortMatches(sortingOption));
+  };
 
   const pressItemHandler = (match: Match) => {
     navigation.navigate("Match", {
@@ -63,23 +72,23 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
       <View style={styles.sortContainer}>
         <TouchableButton
           title={"Najblizsze"}
-          onPress={() => setSortByDistance(!sortByDistance)}
-          sortBy={sortByDistance}
+          onPress={() => sortByHandler(SortingOption.DISTANCE)}
+          sortBy={SortingOption.DISTANCE === sortingOption}
         />
         <TouchableButton
           title={"Max graczy"}
-          onPress={() => setSortByParticipants(!sortByParticipants)}
-          sortBy={sortByParticipants}
+          onPress={() => sortByHandler(SortingOption.PARTICIPANTS)}
+          sortBy={SortingOption.PARTICIPANTS === sortingOption}
         />
         <TouchableButton
           title={"Free"}
-          onPress={() => setSortByFree(!sortByFree)}
-          sortBy={sortByFree}
+          onPress={() => sortByHandler(SortingOption.FREE)}
+          sortBy={SortingOption.FREE === sortingOption}
         />
         <TouchableButton
           title={"Najnowsze"}
-          onPress={() => setSortByDate(!sortByDate)}
-          sortBy={sortByDate}
+          onPress={() => sortByHandler(SortingOption.DATE)}
+          sortBy={SortingOption.DATE === sortingOption}
         />
       </View>
       <View style={styles.listContainer}>
