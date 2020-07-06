@@ -13,6 +13,15 @@ import { keyboardAvoidingViewDefaultProps } from "../../../components/ui/Keyboar
 
 import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
+import {
+  isValueEmpty,
+  validateEmail,
+  validateName,
+  validatePassword,
+  validateTermsAccepted,
+} from "../../../services/validation/Validation";
+import { EMPTY_MESSAGE } from "../../../services/validation/ValidationMessages";
+import { Email, Name, Password, TermsAccepted } from "./RegisterInputTypes";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
   StackParamList,
@@ -26,23 +35,117 @@ type RegisterScreenProps = {
 export const RegisterScreen = (
   props: RegisterScreenProps
 ): React.ReactElement => {
-  const [name, setName] = useState<string>();
-  const [email, setEmail] = useState<string>();
-  const [password, setPassword] = useState<string>();
-  const [termsAccepted, setTermsAccepted] = useState<boolean>(false);
+  const [name, setName] = useState<Name>({
+    value: "",
+    correct: true,
+    errorMessage: EMPTY_MESSAGE,
+  });
+  const [email, setEmail] = useState<Email>({
+    value: "",
+    correct: true,
+    errorMessage: EMPTY_MESSAGE,
+  });
+  const [password, setPassword] = useState<Password>({
+    value: "",
+    correct: true,
+    errorMessage: EMPTY_MESSAGE,
+  });
+  const [termsAccepted, setTermsAccepted] = useState<TermsAccepted>({
+    value: false,
+    correct: true,
+    errorMessage: EMPTY_MESSAGE,
+  });
 
   const styles = useStyleSheet(themedStyles);
 
   const termsText: string = "Tworząc konto akceptujesz nasz regulamin";
 
-  const onRegisterButtonPress = (): void => {
-    console.log(name);
-    console.log(email);
-    console.log(password);
-    console.log(termsAccepted);
+  function checkEmail(email: Email) {
+    try {
+      validateEmail(email.value);
+      setEmail({
+        ...email,
+        correct: true,
+      });
+    } catch (err) {
+      setEmail({
+        ...email,
+        correct: false,
+        errorMessage: err.errorMessage,
+      });
+    }
+  }
+
+  function checkName(name: Name) {
+    try {
+      validateName(name.value);
+      setName({
+        ...name,
+        correct: true,
+      });
+    } catch (err) {
+      setName({
+        ...name,
+        correct: false,
+        errorMessage: err.errorMessage,
+      });
+    }
+  }
+
+  function checkPassword(password: Password) {
+    try {
+      validatePassword(password.value);
+      setPassword({
+        ...password,
+        correct: true,
+      });
+    } catch (err) {
+      setPassword({
+        ...password,
+        correct: false,
+        errorMessage: err.errorMessage,
+      });
+    }
+  }
+
+  function checkTermsAccepted(termsAccepted: TermsAccepted) {
+    try {
+      validateTermsAccepted(termsAccepted.value);
+      setTermsAccepted({
+        ...termsAccepted,
+        correct: true,
+      });
+    } catch (err) {
+      setTermsAccepted({
+        ...termsAccepted,
+        correct: false,
+        errorMessage: err.errorMessage,
+      });
+    }
+  }
+
+  const onRegisterButtonPressHandler = () => {
+    checkEmail(email);
+    checkName(name);
+    checkPassword(password);
+    checkTermsAccepted(termsAccepted);
+
+    if (
+      email.correct &&
+      !isValueEmpty(email.value) &&
+      name.correct &&
+      !isValueEmpty(name.value) &&
+      password.correct &&
+      !isValueEmpty(password.value) &&
+      termsAccepted.correct &&
+      termsAccepted.value
+    ) {
+      // TODO go to match screen?
+      props.navigation.navigate("Login");
+    }
   };
 
-  function onLoginTap() {
+  function onLoginPressHandler() {
     props.navigation.navigate("Login");
   }
 
@@ -58,43 +161,74 @@ export const RegisterScreen = (
         <Input
           label="Imię i nazwisko"
           placeholder="Wpisz swoje imię i nazwisko"
-          value={name}
-          onChangeText={setName}
+          value={name.value}
+          caption={name.correct ? undefined : name.errorMessage}
+          status={name.correct ? undefined : "danger"}
+          onChangeText={(text) =>
+            setName({ ...name, correct: true, value: text })
+          }
+          onEndEditing={() => checkName(name)}
         />
         <Input
           label="Email"
           placeholder="Wpisz swój email"
           style={styles.formInput}
-          value={email}
-          onChangeText={setEmail}
+          value={email.value}
+          caption={email.correct ? undefined : email.errorMessage}
+          status={email.correct ? undefined : "danger"}
+          onChangeText={(text: string) =>
+            setEmail({ ...email, correct: true, value: text.trim() })
+          }
+          onEndEditing={() => checkEmail(email)}
         />
         <Input
           label="Hasło"
           placeholder="Wpisz swoje hasło"
           style={styles.formInput}
           secureTextEntry={true}
-          value={password}
-          onChangeText={setPassword}
+          value={password.value}
+          caption={password.correct ? undefined : password.errorMessage}
+          status={password.correct ? undefined : "danger"}
+          onChangeText={(text) =>
+            setPassword({ ...password, correct: true, value: text })
+          }
+          onEndEditing={() => checkPassword(password)}
         />
         <CheckBox
           style={styles.termsCheckBox}
-          checked={termsAccepted}
-          onChange={(checked: boolean) => setTermsAccepted(checked)}
+          checked={termsAccepted.value}
+          status={termsAccepted.correct ? undefined : "danger"}
+          onChange={(checked: boolean) =>
+            setTermsAccepted({
+              ...termsAccepted,
+              correct: checked,
+              value: checked,
+            })
+          }
         >
           {termsText}
         </CheckBox>
+        {termsAccepted.correct ? undefined : (
+          <Text
+            style={styles.termsValidationError}
+            category="p2"
+            status="danger"
+          >
+            {termsAccepted.errorMessage}
+          </Text>
+        )}
       </View>
       <Button
         style={styles.registerButton}
         size="medium"
-        onPress={onRegisterButtonPress}
+        onPress={onRegisterButtonPressHandler}
       >
         Zarejestruj się
       </Button>
       <View style={styles.loginContainer}>
         <Text>
           <Text>Masz już konto? </Text>
-          <Text style={styles.boldText} onPress={() => onLoginTap()}>
+          <Text style={styles.boldText} onPress={() => onLoginPressHandler()}>
             Zaloguj się!
           </Text>
         </Text>
@@ -131,6 +265,9 @@ const themedStyles = StyleService.create({
   },
   termsCheckBox: {
     marginTop: 20,
+  },
+  termsValidationError: {
+    marginTop: 5,
   },
   loginContainer: {
     flex: 1,

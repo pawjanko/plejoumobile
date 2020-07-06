@@ -1,0 +1,863 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Should  render correctly 1`] = `
+<View
+  style={
+    Object {
+      "flex": 1,
+    }
+  }
+>
+  <RCTScrollView
+    alwaysBounceHorizontal={false}
+    alwaysBounceVertical={false}
+    automaticallyAdjustContentInsets={false}
+    bounces={false}
+    bouncesZoom={false}
+    contentContainerStyle={
+      Object {
+        "flexGrow": 1,
+      }
+    }
+    contentInset={
+      Object {
+        "bottom": 0,
+      }
+    }
+    enableAutomaticScroll={true}
+    enableOnAndroid={false}
+    enableResetScrollToCoords={true}
+    extraHeight={75}
+    extraScrollHeight={0}
+    getScrollResponder={[Function]}
+    handleOnScroll={[Function]}
+    keyboardDismissMode="interactive"
+    keyboardOpeningTime={250}
+    keyboardSpace={0}
+    onScroll={[Function]}
+    resetKeyboardSpace={[Function]}
+    scrollEventThrottle={1}
+    scrollForExtraHeightOnAndroid={[Function]}
+    scrollIntoView={[Function]}
+    scrollToEnd={[Function]}
+    scrollToFocusedInput={[Function]}
+    scrollToPosition={[Function]}
+    showsVerticalScrollIndicator={true}
+    style={
+      Object {
+        "flex": 1,
+      }
+    }
+    update={[Function]}
+    viewIsInsideTabBar={false}
+  >
+    <View>
+      <View
+        style={
+          Object {
+            "minHeight": 160,
+            "paddingBottom": 1,
+            "paddingHorizontal": 16,
+            "paddingTop": 50,
+          }
+        }
+      >
+        <Text
+          appearance="default"
+          category="h5"
+          style={
+            Array [
+              Object {
+                "color": "#222B45",
+                "fontFamily": "System",
+                "fontSize": 22,
+                "fontWeight": "800",
+              },
+              undefined,
+            ]
+          }
+        >
+          Ligazo
+        </Text>
+      </View>
+      <View
+        style={
+          Object {
+            "paddingBottom": 5,
+            "paddingHorizontal": 16,
+          }
+        }
+      >
+        <Text
+          appearance="default"
+          category="h2"
+          style={
+            Array [
+              Object {
+                "color": "#222B45",
+                "fontFamily": "System",
+                "fontSize": 32,
+                "fontWeight": "800",
+              },
+              undefined,
+            ]
+          }
+        >
+          Zarejestruj się
+        </Text>
+      </View>
+      <View
+        style={
+          Object {
+            "marginTop": 48,
+            "paddingHorizontal": 16,
+          }
+        }
+      >
+        <View
+          style={Object {}}
+        >
+          <Text
+            appearance="default"
+            category="p1"
+            style={
+              Array [
+                Object {
+                  "color": "#222B45",
+                  "fontFamily": "System",
+                  "fontSize": 15,
+                  "fontWeight": "400",
+                },
+                Array [
+                  Object {
+                    "color": "#8F9BB3",
+                    "fontFamily": "System",
+                    "fontSize": 12,
+                    "fontWeight": "800",
+                    "marginBottom": 4,
+                  },
+                  Object {
+                    "textAlign": "left",
+                  },
+                ],
+              ]
+            }
+          >
+            Imię i nazwisko
+          </Text>
+          <View
+            style={
+              Array [
+                Object {
+                  "backgroundColor": "#F7F9FC",
+                  "borderColor": "#E4E9F2",
+                  "borderRadius": 4,
+                  "borderWidth": 1,
+                  "minHeight": 40,
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 7,
+                },
+                Object {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+              ]
+            }
+          >
+            <TextInput
+              allowFontScaling={true}
+              appearance="default"
+              editable={true}
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              onEndEditing={[Function]}
+              onFocus={[Function]}
+              onMouseEnter={[Function]}
+              onMouseLeave={[Function]}
+              placeholder="Wpisz swoje imię i nazwisko"
+              placeholderTextColor="#8F9BB3"
+              rejectResponderTermination={true}
+              size="medium"
+              style={
+                Array [
+                  Object {
+                    "color": "#222B45",
+                    "fontFamily": "System",
+                    "fontSize": 15,
+                    "fontWeight": "normal",
+                    "marginHorizontal": 8,
+                  },
+                  Object {
+                    "flexBasis": "auto",
+                    "flexGrow": 1,
+                    "flexShrink": 1,
+                  },
+                  null,
+                  undefined,
+                ]
+              }
+              underlineColorAndroid="transparent"
+              value=""
+            />
+          </View>
+          <View
+            style={
+              Array [
+                Object {
+                  "marginTop": 4,
+                },
+                Object {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          style={
+            Object {
+              "marginTop": 16,
+            }
+          }
+        >
+          <Text
+            appearance="default"
+            category="p1"
+            style={
+              Array [
+                Object {
+                  "color": "#222B45",
+                  "fontFamily": "System",
+                  "fontSize": 15,
+                  "fontWeight": "400",
+                },
+                Array [
+                  Object {
+                    "color": "#8F9BB3",
+                    "fontFamily": "System",
+                    "fontSize": 12,
+                    "fontWeight": "800",
+                    "marginBottom": 4,
+                  },
+                  Object {
+                    "textAlign": "left",
+                  },
+                ],
+              ]
+            }
+          >
+            Email
+          </Text>
+          <View
+            style={
+              Array [
+                Object {
+                  "backgroundColor": "#F7F9FC",
+                  "borderColor": "#E4E9F2",
+                  "borderRadius": 4,
+                  "borderWidth": 1,
+                  "minHeight": 40,
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 7,
+                },
+                Object {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+              ]
+            }
+          >
+            <TextInput
+              allowFontScaling={true}
+              appearance="default"
+              editable={true}
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              onEndEditing={[Function]}
+              onFocus={[Function]}
+              onMouseEnter={[Function]}
+              onMouseLeave={[Function]}
+              placeholder="Wpisz swój email"
+              placeholderTextColor="#8F9BB3"
+              rejectResponderTermination={true}
+              size="medium"
+              style={
+                Array [
+                  Object {
+                    "color": "#222B45",
+                    "fontFamily": "System",
+                    "fontSize": 15,
+                    "fontWeight": "normal",
+                    "marginHorizontal": 8,
+                  },
+                  Object {
+                    "flexBasis": "auto",
+                    "flexGrow": 1,
+                    "flexShrink": 1,
+                  },
+                  null,
+                  undefined,
+                ]
+              }
+              underlineColorAndroid="transparent"
+              value=""
+            />
+          </View>
+          <View
+            style={
+              Array [
+                Object {
+                  "marginTop": 4,
+                },
+                Object {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          style={
+            Object {
+              "marginTop": 16,
+            }
+          }
+        >
+          <Text
+            appearance="default"
+            category="p1"
+            style={
+              Array [
+                Object {
+                  "color": "#222B45",
+                  "fontFamily": "System",
+                  "fontSize": 15,
+                  "fontWeight": "400",
+                },
+                Array [
+                  Object {
+                    "color": "#8F9BB3",
+                    "fontFamily": "System",
+                    "fontSize": 12,
+                    "fontWeight": "800",
+                    "marginBottom": 4,
+                  },
+                  Object {
+                    "textAlign": "left",
+                  },
+                ],
+              ]
+            }
+          >
+            Hasło
+          </Text>
+          <View
+            style={
+              Array [
+                Object {
+                  "backgroundColor": "#F7F9FC",
+                  "borderColor": "#E4E9F2",
+                  "borderRadius": 4,
+                  "borderWidth": 1,
+                  "minHeight": 40,
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 7,
+                },
+                Object {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+              ]
+            }
+          >
+            <TextInput
+              allowFontScaling={true}
+              appearance="default"
+              editable={true}
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              onEndEditing={[Function]}
+              onFocus={[Function]}
+              onMouseEnter={[Function]}
+              onMouseLeave={[Function]}
+              placeholder="Wpisz swoje hasło"
+              placeholderTextColor="#8F9BB3"
+              rejectResponderTermination={true}
+              secureTextEntry={true}
+              size="medium"
+              style={
+                Array [
+                  Object {
+                    "color": "#222B45",
+                    "fontFamily": "System",
+                    "fontSize": 15,
+                    "fontWeight": "normal",
+                    "marginHorizontal": 8,
+                  },
+                  Object {
+                    "flexBasis": "auto",
+                    "flexGrow": 1,
+                    "flexShrink": 1,
+                  },
+                  null,
+                  undefined,
+                ]
+              }
+              underlineColorAndroid="transparent"
+              value=""
+            />
+          </View>
+          <View
+            style={
+              Array [
+                Object {
+                  "marginTop": 4,
+                },
+                Object {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          accessible={true}
+          focusable={true}
+          isTVSelectable={true}
+          onClick={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            Object {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "marginTop": 20,
+              "opacity": 1,
+            }
+          }
+        >
+          <View
+            style={
+              Object {
+                "alignItems": "center",
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              style={
+                Array [
+                  Object {
+                    "backgroundColor": "transparent",
+                    "borderRadius": 6,
+                    "height": 32,
+                    "width": 32,
+                  },
+                  Object {
+                    "position": "absolute",
+                  },
+                ]
+              }
+            />
+            <View
+              style={
+                Array [
+                  Object {
+                    "backgroundColor": "rgba(143, 155, 179, 0.08)",
+                    "borderColor": "#8F9BB3",
+                    "borderRadius": 3,
+                    "borderWidth": 1,
+                    "height": 20,
+                    "width": 20,
+                  },
+                  Object {
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                  },
+                ]
+              }
+            >
+              <RNSVGSvgView
+                align="xMidYMid"
+                bbHeight={12}
+                bbWidth={12}
+                fill="transparent"
+                focusable={false}
+                height={12}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                stroke="transparent"
+                strokeWidth={3}
+                style={
+                  Array [
+                    Object {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    undefined,
+                    Object {
+                      "opacity": 1,
+                    },
+                    Object {
+                      "flex": 0,
+                      "height": 12,
+                      "width": 12,
+                    },
+                  ]
+                }
+                vbHeight={24}
+                vbWidth={24}
+                width={12}
+              >
+                <RNSVGGroup
+                  fill={0}
+                  fillOpacity={1}
+                  fillRule={1}
+                  font={Object {}}
+                  matrix={
+                    Array [
+                      1,
+                      0,
+                      0,
+                      1,
+                      0,
+                      0,
+                    ]
+                  }
+                  opacity={1}
+                  originX={0}
+                  originY={0}
+                  propList={
+                    Array [
+                      "fill",
+                      "stroke",
+                      "strokeWidth",
+                    ]
+                  }
+                  rotation={0}
+                  scaleX={1}
+                  scaleY={1}
+                  skewX={0}
+                  skewY={0}
+                  stroke={0}
+                  strokeDasharray={null}
+                  strokeDashoffset={null}
+                  strokeLinecap={0}
+                  strokeLinejoin={0}
+                  strokeMiterlimit={4}
+                  strokeOpacity={1}
+                  strokeWidth={3}
+                  vectorEffect={0}
+                  x={0}
+                  y={0}
+                >
+                  <RNSVGGroup
+                    fill={4278190080}
+                    fillOpacity={1}
+                    fillRule={1}
+                    font={Object {}}
+                    matrix={
+                      Array [
+                        1,
+                        0,
+                        0,
+                        1,
+                        0,
+                        0,
+                      ]
+                    }
+                    opacity={1}
+                    originX={0}
+                    originY={0}
+                    propList={Array []}
+                    rotation={0}
+                    scaleX={1}
+                    scaleY={1}
+                    skewX={0}
+                    skewY={0}
+                    stroke={null}
+                    strokeDasharray={null}
+                    strokeDashoffset={null}
+                    strokeLinecap={0}
+                    strokeLinejoin={0}
+                    strokeMiterlimit={4}
+                    strokeOpacity={1}
+                    strokeWidth={1}
+                    vectorEffect={0}
+                    x={0}
+                    y={0}
+                  >
+                    <RNSVGGroup
+                      fill={4278190080}
+                      fillOpacity={1}
+                      fillRule={1}
+                      font={Object {}}
+                      matrix={
+                        Array [
+                          1,
+                          0,
+                          0,
+                          1,
+                          0,
+                          0,
+                        ]
+                      }
+                      opacity={1}
+                      originX={0}
+                      originY={0}
+                      propList={Array []}
+                      rotation={0}
+                      scaleX={1}
+                      scaleY={1}
+                      skewX={0}
+                      skewY={0}
+                      stroke={null}
+                      strokeDasharray={null}
+                      strokeDashoffset={null}
+                      strokeLinecap={0}
+                      strokeLinejoin={0}
+                      strokeMiterlimit={4}
+                      strokeOpacity={1}
+                      strokeWidth={1}
+                      vectorEffect={0}
+                      x={0}
+                      y={0}
+                    >
+                      <RNSVGRect
+                        fill={4278190080}
+                        fillOpacity={1}
+                        fillRule={1}
+                        height="24"
+                        matrix={
+                          Array [
+                            1,
+                            0,
+                            0,
+                            1,
+                            0,
+                            0,
+                          ]
+                        }
+                        opacity={0}
+                        originX={0}
+                        originY={0}
+                        propList={Array []}
+                        rotation={0}
+                        scaleX={1}
+                        scaleY={1}
+                        skewX={0}
+                        skewY={0}
+                        stroke={null}
+                        strokeDasharray={null}
+                        strokeDashoffset={null}
+                        strokeLinecap={0}
+                        strokeLinejoin={0}
+                        strokeMiterlimit={4}
+                        strokeOpacity={1}
+                        strokeWidth={1}
+                        vectorEffect={0}
+                        width="24"
+                        x={0}
+                        y={0}
+                      />
+                      <RNSVGPath
+                        d="M9.86 18a1 1 0 0 1-.73-.32l-4.86-5.17a1 1 0 1 1 1.46-1.37l4.12 4.39 8.41-9.2a1 1 0 1 1 1.48 1.34l-9.14 10a1 1 0 0 1-.73.33z"
+                        fill={4278190080}
+                        fillOpacity={1}
+                        fillRule={1}
+                        matrix={
+                          Array [
+                            1,
+                            0,
+                            0,
+                            1,
+                            0,
+                            0,
+                          ]
+                        }
+                        opacity={1}
+                        originX={0}
+                        originY={0}
+                        propList={Array []}
+                        rotation={0}
+                        scaleX={1}
+                        scaleY={1}
+                        skewX={0}
+                        skewY={0}
+                        stroke={null}
+                        strokeDasharray={null}
+                        strokeDashoffset={null}
+                        strokeLinecap={0}
+                        strokeLinejoin={0}
+                        strokeMiterlimit={4}
+                        strokeOpacity={1}
+                        strokeWidth={1}
+                        vectorEffect={0}
+                        x={0}
+                        y={0}
+                      />
+                    </RNSVGGroup>
+                  </RNSVGGroup>
+                </RNSVGGroup>
+              </RNSVGSvgView>
+            </View>
+          </View>
+          <Text
+            appearance="default"
+            category="p1"
+            style={
+              Array [
+                Object {
+                  "color": "#222B45",
+                  "fontFamily": "System",
+                  "fontSize": 15,
+                  "fontWeight": "400",
+                },
+                Object {
+                  "color": "#222B45",
+                  "fontFamily": "System",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "marginHorizontal": 12,
+                },
+              ]
+            }
+          >
+            Tworząc konto akceptujesz nasz regulamin
+          </Text>
+        </View>
+      </View>
+      <View
+        accessible={true}
+        focusable={true}
+        isTVSelectable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          Object {
+            "alignItems": "center",
+            "backgroundColor": "#3366FF",
+            "borderColor": "#3366FF",
+            "borderRadius": 4,
+            "borderWidth": 1,
+            "color": "#841584",
+            "flexDirection": "row",
+            "justifyContent": "center",
+            "marginHorizontal": 16,
+            "marginVertical": 24,
+            "minHeight": 40,
+            "minWidth": 40,
+            "opacity": 1,
+            "paddingHorizontal": 10,
+            "paddingVertical": 12,
+          }
+        }
+      >
+        <Text
+          appearance="default"
+          category="p1"
+          style={
+            Array [
+              Object {
+                "color": "#222B45",
+                "fontFamily": "System",
+                "fontSize": 15,
+                "fontWeight": "400",
+              },
+              Object {
+                "color": "#FFFFFF",
+                "fontFamily": "System",
+                "fontSize": 14,
+                "fontWeight": "bold",
+                "marginHorizontal": 10,
+              },
+            ]
+          }
+        >
+          Zarejestruj się
+        </Text>
+      </View>
+      <View
+        style={
+          Object {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "flex-end",
+            "marginBottom": 30,
+          }
+        }
+      >
+        <Text
+          appearance="default"
+          category="p1"
+          style={
+            Array [
+              Object {
+                "color": "#222B45",
+                "fontFamily": "System",
+                "fontSize": 15,
+                "fontWeight": "400",
+              },
+              undefined,
+            ]
+          }
+        >
+          <Text
+            appearance="default"
+            category="p1"
+            style={
+              Array [
+                Object {
+                  "color": "#222B45",
+                  "fontFamily": "System",
+                  "fontSize": 15,
+                  "fontWeight": "400",
+                },
+                undefined,
+              ]
+            }
+          >
+            Masz już konto? 
+          </Text>
+          <Text
+            appearance="default"
+            category="p1"
+            onPress={[Function]}
+            style={
+              Array [
+                Object {
+                  "color": "#222B45",
+                  "fontFamily": "System",
+                  "fontSize": 15,
+                  "fontWeight": "400",
+                },
+                Object {
+                  "fontWeight": "bold",
+                },
+              ]
+            }
+          >
+            Zaloguj się!
+          </Text>
+        </Text>
+      </View>
+    </View>
+  </RCTScrollView>
+</View>
+`;
