@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`LoginScreen tests Should render correctly 1`] = `
+exports[`Should  render correctly 1`] = `
 <View
   style={
     Object {
@@ -182,7 +182,6 @@ exports[`LoginScreen tests Should render correctly 1`] = `
               placeholderTextColor="#8F9BB3"
               rejectResponderTermination={true}
               size="medium"
-              status="basic"
               style={
                 Array [
                   Object {
@@ -287,7 +286,6 @@ exports[`LoginScreen tests Should render correctly 1`] = `
               rejectResponderTermination={true}
               secureTextEntry={true}
               size="medium"
-              status="basic"
               style={
                 Array [
                   Object {
@@ -323,6 +321,16 @@ exports[`LoginScreen tests Should render correctly 1`] = `
             }
           />
         </View>
+        <View
+          style={
+            Object {
+              "alignItems": "center",
+              "flex": 1,
+              "justifyContent": "flex-end",
+              "marginBottom": 30,
+            }
+          }
+        />
       </View>
       <View
         accessible={true}

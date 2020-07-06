@@ -12,6 +12,7 @@ import { keyboardAvoidingViewDefaultProps } from "../../../components/ui/Keyboar
 
 import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
+import { WRONG_EMAIL_PASSWORD } from "../../../services/validation/ValidationMessages";
 
 type LoginScreenNavigationProp = StackNavigationProp<StackParamList, "Login">;
 
@@ -22,12 +23,16 @@ type LoginScreenProps = {
 export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
   const [email, setEmail] = useState<string>();
   const [password, setPassword] = useState<string>();
+  const [loginFailed, setLoginFailed] = useState<boolean>(false);
 
   const styles = useStyleSheet(themedStyles);
 
-  const onLoginButtonPress = (): void => {
-    console.log(email);
-    console.log(password);
+  const onLoginButtonPressHandler = (): void => {
+    if (email === "Email" && password === "Password") {
+      props.navigation.navigate("Register");
+    } else {
+      setLoginFailed(true);
+    }
   };
 
   function onRegisterTap() {
@@ -48,7 +53,11 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
           placeholder="Wpisz swój email"
           style={styles.formInput}
           value={email}
-          onChangeText={setEmail}
+          status={loginFailed ? "danger" : undefined}
+          onChangeText={(text) => {
+            setEmail(text);
+            setLoginFailed(false);
+          }}
         />
         <Input
           label="Hasło"
@@ -56,13 +65,24 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
           style={styles.formInput}
           secureTextEntry={true}
           value={password}
-          onChangeText={setPassword}
+          status={loginFailed ? "danger" : undefined}
+          onChangeText={(text) => {
+            setPassword(text);
+            setLoginFailed(false);
+          }}
         />
+        <View style={styles.loginFailedContainer}>
+          {loginFailed ? (
+            <Text style={styles.loginFailed} category="p2" status="danger">
+              {WRONG_EMAIL_PASSWORD}
+            </Text>
+          ) : undefined}
+        </View>
       </View>
       <Button
         style={styles.loginButton}
         size="medium"
-        onPress={onLoginButtonPress}
+        onPress={onLoginButtonPressHandler}
       >
         Zaloguj się
       </Button>
@@ -106,11 +126,20 @@ const themedStyles = StyleService.create({
   boldText: {
     fontWeight: "bold",
   },
+  loginFailed: {
+    marginTop: 5,
+  },
   forgottenPasswordContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 50,
+  },
+  loginFailedContainer: {
+    flex: 1,
+    alignItems: "center",
+    marginBottom: 30,
+    justifyContent: "flex-end",
   },
   registerContainer: {
     flex: 1,
