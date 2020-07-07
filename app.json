@@ -21,6 +21,10 @@
     "ios": {
       "supportsTablet": true
     },
-    "description": "Where you play!"
+    "description": "Where you play!",
+    "android": {
+      "package": "com.ligazo",
+      "versionCode": 1
+    }
   }
 }
