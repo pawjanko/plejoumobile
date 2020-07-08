@@ -5,6 +5,7 @@ import {
   MatchesState,
 } from "../types/matches";
 import { SortingOption } from "../../model/match/SortingOption";
+import { createStore } from "redux";
 
 const MATCHES: Match[] = require("../../data/matches.json");
 
@@ -30,7 +31,7 @@ const compareBySortingOption = (
         new Date(secondMatch.startDate).getTime()
       );
     }
-    case SortingOption.FREE: {
+    case SortingOption.PRICE: {
       if (match.price === null) {
         return -1;
       } else if (secondMatch.price === null) {
@@ -52,7 +53,7 @@ const compareBySortingOption = (
   }
 };
 
-export default (
+const matchesReducer = (
   state = initialState,
   action: MatchesActionTypes
 ): MatchesState => {
@@ -68,3 +69,9 @@ export default (
       return state;
   }
 };
+
+export default matchesReducer;
+
+export function createMatchesStore(initialStore = initialState) {
+  return createStore(matchesReducer, initialStore);
+}

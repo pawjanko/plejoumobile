@@ -1,6 +1,6 @@
 export enum SortingOption {
   DISTANCE,
   PARTICIPANTS,
-  FREE,
+  PRICE,
   DATE,
 }

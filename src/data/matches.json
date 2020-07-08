@@ -76,7 +76,10 @@
       "street": "Przystankowa",
       "streetNumber": "32"
     },
-    "price": null,
+    "price": {
+      "amount": 5.5,
+      "currency": "PLN"
+    },
     "spots": 10,
     "level": "hard"
   },
@@ -94,10 +97,7 @@
       "street": "Marcepanowa",
       "streetNumber": "12"
     },
-    "price": {
-      "amount": 5.5,
-      "currency": "PLN"
-    },
+    "price": null,
     "spots": 1,
     "level": "medium"
   }

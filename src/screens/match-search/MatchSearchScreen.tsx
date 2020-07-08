@@ -67,6 +67,7 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
               city: location.city,
             })
           }
+          placeholder="Enter location"
         />
       </View>
       <View style={styles.sortContainer}>
@@ -81,9 +82,9 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
           sortBy={SortingOption.PARTICIPANTS === sortingOption}
         />
         <TouchableButton
-          title={"Free"}
-          onPress={() => sortByHandler(SortingOption.FREE)}
-          sortBy={SortingOption.FREE === sortingOption}
+          title={"Cena"}
+          onPress={() => sortByHandler(SortingOption.PRICE)}
+          sortBy={SortingOption.PRICE === sortingOption}
         />
         <TouchableButton
           title={"Najnowsze"}

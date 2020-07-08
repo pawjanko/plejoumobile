@@ -3,16 +3,16 @@ import { StyleSheet, Text, View } from "react-native";
 import { MatchStackParamList } from "../../navigations/MainNavigator";
 import { RouteProp } from "@react-navigation/native";
 
-type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Match">;
+export type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Match">;
 
-type Props = {
+export type Props = {
   route: MatchScreenRouteProp;
 };
 
 export const MatchScreen = ({ route }: Props) => {
   return (
     <View style={styles.container}>
-      <Text>{route.params.textToDisplay}</Text>
+      <Text>Address {route.params.textToDisplay}</Text>
     </View>
   );
 };
