@@ -18,12 +18,13 @@
       "fallbackToCacheTimeout": 0
     },
     "assetBundlePatterns": ["**/*"],
-    "ios": {
-      "supportsTablet": true
-    },
     "description": "Where you play!",
+    "ios": {
+      "bundleIdentifier": "com.ligazo.ligazomobile",
+      "buildNumber": "1.0.0"
+    },
     "android": {
-      "package": "com.ligazo",
+      "package": "com.ligazo.ligazomobile",
       "versionCode": 1
     }
   }
