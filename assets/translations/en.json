@@ -1,0 +1,33 @@
+{
+  "register": {
+    "header": "Sign up",
+    "firstLastName": "Name and surname",
+    "namePlaceholder": "Enter your name and surname",
+    "terms": "During account creation you are accepting our regulations",
+    "alreadyRegisterd": "Already registered?",
+    "login": "Sign in!"
+  },
+  "login": {
+    "header": "Sign in",
+    "forgotPassword": "Forgot your password?",
+    "notRegistered": "No account yet",
+    "register": "Sign up!"
+  },
+  "auth": {
+    "mail": "Email",
+    "mailPlaceholder": "Enter your email",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password"
+  },
+  "matchSearch": {
+    "sort": {
+      "distance": "Nearest",
+      "price": "Price",
+      "participants": "Max players",
+      "latest": "Latest"
+    }
+  },
+  "matchCard": {
+    "level": "Level"
+  }
+}

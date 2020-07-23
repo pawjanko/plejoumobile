@@ -22,6 +22,7 @@ import {
 } from "../../../services/validation/Validation";
 import { EMPTY_MESSAGE } from "../../../services/validation/ValidationMessages";
 import { Email, Name, Password, TermsAccepted } from "./RegisterInputTypes";
+import { translate } from "../../../services/translation/Translate";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
   StackParamList,
@@ -57,8 +58,6 @@ export const RegisterScreen = (
   });
 
   const styles = useStyleSheet(themedStyles);
-
-  const termsText: string = "Tworząc konto akceptujesz nasz regulamin";
 
   function checkEmail(email: Email) {
     try {
@@ -155,12 +154,12 @@ export const RegisterScreen = (
         <Text category="h5">Ligazo</Text>
       </View>
       <View style={styles.registerLabelContainer}>
-        <Text category="h2">Zarejestruj się</Text>
+        <Text category="h2">{translate("translation:register:header")}</Text>
       </View>
       <View style={styles.formsContainer}>
         <Input
-          label="Imię i nazwisko"
-          placeholder="Wpisz swoje imię i nazwisko"
+          label={translate("translation:register:firstLastName")}
+          placeholder={translate("translation:register:namePlaceholder")}
           value={name.value}
           caption={name.correct ? undefined : name.errorMessage}
           status={name.correct ? undefined : "danger"}
@@ -170,8 +169,8 @@ export const RegisterScreen = (
           onEndEditing={() => checkName(name)}
         />
         <Input
-          label="Email"
-          placeholder="Wpisz swój email"
+          label={translate("translation:auth:mail")}
+          placeholder={translate("translation:auth:mailPlaceholder")}
           style={styles.formInput}
           value={email.value}
           caption={email.correct ? undefined : email.errorMessage}
@@ -182,8 +181,8 @@ export const RegisterScreen = (
           onEndEditing={() => checkEmail(email)}
         />
         <Input
-          label="Hasło"
-          placeholder="Wpisz swoje hasło"
+          label={translate("translation:auth:password")}
+          placeholder={translate("translation:auth:passwordPlaceholder")}
           style={styles.formInput}
           secureTextEntry={true}
           value={password.value}
@@ -206,7 +205,7 @@ export const RegisterScreen = (
             })
           }
         >
-          {termsText}
+          {translate("translation:register:terms")}
         </CheckBox>
         {termsAccepted.correct ? undefined : (
           <Text
@@ -223,13 +222,13 @@ export const RegisterScreen = (
         size="medium"
         onPress={onRegisterButtonPressHandler}
       >
-        Zarejestruj się
+        {translate("translation:register:header")}
       </Button>
       <View style={styles.loginContainer}>
         <Text>
-          <Text>Masz już konto? </Text>
+          <Text>{translate("translation:register:alreadyRegisterd")}</Text>
           <Text style={styles.boldText} onPress={() => onLoginPressHandler()}>
-            Zaloguj się!
+            {translate("translation:register:login")}
           </Text>
         </Text>
       </View>

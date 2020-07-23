@@ -6,6 +6,8 @@ import { ApplicationProvider } from "@ui-kitten/components";
 import { fireEvent, render } from "react-native-testing-library";
 import { LoginScreen } from "./LoginScreen";
 import { WRONG_EMAIL_PASSWORD } from "../../../services/validation/ValidationMessages";
+import { I18nextProvider } from "react-i18next";
+import i18next from "../../../config/i18n/i18next";
 
 describe("Should ", () => {
   let props: any = {
@@ -19,9 +21,11 @@ describe("Should ", () => {
   });
 
   let uut = (
-    <ApplicationProvider {...eva} theme={eva.light}>
-      <LoginScreen {...props} />
-    </ApplicationProvider>
+    <I18nextProvider i18n={i18next}>
+      <ApplicationProvider {...eva} theme={eva.light}>
+        <LoginScreen {...props} />
+      </ApplicationProvider>
+    </I18nextProvider>
   );
 
   it("render correctly", () => {
@@ -76,7 +80,7 @@ describe("Should ", () => {
       expect(queryAllByText(WRONG_EMAIL_PASSWORD)).toHaveLength(1);
       expect(props.navigation.navigate).toHaveBeenCalledTimes(0);
     });
-    it("when wrong email & wrong passowrd", () => {
+    it("when wrong email & wrong password", () => {
       const { getAllByText, queryAllByText, getByPlaceholder } = render(uut);
       fireEvent.changeText(getByPlaceholder("Wpisz swój email"), "EmailWrong");
       fireEvent.changeText(

@@ -833,7 +833,7 @@ exports[`Should  render correctly 1`] = `
               ]
             }
           >
-            Masz już konto? 
+            Masz już konto?
           </Text>
           <Text
             appearance="default"

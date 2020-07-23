@@ -9,9 +9,10 @@ import {
   TERMS_NEED_TO_BE_CHECKED,
   WRONG_EMAIL_ADDRESS,
 } from "../../../services/validation/ValidationMessages";
+import { I18nextProvider } from "react-i18next";
+import i18next from "../../../config/i18n/i18next";
 
 /**
- * TODO Placeholders and texts should be in some variables (wait for multilanguage library how to solve this)
  * TODO red checkbox on terms if not checked assertion
  * **/
 describe("Should ", () => {
@@ -25,9 +26,11 @@ describe("Should ", () => {
   });
 
   let uut = (
-    <ApplicationProvider {...eva} theme={eva.light}>
-      <RegisterScreen {...props} />
-    </ApplicationProvider>
+    <I18nextProvider i18n={i18next}>
+      <ApplicationProvider {...eva} theme={eva.light}>
+        <RegisterScreen {...props} />
+      </ApplicationProvider>
+    </I18nextProvider>
   );
 
   it("render correctly", () => {
@@ -63,7 +66,7 @@ describe("Should ", () => {
       );
       fireEvent.changeText(
         getByPlaceholder("Wpisz swoje hasło"),
-        "supertajnehaslo@#@#"
+        "supertajnehaslo@#@#xD"
       );
       fireEvent.press(getByText("Tworząc konto akceptujesz nasz regulamin"));
 
@@ -94,7 +97,6 @@ describe("Should ", () => {
         getByPlaceholder("Wpisz swoje imię i nazwisko"),
         "Piotr Nowak"
       );
-
       fireEvent.press(getAllByText("Zarejestruj się")[1]);
 
       expect(queryAllByText(EMPTY_FIELD)).toHaveLength(1);

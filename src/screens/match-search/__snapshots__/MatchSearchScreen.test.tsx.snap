@@ -370,7 +370,7 @@ exports[`Should match snapshot 1`] = `
             ]
           }
         >
-          Najblizsze
+          Najbliższy
         </Text>
       </View>
     </View>
@@ -783,7 +783,8 @@ exports[`Should match snapshot 1`] = `
                   }
                 >
                   <Text>
-                    Level 
+                    Poziom
+                     
                     easy
                   </Text>
                 </View>
@@ -1229,7 +1230,8 @@ exports[`Should match snapshot 1`] = `
                   }
                 >
                   <Text>
-                    Level 
+                    Poziom
+                     
                     hard
                   </Text>
                 </View>
@@ -1675,7 +1677,8 @@ exports[`Should match snapshot 1`] = `
                   }
                 >
                   <Text>
-                    Level 
+                    Poziom
+                     
                     medium
                   </Text>
                 </View>

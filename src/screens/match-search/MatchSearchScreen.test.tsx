@@ -9,6 +9,8 @@ import { EvaIconsPack } from "@ui-kitten/eva-icons";
 import { MatchSearchScreen } from "./MatchSearchScreen";
 import { MainNavigator } from "../../navigations/MainNavigator";
 import { NavigationContainer } from "@react-navigation/native";
+import { I18nextProvider } from "react-i18next";
+import i18next from "../../config/i18n/i18next";
 
 jest.mock("react-native/Libraries/Animated/src/NativeAnimatedHelper");
 jest
@@ -28,10 +30,12 @@ describe("Should", () => {
 
   it("match snapshot", () => {
     const component = create(
-      <Provider store={store}>
-        <IconRegistry icons={EvaIconsPack} />
-        <MatchSearchScreen {...props} />
-      </Provider>
+      <I18nextProvider i18n={i18next}>
+        <Provider store={store}>
+          <IconRegistry icons={EvaIconsPack} />
+          <MatchSearchScreen {...props} />
+        </Provider>
+      </I18nextProvider>
     );
     expect(component.toJSON()).toMatchSnapshot();
   });
@@ -72,7 +76,7 @@ describe("Should", () => {
     it("by distance", () => {
       const { getAllByText } = render(component);
 
-      const sortingButton = getAllByText("Najblizsze");
+      const sortingButton = getAllByText("Najbliższy");
       expect(sortingButton.length).toBe(1);
 
       fireEvent.press(sortingButton[0]);
@@ -134,7 +138,7 @@ describe("Should", () => {
     );
     const { findAllByText, getByText } = render(component);
 
-    const items = await findAllByText(/Level/i);
+    const items = await findAllByText(/Poziom/i);
     expect(items.length).toBe(3);
 
     fireEvent.press(getByText(/easy/i));
@@ -172,7 +176,7 @@ describe("Should", () => {
     );
     const { findAllByText, findByText, getByText } = render(component);
 
-    const items = await findAllByText(/Level/i);
+    const items = await findAllByText(/Poziom/i);
     expect(items.length).toBe(3);
 
     fireEvent.press(getByText(/easy/i));

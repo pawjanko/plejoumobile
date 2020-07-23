@@ -2,6 +2,7 @@ import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Match } from "../../model/match/Match";
 import { Icon } from "@ui-kitten/components";
+import { translate } from "../../services/translation/Translate";
 
 type Props = {
   match: Match;
@@ -29,7 +30,9 @@ export const MatchCard = ({ match, onMatchPress }: Props) => {
         </View>
         <View style={{ ...styles.header, ...styles.dataContainer }}>
           <View style={styles.level}>
-            <Text>Level {match.level}</Text>
+            <Text>
+              {translate("translation:matchCard:level")} {match.level}
+            </Text>
           </View>
           <View style={styles.spots}>
             <Icon style={styles.icon} fill="black" name="people-outline" />

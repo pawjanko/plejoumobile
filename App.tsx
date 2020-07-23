@@ -2,10 +2,12 @@ import React from "react";
 import * as eva from "@eva-design/eva";
 import { Provider } from "react-redux";
 import { ApplicationProvider, IconRegistry } from "@ui-kitten/components";
-import { AppNavigator } from "./src/navigations/AppNavigator";
 import { EvaIconsPack } from "@ui-kitten/eva-icons";
 import { combineReducers, createStore } from "redux";
 import matchesReducer from "./src/store/reducers/matches";
+import { I18nextProvider } from "react-i18next";
+import i18next from "./src/config/i18n/i18next";
+import { AppNavigator } from "./src/navigations/AppNavigator";
 
 const rootReducer = combineReducers({
   matches: matchesReducer,
@@ -17,11 +19,13 @@ const store = createStore(rootReducer);
 
 export default () => (
   <>
-    <Provider store={store}>
-      <IconRegistry icons={EvaIconsPack} />
-      <ApplicationProvider {...eva} theme={eva.light}>
-        <AppNavigator />
-      </ApplicationProvider>
-    </Provider>
+    <I18nextProvider i18n={i18next}>
+      <Provider store={store}>
+        <IconRegistry icons={EvaIconsPack} />
+        <ApplicationProvider {...eva} theme={eva.light}>
+          <AppNavigator />
+        </ApplicationProvider>
+      </Provider>
+    </I18nextProvider>
   </>
 );

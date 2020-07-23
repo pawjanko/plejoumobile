@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../../App";
 import { SortingOption } from "../../model/match/SortingOption";
 import { sortMatches } from "../../store/actions/matches";
+import { translate } from "../../services/translation/Translate";
 
 type MatchSearchScreenNavigationProp = StackNavigationProp<
   MatchStackParamList,
@@ -72,22 +73,22 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
       </View>
       <View style={styles.sortContainer}>
         <TouchableButton
-          title={"Najblizsze"}
+          title={translate("translation:matchSearch:sort:distance")}
           onPress={() => sortByHandler(SortingOption.DISTANCE)}
           sortBy={SortingOption.DISTANCE === sortingOption}
         />
         <TouchableButton
-          title={"Max graczy"}
+          title={translate("translation:matchSearch:sort:participants")}
           onPress={() => sortByHandler(SortingOption.PARTICIPANTS)}
           sortBy={SortingOption.PARTICIPANTS === sortingOption}
         />
         <TouchableButton
-          title={"Cena"}
+          title={translate("translation:matchSearch:sort:price")}
           onPress={() => sortByHandler(SortingOption.PRICE)}
           sortBy={SortingOption.PRICE === sortingOption}
         />
         <TouchableButton
-          title={"Najnowsze"}
+          title={translate("translation:matchSearch:sort:latest")}
           onPress={() => sortByHandler(SortingOption.DATE)}
           sortBy={SortingOption.DATE === sortingOption}
         />

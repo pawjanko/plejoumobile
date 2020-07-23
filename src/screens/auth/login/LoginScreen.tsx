@@ -13,6 +13,7 @@ import { keyboardAvoidingViewDefaultProps } from "../../../components/ui/Keyboar
 import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { WRONG_EMAIL_PASSWORD } from "../../../services/validation/ValidationMessages";
+import { translate } from "../../../services/translation/Translate";
 
 type LoginScreenNavigationProp = StackNavigationProp<StackParamList, "Login">;
 
@@ -45,12 +46,12 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
         <Text category="h5">Ligazo</Text>
       </View>
       <View style={styles.loginLabelContainer}>
-        <Text category="h2">Zaloguj się</Text>
+        <Text category="h2">{translate("translation:login:header")}</Text>
       </View>
       <View style={styles.formsContainer}>
         <Input
-          label="Email"
-          placeholder="Wpisz swój email"
+          label={translate("translation:auth:mail")}
+          placeholder={translate("translation:auth:mailPlaceholder")}
           style={styles.formInput}
           value={email}
           status={loginFailed ? "danger" : undefined}
@@ -60,8 +61,8 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
           }}
         />
         <Input
-          label="Hasło"
-          placeholder="Wpisz swoje hasło"
+          label={translate("translation:auth:password")}
+          placeholder={translate("translation:auth:passwordPlaceholder")}
           style={styles.formInput}
           secureTextEntry={true}
           value={password}
@@ -84,16 +85,16 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
         size="medium"
         onPress={onLoginButtonPressHandler}
       >
-        Zaloguj się
+        {translate("translation:login:header")}
       </Button>
       <View style={styles.forgottenPasswordContainer}>
-        <Text>Zapomniałeś hasło?</Text>
+        <Text>{translate("translation:login:forgotPassword")}</Text>
       </View>
       <View style={styles.registerContainer}>
         <Text>
-          <Text>Nie masz konta? </Text>
+          <Text>{translate("translation:login:notRegistered")}</Text>
           <Text style={styles.boldText} onPress={() => onRegisterTap()}>
-            Zarejestruj się!
+            {translate("translation:login:register")}
           </Text>
         </Text>
       </View>
