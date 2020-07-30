@@ -25,7 +25,11 @@
       "price": "Price",
       "participants": "Max players",
       "latest": "Latest"
-    }
+    },
+    "errorHeadline": "Error occurred",
+    "lackOfMatches": "Lack of matches",
+    "refresh": "Refresh",
+    "enterLocation": "Enter location"
   },
   "matchCard": {
     "level": "Level"

@@ -296,7 +296,7 @@ exports[`Should match snapshot 1`] = `
     <TextInput
       allowFontScaling={true}
       onChangeText={[Function]}
-      placeholder="Enter location"
+      placeholder="Wprowadź adres"
       rejectResponderTermination={true}
       style={
         Object {
@@ -672,6 +672,7 @@ exports[`Should match snapshot 1`] = `
       onScroll={[Function]}
       onScrollBeginDrag={[Function]}
       onScrollEndDrag={[Function]}
+      refreshing={false}
       removeClippedSubviews={false}
       renderItem={[Function]}
       scrollEventThrottle={50}

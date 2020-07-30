@@ -1,16 +1,16 @@
 import { Match } from "../../model/match/Match";
 import {
-  SORT_MATCHES,
+  FETCH_MATCHES,
+  FETCH_MATCHES_FAILED,
   MatchesActionTypes,
   MatchesState,
+  SORT_MATCHES,
 } from "../types/matches";
 import { SortingOption } from "../../model/match/SortingOption";
-import { createStore } from "redux";
-
-const MATCHES: Match[] = require("../../data/matches.json");
 
 const initialState: MatchesState = {
-  matches: MATCHES,
+  matches: [],
+  error: false,
 };
 
 const compareBySortingOption = (
@@ -65,13 +65,20 @@ const matchesReducer = (
           compareBySortingOption(match, secondMatch, action.sortingOption)
         ),
       };
+    case FETCH_MATCHES:
+      return {
+        ...state,
+        matches: action.matches,
+        error: false,
+      };
+    case FETCH_MATCHES_FAILED:
+      return {
+        ...state,
+        error: true,
+      };
     default:
       return state;
   }
 };
 
 export default matchesReducer;
-
-export function createMatchesStore(initialStore = initialState) {
-  return createStore(matchesReducer, initialStore);
-}

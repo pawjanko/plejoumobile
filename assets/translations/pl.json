@@ -25,7 +25,11 @@
       "price": "Cena",
       "participants": "Max graczy",
       "latest": "Najnowsze"
-    }
+    },
+    "errorHeadline": "Wystąpił błąd",
+    "lackOfMatches": "Brak aktywnych wydarzeń",
+    "refresh": "Odśwież",
+    "enterLocation": "Wprowadź adres"
   },
   "matchCard": {
     "level": "Poziom"

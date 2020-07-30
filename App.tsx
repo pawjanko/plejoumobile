@@ -3,11 +3,12 @@ import * as eva from "@eva-design/eva";
 import { Provider } from "react-redux";
 import { ApplicationProvider, IconRegistry } from "@ui-kitten/components";
 import { EvaIconsPack } from "@ui-kitten/eva-icons";
-import { combineReducers, createStore } from "redux";
+import { applyMiddleware, combineReducers, createStore } from "redux";
 import matchesReducer from "./src/store/reducers/matches";
 import { I18nextProvider } from "react-i18next";
 import i18next from "./src/config/i18n/i18next";
 import { AppNavigator } from "./src/navigations/AppNavigator";
+import ReduxThunk from "redux-thunk";
 
 const rootReducer = combineReducers({
   matches: matchesReducer,
@@ -15,7 +16,7 @@ const rootReducer = combineReducers({
 
 export type RootState = ReturnType<typeof rootReducer>;
 
-const store = createStore(rootReducer);
+const store = createStore(rootReducer, applyMiddleware(ReduxThunk));
 
 export default () => (
   <>
