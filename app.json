@@ -3,7 +3,6 @@
     "name": "Ligazo",
     "slug": "ligazo-mobile",
     "privacy": "hidden",
-    "sdkVersion": "37.0.0",
     "platforms": ["ios", "android"],
     "version": "1.0.0",
     "orientation": "portrait",

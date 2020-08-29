@@ -9,14 +9,20 @@ import { I18nextProvider } from "react-i18next";
 import i18next from "./src/config/i18n/i18next";
 import { AppNavigator } from "./src/navigations/AppNavigator";
 import ReduxThunk from "redux-thunk";
+import { composeWithDevTools } from "redux-devtools-extension";
+import authReducer from "./src/store/reducers/auth";
 
 const rootReducer = combineReducers({
   matches: matchesReducer,
+  auth: authReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
 
-const store = createStore(rootReducer, applyMiddleware(ReduxThunk));
+const store = createStore(
+  rootReducer,
+  composeWithDevTools(applyMiddleware(ReduxThunk))
+);
 
 export default () => (
   <>

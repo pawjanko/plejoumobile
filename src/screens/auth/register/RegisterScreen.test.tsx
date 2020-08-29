@@ -1,4 +1,4 @@
-import { ApplicationProvider } from "@ui-kitten/components";
+import { ApplicationProvider, IconRegistry } from "@ui-kitten/components";
 import * as eva from "@eva-design/eva";
 import renderer from "react-test-renderer";
 import React from "react";
@@ -11,11 +11,27 @@ import {
 } from "../../../services/validation/ValidationMessages";
 import { I18nextProvider } from "react-i18next";
 import i18next from "../../../config/i18n/i18next";
+import { Provider } from "react-redux";
+import { EvaIconsPack } from "@ui-kitten/eva-icons";
+import thunk from "redux-thunk";
+import configureMockStore from "redux-mock-store";
 
 /**
  * TODO red checkbox on terms if not checked assertion
  * **/
 describe("Should ", () => {
+  const middlewares = [thunk];
+  const mockStore = configureMockStore(middlewares);
+  const store = mockStore({
+    tokens: {
+      accessToken: null,
+      refreshToken: null,
+      lastUpdate: null,
+      accessTokenExpiresIn: null,
+      refreshTokenExpiresIn: null,
+    },
+  });
+
   let props: any = {
     navigation: {
       navigate: jest.fn(),
@@ -27,9 +43,12 @@ describe("Should ", () => {
 
   let uut = (
     <I18nextProvider i18n={i18next}>
-      <ApplicationProvider {...eva} theme={eva.light}>
-        <RegisterScreen {...props} />
-      </ApplicationProvider>
+      <Provider store={store}>
+        <IconRegistry icons={EvaIconsPack} />
+        <ApplicationProvider {...eva} theme={eva.light}>
+          <RegisterScreen {...props} />
+        </ApplicationProvider>
+      </Provider>
     </I18nextProvider>
   );
 

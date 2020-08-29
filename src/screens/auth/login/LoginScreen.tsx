@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { View } from "react-native";
 import {
   Button,
@@ -14,6 +14,8 @@ import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { WRONG_EMAIL_PASSWORD } from "../../../services/validation/ValidationMessages";
 import { translate } from "../../../services/translation/Translate";
+import { loginUser } from "../../../store/actions/auth";
+import { useDispatch } from "react-redux";
 
 type LoginScreenNavigationProp = StackNavigationProp<StackParamList, "Login">;
 
@@ -22,18 +24,23 @@ type LoginScreenProps = {
 };
 
 export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
+  const dispatch = useDispatch();
   const [email, setEmail] = useState<string>();
   const [password, setPassword] = useState<string>();
   const [loginFailed, setLoginFailed] = useState<boolean>(false);
 
   const styles = useStyleSheet(themedStyles);
 
+  const login = useCallback(
+    async (email: string | undefined, password: string | undefined) => {
+      await dispatch(loginUser(email || "", password || ""));
+    },
+    [dispatch]
+  );
+
   const onLoginButtonPressHandler = (): void => {
-    if (email === "Email" && password === "Password") {
-      props.navigation.navigate("Register");
-    } else {
-      setLoginFailed(true);
-    }
+    login(email, password);
+    props.navigation.navigate("Register");
   };
 
   function onRegisterTap() {

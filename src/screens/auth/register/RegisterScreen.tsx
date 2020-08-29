@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { View } from "react-native";
 import {
   Button,
@@ -23,6 +23,8 @@ import {
 import { EMPTY_MESSAGE } from "../../../services/validation/ValidationMessages";
 import { Email, Name, Password, TermsAccepted } from "./RegisterInputTypes";
 import { translate } from "../../../services/translation/Translate";
+import { useDispatch } from "react-redux";
+import { registerUser } from "../../../store/actions/auth";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
   StackParamList,
@@ -36,6 +38,7 @@ type RegisterScreenProps = {
 export const RegisterScreen = (
   props: RegisterScreenProps
 ): React.ReactElement => {
+  const dispatch = useDispatch();
   const [name, setName] = useState<Name>({
     value: "",
     correct: true,
@@ -58,6 +61,13 @@ export const RegisterScreen = (
   });
 
   const styles = useStyleSheet(themedStyles);
+
+  const register = useCallback(
+    async (registrationData: CreateUserDto) => {
+      await dispatch(registerUser(registrationData));
+    },
+    [dispatch]
+  );
 
   function checkEmail(email: Email) {
     try {
@@ -139,7 +149,11 @@ export const RegisterScreen = (
       termsAccepted.correct &&
       termsAccepted.value
     ) {
-      // TODO go to match screen?
+      register({
+        firstLastName: name.value,
+        email: email.value,
+        password: password.value,
+      });
       props.navigation.navigate("Login");
     }
   };

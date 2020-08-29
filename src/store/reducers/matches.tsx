@@ -1,6 +1,6 @@
 import { Match } from "../../model/match/Match";
 import {
-  FETCH_MATCHES,
+  STORE_MATCHES,
   FETCH_MATCHES_FAILED,
   MatchesActionTypes,
   MatchesState,
@@ -65,7 +65,7 @@ const matchesReducer = (
           compareBySortingOption(match, secondMatch, action.sortingOption)
         ),
       };
-    case FETCH_MATCHES:
+    case STORE_MATCHES:
       return {
         ...state,
         matches: action.matches,
