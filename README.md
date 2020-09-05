@@ -28,3 +28,11 @@ source nenv/bin/activate
 npm install expo-cli --global
 expo start
 ```
+
+# Svg images
+
+To make the best effect of SVG image:
+
+- we download svg image from an external source (it's possible to convert it into component but quality)
+- to make the best of it we use https://svg2jsx.com/ where we change it into JSX file which we then convert into
+  component

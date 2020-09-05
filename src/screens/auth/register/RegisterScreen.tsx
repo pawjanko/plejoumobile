@@ -24,7 +24,7 @@ import { EMPTY_MESSAGE } from "../../../services/validation/ValidationMessages";
 import { Email, Name, Password, TermsAccepted } from "./RegisterInputTypes";
 import { translate } from "../../../services/translation/Translate";
 import { useDispatch } from "react-redux";
-import { registerUser } from "../../../store/actions/auth";
+import { registerUser } from "../../../store/actions/auth/auth";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
   StackParamList,

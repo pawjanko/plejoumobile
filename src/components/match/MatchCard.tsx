@@ -1,8 +1,8 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Match } from "../../model/match/Match";
-import { Icon } from "@ui-kitten/components";
 import { translate } from "../../services/translation/Translate";
+import { UsersIcon } from "../../../assets/icons/user/UsersIcon";
 
 type Props = {
   match: Match;
@@ -35,7 +35,9 @@ export const MatchCard = ({ match, onMatchPress }: Props) => {
             </Text>
           </View>
           <View style={styles.spots}>
-            <Icon style={styles.icon} fill="black" name="people-outline" />
+            <View style={styles.icon}>
+              <UsersIcon />
+            </View>
             <Text>
               {match.participants != null ? match.participants.length : 0}/
               {match.spots}

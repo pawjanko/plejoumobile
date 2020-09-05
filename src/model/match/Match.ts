@@ -3,7 +3,7 @@ import { Location } from "./Location";
 import { Price } from "./Price";
 
 export interface Match {
-  id: number;
+  id: string;
   founder: User;
   participants: User[];
   startDate: string;

@@ -33,5 +33,15 @@
   },
   "matchCard": {
     "level": "Poziom"
+  },
+  "matchDetails": {
+    "today": "Dziś",
+    "join": "Weź udział",
+    "host": "Organizator",
+    "description": "Opis wydarzenia",
+    "participants": "Uczestnicy",
+    "activityEntries": "Historia aktywności",
+    "yourComment": "Twój komentarz",
+    "writeComment": "Wpisz swój komentarz     "
   }
 }

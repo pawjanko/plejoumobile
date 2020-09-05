@@ -1,0 +1,10 @@
+export const PRIMARY_TEXT = "#3C425F";
+export const SECONDARY_TEXT = "#5C6484";
+export const TEXT_PLACEHOLDER = "#8A93B0";
+export const BUTTON_SOCIAL = "#BEC4D7";
+export const INDICATOR = "#DBE1EE";
+export const BACKGROUND = "#F2F5FC";
+export const WHITE = "#FFFFFF";
+export const BLUE = "#5B93FF";
+export const RED = "#FF6D6D";
+export const LIGHT_BLUE = "#EBF3FF";

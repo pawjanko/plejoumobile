@@ -33,5 +33,15 @@
   },
   "matchCard": {
     "level": "Level"
+  },
+  "matchDetails": {
+    "today": "Today",
+    "join": "Join",
+    "host": "Host",
+    "description": "Description",
+    "participants": "Participants",
+    "activityEntries": "Activity entries",
+    "yourComment": "Your comment",
+    "writeComment": "Write a comment     "
   }
 }

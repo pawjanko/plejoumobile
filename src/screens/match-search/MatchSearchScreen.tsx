@@ -1,24 +1,24 @@
 import React, { useCallback, useEffect, useState } from "react";
 import {
+  ActivityIndicator,
   Button,
-  Text,
   FlatList,
   StyleSheet,
+  Text,
   View,
-  ActivityIndicator,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { MatchStackParamList } from "../../navigations/MainNavigator";
 import { Match } from "../../model/match/Match";
-import { Icon } from "@ui-kitten/components";
-import { TouchableButton } from "../../components/ui/TouchableButton";
-import { Input } from "../../components/ui/Input";
+import { SortingButton } from "../../components/match/SortingButton";
+import { AddressInput } from "../../components/match/AddressInput";
 import { MatchCard } from "../../components/match/MatchCard";
 import { Location } from "../../model/match/Location";
 import { useDispatch, useSelector } from "react-redux";
 import { SortingOption } from "../../model/match/SortingOption";
 import { translate } from "../../services/translation/Translate";
-import { fetchMatches, sortMatches } from "../../store/actions/matches";
+import { LocationIcon } from "../../../assets/icons/location/LocationIcon";
+import { fetchMatches, sortMatches } from "../../store/actions/matches/matches";
 import { RootState } from "../../store/store";
 
 type MatchSearchScreenNavigationProp = StackNavigationProp<
@@ -68,13 +68,7 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
 
   const pressItemHandler = (match: Match) => {
     navigation.navigate("Match", {
-      textToDisplay:
-        match.location.street +
-        " " +
-        match.location.streetNumber +
-        ", " +
-        match.location.city,
-      title: match.id.toString(),
+      id: match.id,
     });
   };
 
@@ -111,10 +105,12 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={styles.screen}>
       <View style={styles.localizationContainer}>
-        <Icon style={styles.icon} fill="black" name="pin" />
-        <Input
+        <View style={styles.icon}>
+          <LocationIcon />
+        </View>
+        <AddressInput
           inputValue={location.street}
           onChangeText={(text: string) =>
             setLocation({
@@ -127,22 +123,22 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
         />
       </View>
       <View style={styles.sortContainer}>
-        <TouchableButton
+        <SortingButton
           title={translate("translation:matchSearch:sort:distance")}
           onPress={() => sortByHandler(SortingOption.DISTANCE)}
           sortBy={SortingOption.DISTANCE === sortingOption}
         />
-        <TouchableButton
+        <SortingButton
           title={translate("translation:matchSearch:sort:participants")}
           onPress={() => sortByHandler(SortingOption.PARTICIPANTS)}
           sortBy={SortingOption.PARTICIPANTS === sortingOption}
         />
-        <TouchableButton
+        <SortingButton
           title={translate("translation:matchSearch:sort:price")}
           onPress={() => sortByHandler(SortingOption.PRICE)}
           sortBy={SortingOption.PRICE === sortingOption}
         />
-        <TouchableButton
+        <SortingButton
           title={translate("translation:matchSearch:sort:latest")}
           onPress={() => sortByHandler(SortingOption.DATE)}
           sortBy={SortingOption.DATE === sortingOption}
@@ -154,7 +150,7 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",

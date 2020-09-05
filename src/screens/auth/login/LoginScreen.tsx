@@ -14,7 +14,7 @@ import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { WRONG_EMAIL_PASSWORD } from "../../../services/validation/ValidationMessages";
 import { translate } from "../../../services/translation/Translate";
-import { loginUser } from "../../../store/actions/auth";
+import { loginUser } from "../../../store/actions/auth/auth";
 import { useDispatch } from "react-redux";
 
 type LoginScreenNavigationProp = StackNavigationProp<StackParamList, "Login">;

@@ -2,21 +2,17 @@ import React from "react";
 import { create } from "react-test-renderer";
 import * as redux from "react-redux";
 import { Provider } from "react-redux";
-import { IconRegistry } from "@ui-kitten/components";
 import {
   cleanup,
   fireEvent,
   render,
   waitFor,
 } from "react-native-testing-library";
-import { EvaIconsPack } from "@ui-kitten/eva-icons";
 import { MatchSearchScreen } from "./MatchSearchScreen";
-import { MainNavigator } from "../../navigations/MainNavigator";
-import { NavigationContainer } from "@react-navigation/native";
 import { I18nextProvider } from "react-i18next";
 import i18next from "../../config/i18n/i18next";
 import { Match } from "../../model/match/Match";
-import * as matchesActions from "../../store/actions/matches";
+import * as matchesActions from "../../store/actions/matches/matches";
 import thunk from "redux-thunk";
 import configureMockStore from "redux-mock-store";
 
@@ -26,7 +22,7 @@ describe("Should", () => {
   const middlewares = [thunk];
   const mockStore = configureMockStore(middlewares);
   const store = mockStore({ matches: [] });
-  const matches: Match[] = require("../../data/matches.json");
+  const matches: Match[] = require("../../constants/matches.json");
   const defaultReturnedState = {
     matches: matches,
     error: false,
@@ -57,7 +53,6 @@ describe("Should", () => {
     const component = create(
       <I18nextProvider i18n={i18next}>
         <Provider store={store}>
-          <IconRegistry icons={EvaIconsPack} />
           <MatchSearchScreen {...props} />
         </Provider>
       </I18nextProvider>
@@ -164,7 +159,6 @@ describe("Should", () => {
   });
 
   it("not render any matches, when lack of them and loading flag is set to false", async () => {
-    console.log("start test");
     const explicitState = {
       matches: [],
       error: false,
@@ -219,8 +213,7 @@ describe("Should", () => {
     fireEvent.press(getByText(/easy/i));
 
     expect(props.navigation.navigate).toHaveBeenCalledWith("Match", {
-      textToDisplay: "Jana Pawla 2, Breslau",
-      title: "111",
+      id: 111,
     });
     expect(props.navigation.navigate).toHaveBeenCalledTimes(1);
   });
@@ -239,27 +232,5 @@ describe("Should", () => {
     expect(input.props.value).toEqual("Klecinska");
     fireEvent.changeText(input, "Powstancow");
     expect(input.props.value).toEqual("Powstancow");
-  });
-
-  it("navigate to Match screen after pressing one of the MatchCard components", async () => {
-    // TODO maybe this test should be in navigator's test
-    const component = (
-      <Provider store={store}>
-        <NavigationContainer>
-          <MainNavigator />
-        </NavigationContainer>
-      </Provider>
-    );
-
-    let renderAPI = await waitFor(() => render(component));
-    const { findAllByText, findByText, getByText } = renderAPI;
-
-    const items = await findAllByText(/Poziom/i);
-    expect(items.length).toBe(3);
-
-    fireEvent.press(getByText(/easy/i));
-
-    const matchScreenBody = await findByText("Address Jana Pawla 2, Breslau");
-    expect(matchScreenBody).toBeTruthy();
   });
 });
