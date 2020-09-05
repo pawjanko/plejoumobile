@@ -3,26 +3,15 @@ import * as eva from "@eva-design/eva";
 import { Provider } from "react-redux";
 import { ApplicationProvider, IconRegistry } from "@ui-kitten/components";
 import { EvaIconsPack } from "@ui-kitten/eva-icons";
-import { applyMiddleware, combineReducers, createStore } from "redux";
-import matchesReducer from "./src/store/reducers/matches";
 import { I18nextProvider } from "react-i18next";
 import i18next from "./src/config/i18n/i18next";
 import { AppNavigator } from "./src/navigations/AppNavigator";
-import ReduxThunk from "redux-thunk";
-import { composeWithDevTools } from "redux-devtools-extension";
-import authReducer from "./src/store/reducers/auth";
+import { store } from "./src/store/store";
+import createAuthRefreshInterceptor from "axios-auth-refresh";
+import axios from "axios";
+import { refreshTokenAuthLogic } from "./src/transport/authInterceptors";
 
-const rootReducer = combineReducers({
-  matches: matchesReducer,
-  auth: authReducer,
-});
-
-export type RootState = ReturnType<typeof rootReducer>;
-
-const store = createStore(
-  rootReducer,
-  composeWithDevTools(applyMiddleware(ReduxThunk))
-);
+createAuthRefreshInterceptor(axios, refreshTokenAuthLogic);
 
 export default () => (
   <>

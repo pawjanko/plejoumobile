@@ -16,10 +16,10 @@ import { Input } from "../../components/ui/Input";
 import { MatchCard } from "../../components/match/MatchCard";
 import { Location } from "../../model/match/Location";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../../../App";
 import { SortingOption } from "../../model/match/SortingOption";
 import { translate } from "../../services/translation/Translate";
 import { fetchMatches, sortMatches } from "../../store/actions/matches";
+import { RootState } from "../../store/store";
 
 type MatchSearchScreenNavigationProp = StackNavigationProp<
   MatchStackParamList,

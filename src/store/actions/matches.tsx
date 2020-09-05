@@ -1,13 +1,12 @@
 import { SortingOption } from "../../model/match/SortingOption";
 import {
-  STORE_MATCHES,
+  FETCH_MATCHES,
   FETCH_MATCHES_FAILED,
   MatchesActionTypes,
   SORT_MATCHES,
-  FETCH_MATCHES,
+  STORE_MATCHES,
 } from "../types/matches";
-import { execWithTimeout } from "../../transport/utils";
-import { getMatches } from "../../transport/api";
+import { getMatches } from "../../transport/matchApi";
 
 export const fetchMatches = () => {
   //TODO define types of ThunkActions
@@ -15,11 +14,11 @@ export const fetchMatches = () => {
     dispatch({ type: FETCH_MATCHES });
     try {
       //TODO for development purpose, host will be our server's address probably dynamic variable
-      const response = await execWithTimeout(getMatches);
-      if (!response.ok) {
+      const response = await getMatches();
+      if (response.status !== 200) {
         throw new Error("Not a valid response");
       }
-      const responseData = await response.json();
+      const responseData = await response.data;
       dispatch({
         type: STORE_MATCHES,
         matches: responseData,

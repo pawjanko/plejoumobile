@@ -7,10 +7,15 @@ export interface AuthsState {
 export const STORE_TOKENS = "STORE_TOKENS";
 export const REGISTER_USER = "REGISTER_USER";
 export const OBTAIN_TOKENS = "OBTAIN_TOKENS";
+export const REFRESH_TOKENS = "REFRESH_TOKENS";
 export const LOGIN_USER = "LOGIN_USER";
 
 interface OBTAIN_TOKENS {
   type: typeof OBTAIN_TOKENS;
+}
+
+interface REFRESH_TOKENS {
+  type: typeof REFRESH_TOKENS;
 }
 
 interface STORE_TOKENS {
@@ -28,6 +33,7 @@ interface LOGIN_USER {
 
 export type AuthActionTypes =
   | STORE_TOKENS
+  | REFRESH_TOKENS
   | REGISTER_USER
   | OBTAIN_TOKENS
   | LOGIN_USER;
