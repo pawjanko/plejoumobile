@@ -12,7 +12,7 @@ const Stack = createStackNavigator<StackParamList>();
 
 export const AuthNavigator = () => {
   return (
-    <Stack.Navigator initialRouteName={"Register"} headerMode={"none"}>
+    <Stack.Navigator initialRouteName={"Login"} headerMode={"none"}>
       <Stack.Screen name={"Register"} component={RegisterScreen} />
       <Stack.Screen name={"Login"} component={LoginScreen} />
     </Stack.Navigator>

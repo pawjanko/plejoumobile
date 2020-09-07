@@ -40,7 +40,6 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
 
   const onLoginButtonPressHandler = (): void => {
     login(email, password);
-    props.navigation.navigate("Register");
   };
 
   function onRegisterTap() {

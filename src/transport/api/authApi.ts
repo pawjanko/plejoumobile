@@ -1,8 +1,4 @@
-import { Platform } from "react-native";
-import { androidLocalHost, iosLocalHost } from "../../constants/host";
 import axios from "axios";
-
-const localhost = Platform.OS === "android" ? androidLocalHost : iosLocalHost; // TODO do we need this?
 
 export const getTokens = (formData: URLSearchParams) => {
   return axios.post(
@@ -36,7 +32,7 @@ export const refreshToken = (tokenToRefresh: string) => {
 };
 
 export const createUser = (dto: CreateUserDto) => {
-  return axios.post("http://" + localhost + "/v1/users", JSON.stringify(dto), {
+  return axios.post("http://localhost:8080/v1/users", JSON.stringify(dto), {
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
