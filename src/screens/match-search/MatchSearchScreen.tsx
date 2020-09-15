@@ -8,7 +8,7 @@ import {
   View,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { MatchStackParamList } from "../../navigations/MainNavigator";
+import { MatchStackParamList } from "../../navigations/MatchNavigator";
 import { Match } from "../../model/match/Match";
 import { SortingButton } from "../../components/match/SortingButton";
 import { AddressInput } from "../../components/match/AddressInput";

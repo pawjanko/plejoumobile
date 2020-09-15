@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from "react-native";
-import { MatchStackParamList } from "../../navigations/MainNavigator";
+import { MatchStackParamList } from "../../navigations/MatchNavigator";
 import { RouteProp } from "@react-navigation/native";
 import { useDispatch, useSelector } from "react-redux";
 import { translate } from "../../services/translation/Translate";
