@@ -22,17 +22,18 @@
   "matchSearch": {
     "sort": {
       "distance": "Nearest",
-      "price": "Price",
+      "price": "Free",
       "participants": "Max players",
       "latest": "Latest"
     },
     "errorHeadline": "Error occurred",
     "lackOfMatches": "Lack of matches",
     "refresh": "Refresh",
-    "enterLocation": "Enter location"
+    "enterLocation": "Enter location     "
   },
   "matchCard": {
-    "level": "Level"
+    "players": "players",
+    "host": "Host"
   },
   "matchDetails": {
     "today": "Today",

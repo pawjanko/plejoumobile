@@ -1,6 +1,16 @@
 import React from "react";
-import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
-import { INDICATOR, TEXT_PLACEHOLDER } from "../../constants/colors";
+import {
+  KeyboardAvoidingView,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import {
+  INDICATOR,
+  PRIMARY_TEXT,
+  TEXT_PLACEHOLDER,
+} from "../../constants/colors";
 import { SendMessageIcon } from "../../../assets/icons/send-message/SendMessageIcon";
 
 type Props = {
@@ -13,19 +23,20 @@ type Props = {
 //TODO maybe keyboard thing can be solved in a better way
 export const DiscussionInput = (props: Props) => {
   return (
-    <View style={styles.inputTextContainer}>
+    <KeyboardAvoidingView style={styles.inputTextContainer}>
       <TextInput
         style={styles.input}
         value={props.inputValue}
         onChangeText={props.onChangeText}
         placeholder={props.placeholder}
+        placeholderTextColor={TEXT_PLACEHOLDER}
       />
       <TouchableOpacity onPress={props.onAddDiscussion}>
         <View style={styles.icon}>
           <SendMessageIcon />
         </View>
       </TouchableOpacity>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 
@@ -50,7 +61,7 @@ const styles = StyleSheet.create({
     fontWeight: "normal",
     fontSize: 14,
     lineHeight: 18,
-    color: TEXT_PLACEHOLDER,
+    color: PRIMARY_TEXT,
   },
   icon: {
     marginRight: 16,

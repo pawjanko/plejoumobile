@@ -4,7 +4,7 @@ import { Price } from "./Price";
 
 export interface Match {
   id: string;
-  founder: User;
+  host: User;
   participants: User[];
   startDate: string;
   endDate: string;

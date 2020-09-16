@@ -22,7 +22,7 @@
   "matchSearch": {
     "sort": {
       "distance": "Najbliższy",
-      "price": "Cena",
+      "price": "Za darmo",
       "participants": "Max graczy",
       "latest": "Najnowsze"
     },
@@ -32,7 +32,8 @@
     "enterLocation": "Wprowadź adres"
   },
   "matchCard": {
-    "level": "Poziom"
+    "players": "graczy",
+    "host": "Organizuję"
   },
   "matchDetails": {
     "today": "Dziś",

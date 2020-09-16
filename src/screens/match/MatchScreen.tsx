@@ -113,7 +113,7 @@ export const MatchScreen = ({ route }: Props) => {
           headerText={matchDetails.level}
           iconComponent={<LevelIcon />}
         />
-        <View style={styles.buttonContainer}>
+        <View style={styles.touchableStyle}>
           <Button title={join} onPress={() => {}} />
         </View>
         <View style={styles.border} />
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
-  buttonContainer: {
+  touchableStyle: {
     width: "100%",
     marginTop: 8,
     marginBottom: 24,

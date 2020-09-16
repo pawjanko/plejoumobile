@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Button,
   FlatList,
+  StatusBar,
   StyleSheet,
   Text,
   View,
@@ -17,9 +18,9 @@ import { Location } from "../../model/match/Location";
 import { useDispatch, useSelector } from "react-redux";
 import { SortingOption } from "../../model/match/SortingOption";
 import { translate } from "../../services/translation/Translate";
-import { LocationIcon } from "../../../assets/icons/location/LocationIcon";
 import { fetchMatches, sortMatches } from "../../store/actions/matches/matches";
 import { RootState } from "../../store/store";
+import { BACKGROUND } from "../../constants/colors";
 
 type MatchSearchScreenNavigationProp = StackNavigationProp<
   MatchStackParamList,
@@ -52,9 +53,9 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
 
   //TODO default value should be set with usage of user's localization
   const [location, setLocation] = useState<Location>({
-    street: "Klecinska",
-    streetNumber: "123",
-    city: "Breslau",
+    street: "",
+    city: "",
+    streetNumber: "",
   });
 
   const [sortingOption, setSortingOption] = useState<SortingOption>(
@@ -106,23 +107,19 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.localizationContainer}>
-        <View style={styles.icon}>
-          <LocationIcon />
-        </View>
-        <AddressInput
-          inputValue={location.street}
-          onChangeText={(text: string) =>
-            setLocation({
-              street: text,
-              streetNumber: location.streetNumber,
-              city: location.city,
-            })
-          }
-          placeholder={enterLocation}
-        />
-      </View>
+      <AddressInput
+        inputValue={location.street}
+        onChangeText={(text: string) =>
+          setLocation({ street: text, city: "", streetNumber: "" })
+        }
+        placeholder={enterLocation}
+      />
       <View style={styles.sortContainer}>
+        <SortingButton
+          title={translate("translation:matchSearch:sort:price")}
+          onPress={() => sortByHandler(SortingOption.PRICE)}
+          sortBy={SortingOption.PRICE === sortingOption}
+        />
         <SortingButton
           title={translate("translation:matchSearch:sort:distance")}
           onPress={() => sortByHandler(SortingOption.DISTANCE)}
@@ -134,48 +131,34 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
           sortBy={SortingOption.PARTICIPANTS === sortingOption}
         />
         <SortingButton
-          title={translate("translation:matchSearch:sort:price")}
-          onPress={() => sortByHandler(SortingOption.PRICE)}
-          sortBy={SortingOption.PRICE === sortingOption}
-        />
-        <SortingButton
           title={translate("translation:matchSearch:sort:latest")}
           onPress={() => sortByHandler(SortingOption.DATE)}
           sortBy={SortingOption.DATE === sortingOption}
         />
       </View>
-      <View style={styles.listContainer}>{listOfMatches}</View>
+      <View style={styles.cardContainer}>{listOfMatches}</View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   screen: {
+    // @ts-ignore
+    marginTop: StatusBar.currentHeight + 22,
+    backgroundColor: BACKGROUND,
+    height: "100%",
+    width: "100%",
+    paddingHorizontal: 16,
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  localizationContainer: {
-    marginLeft: 30,
-    flexDirection: "row",
-    height: "10%",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: "column",
   },
   sortContainer: {
-    marginHorizontal: 30,
+    marginTop: 16,
     flexDirection: "row",
-    height: "10%",
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: "space-between",
   },
-  listContainer: {
-    height: "75%",
-  },
-  icon: {
-    marginHorizontal: 10,
-    width: 32,
-    height: 32,
+  cardContainer: {
+    marginTop: 24,
   },
   centered: {
     flex: 1,

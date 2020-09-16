@@ -1,5 +1,6 @@
 import React from "react";
-import { StyleSheet, Text, TouchableHighlight, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { BACKGROUND, BLUE, PRIMARY_TEXT, WHITE } from "../../constants/colors";
 
 type Props = {
   title: string;
@@ -9,52 +10,55 @@ type Props = {
 
 export const SortingButton = (props: Props) => {
   return (
-    <TouchableHighlight
+    <TouchableOpacity
       style={[
-        styles.buttonContainer,
-        props.sortBy
-          ? styles.touchedButtonBorder
-          : styles.untouchedButtonBorder,
+        styles.touchableStyle,
+        props.sortBy ? styles.touchedButtonBorder : {},
       ]}
       onPress={props.onPress}
+      activeOpacity={0.5}
     >
-      <View style={styles.buttonBackground}>
-        <Text style={[props.sortBy ? styles.button : styles.untouchedButton]}>
+      <View style={styles.backgroundContainer}>
+        <Text
+          style={[props.sortBy ? styles.touchedText : styles.untouchedText]}
+        >
           {props.title}
         </Text>
       </View>
-    </TouchableHighlight>
+    </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
-  buttonContainer: {
-    margin: 5,
-    shadowColor: "black",
-    shadowOpacity: 0.26,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 8,
-    borderWidth: 1,
-    elevation: 5,
-    backgroundColor: "white",
-    justifyContent: "center",
-    alignItems: "center",
-    width: 80,
-    height: 30,
+  touchableStyle: {
+    marginRight: 16,
+    backgroundColor: BACKGROUND,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
   },
-  buttonBackground: {
-    backgroundColor: "white",
+  backgroundContainer: {
+    backgroundColor: BACKGROUND,
   },
   touchedButtonBorder: {
-    borderColor: "black",
+    backgroundColor: BLUE,
+    borderRadius: 10,
   },
-  button: {
-    color: "black",
+  touchedText: {
+    backgroundColor: BLUE,
+    color: WHITE,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "bold",
+    lineHeight: 16,
+    fontSize: 13,
   },
-  untouchedButtonBorder: {
-    borderColor: "lightgrey",
-  },
-  untouchedButton: {
-    color: "grey",
+  untouchedText: {
+    backgroundColor: BACKGROUND,
+    color: PRIMARY_TEXT,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "normal",
+    lineHeight: 16,
+    fontSize: 13,
   },
 });

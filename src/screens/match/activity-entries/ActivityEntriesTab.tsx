@@ -10,7 +10,7 @@ import {
   SECONDARY_TEXT,
   WHITE,
 } from "../../../constants/colors";
-import { UsersIcon } from "../../../../assets/icons/user/UsersIcon";
+import { UsersIcon } from "../../../../assets/icons/users/UsersIcon";
 import { HostIcon } from "../../../../assets/icons/menu-profile/HostIcon";
 import { translate } from "../../../services/translation/Translate";
 

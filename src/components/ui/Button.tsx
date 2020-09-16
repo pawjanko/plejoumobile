@@ -10,7 +10,7 @@ type Props = {
 
 export const Button = (props: Props) => {
   return (
-    <TouchableItem style={styles.buttonContainer} onPress={props.onPress}>
+    <TouchableItem style={styles.touchableStyle} onPress={props.onPress}>
       <View>
         <Text style={styles.buttonText}>{props.title}</Text>
       </View>
@@ -19,7 +19,7 @@ export const Button = (props: Props) => {
 };
 
 const styles = StyleSheet.create({
-  buttonContainer: {
+  touchableStyle: {
     overflow: "hidden",
     backgroundColor: RED,
     borderRadius: 8,
