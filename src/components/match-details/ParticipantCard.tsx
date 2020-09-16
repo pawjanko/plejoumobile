@@ -17,7 +17,7 @@ export const ParticipantCard = (props: Props) => {
         <View>
           <Image
             style={styles.icon}
-            source={require("../../../assets/icons/user/user.png")}
+            source={require("../../../assets/icons/users/user.png")}
           />
         </View>
         <View>

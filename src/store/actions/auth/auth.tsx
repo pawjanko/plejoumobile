@@ -1,16 +1,16 @@
 import {
+  EMPTY_STORAGE,
+  FETCH_TOKENS_FROM_STORAGE,
   LOGIN_USER,
   OBTAIN_TOKENS,
   REFRESH_TOKENS,
   REGISTER_USER,
   STORE_TOKENS,
+  STORED_TOKENS_EXPIRED,
 } from "../../types/auth/auth";
-import {
-  createUser,
-  getTokens,
-  refreshToken,
-} from "../../../transport/api/authApi";
-import { store } from "../../store";
+import {createUser, getTokens, refreshToken,} from "../../../transport/api/authApi";
+import {store} from "../../store";
+import AsyncStorage from "@react-native-community/async-storage";
 
 export const registerUser = (dto: CreateUserDto) => {
   return async (dispatch: any) => {
@@ -52,16 +52,20 @@ export const obtainTokens = (email: string, password: string) => {
         throw new Error("Not a valid response");
       }
       const responseData = await response.data;
-      dispatch({
-        type: STORE_TOKENS,
-        tokens: {
-          accessToken: responseData.access_token,
-          refreshToken: responseData.refresh_token,
-          lastUpdate: Date.now(),
-          accessTokenExpiresIn: responseData.expires_in,
-          refreshTokenExpiresIn: responseData.refresh_expires_in,
-        },
-      });
+      const tokenExpirationDate = convertMsToDate(responseData.expires_in);
+      const refreshTokenExpiration = convertMsToDate(
+        responseData.refresh_expires_in
+      );
+      saveAuthDataToStorage(responseData.refresh_token, refreshTokenExpiration);
+      dispatch(
+        authenticate(
+          responseData.access_token,
+          responseData.refresh_token,
+          tokenExpirationDate,
+          refreshTokenExpiration,
+          false
+        )
+      );
     } catch (e) {
       console.log(e);
     }
@@ -76,16 +80,101 @@ export const getRefreshedAccessToken = async (tokenToRefresh: string) => {
     throw new Error("Not a valid response");
   }
   const responseData = await response.data;
-  store.dispatch({
-    type: STORE_TOKENS,
-    tokens: {
-      accessToken: responseData.access_token,
-      refreshToken: responseData.refresh_token,
-      lastUpdate: new Date(),
-      accessTokenExpiresIn: responseData.expires_in,
-      refreshTokenExpiresIn: responseData.refresh_expires_in,
-    },
-  });
+
+  const tokenExpirationDate = convertMsToDate(responseData.expires_in);
+  const refreshTokenExpiration = convertMsToDate(
+    responseData.refresh_expires_in
+  );
+
+  saveAuthDataToStorage(responseData.refresh_token, refreshTokenExpiration);
+  await store.dispatch(
+    authenticate(
+      responseData.access_token,
+      responseData.refresh_token,
+      tokenExpirationDate,
+      refreshTokenExpiration,
+      false
+    )
+  );
 
   return Promise.resolve(responseData.access_token);
+};
+
+const authenticate = (
+  token: string,
+  refreshToken: string,
+  tokenExpirationDate: Date,
+  refreshTokenExpirationDate: Date,
+  isFetchingTokenFromStorage: boolean
+) => {
+  return async (dispatch: any) => {
+    try {
+      dispatch({
+        type: STORE_TOKENS,
+        tokens: {
+          accessToken: token,
+          refreshToken: refreshToken,
+          lastUpdate: Date.now(),
+          accessTokenExpiresIn: tokenExpirationDate,
+          refreshTokenExpiresIn: refreshTokenExpirationDate,
+        },
+        isFetchingTokenFromStorage: isFetchingTokenFromStorage,
+      });
+    } catch (e) {
+      console.log(e);
+    }
+  };
+};
+
+export const emptyStorage = () => {
+  return async (dispatch: any) => {
+    try {
+      dispatch({
+        type: EMPTY_STORAGE,
+        isFetchingTokenFromStorage: false,
+      });
+    } catch (e) {
+      console.log(e);
+    }
+  };
+};
+
+export const storedTokensExpired = () => {
+  return async (dispatch: any) => {
+    try {
+      dispatch({
+        type: STORED_TOKENS_EXPIRED,
+        isFetchingTokenFromStorage: false,
+      });
+    } catch (e) {
+      console.log(e);
+    }
+  };
+};
+
+export const fetchTokensFromStorage = () => {
+  return async (dispatch: any) => {
+    try {
+      dispatch({ type: FETCH_TOKENS_FROM_STORAGE });
+    } catch (e) {
+      console.log(e);
+    }
+  };
+};
+
+const convertMsToDate = (milliseconds: string) => {
+  return new Date(new Date().getTime() + parseInt(milliseconds) * 1000);
+};
+
+const saveAuthDataToStorage = (
+  refreshToken: string,
+  refreshTokenExpirationDate: Date
+) => {
+  AsyncStorage.setItem(
+    "authData",
+    JSON.stringify({
+      refreshToken: refreshToken,
+      refreshTokenExpiryDate: refreshTokenExpirationDate.toISOString(),
+    })
+  );
 };

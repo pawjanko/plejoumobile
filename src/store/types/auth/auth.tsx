@@ -2,6 +2,7 @@ import { Tokens } from "../../../model/auth/Tokens";
 
 export interface AuthsState {
   tokens: Tokens;
+  isFetchingTokenFromStorage: boolean;
 }
 
 export const STORE_TOKENS = "STORE_TOKENS";
@@ -9,6 +10,9 @@ export const REGISTER_USER = "REGISTER_USER";
 export const OBTAIN_TOKENS = "OBTAIN_TOKENS";
 export const REFRESH_TOKENS = "REFRESH_TOKENS";
 export const LOGIN_USER = "LOGIN_USER";
+export const FETCH_TOKENS_FROM_STORAGE = "FETCH_TOKENS_FROM_STORAGE ";
+export const EMPTY_STORAGE = "EMPTY_STORAGE";
+export const STORED_TOKENS_EXPIRED = "STORED_TOKENS_EXPIRED";
 
 interface OBTAIN_TOKENS {
   type: typeof OBTAIN_TOKENS;
@@ -21,6 +25,7 @@ interface REFRESH_TOKENS {
 interface STORE_TOKENS {
   type: typeof STORE_TOKENS;
   tokens: Tokens;
+  isFetchingTokenFromStorage: boolean;
 }
 
 interface REGISTER_USER {
@@ -31,9 +36,26 @@ interface LOGIN_USER {
   type: typeof LOGIN_USER;
 }
 
+interface FETCH_TOKENS_FROM_STORAGE {
+  type: typeof FETCH_TOKENS_FROM_STORAGE;
+}
+
+interface EMPTY_STORAGE {
+  type: typeof EMPTY_STORAGE;
+  isFetchingTokenFromStorage: boolean;
+}
+
+interface STORED_TOKENS_EXPIRED {
+  type: typeof STORED_TOKENS_EXPIRED;
+  isFetchingTokenFromStorage: boolean;
+}
+
 export type AuthActionTypes =
   | STORE_TOKENS
   | REFRESH_TOKENS
   | REGISTER_USER
   | OBTAIN_TOKENS
-  | LOGIN_USER;
+  | LOGIN_USER
+  | FETCH_TOKENS_FROM_STORAGE
+  | EMPTY_STORAGE
+  | STORED_TOKENS_EXPIRED;

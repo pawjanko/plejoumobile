@@ -1,18 +1,60 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { AuthNavigator } from "./AuthNavigator";
-import { useSelector } from "react-redux";
-import { RootState } from "../store/store";
 import { MatchNavigator } from "./MatchNavigator";
+import AsyncStorage from "@react-native-community/async-storage";
+import { SplashScreen } from "../screens/splash/SplashScreen";
+import { RootState } from "../store/store";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  emptyStorage,
+  fetchTokensFromStorage,
+  getRefreshedAccessToken,
+  storedTokensExpired,
+} from "../store/actions/auth/auth";
 
 export const AppNavigator = () => {
-  const isAuthorized = useSelector(
+  const hasValidAccessToken = useSelector(
     (state: RootState) => !!state.auth.tokens.accessToken
   );
+  const isFetchingTokenFromStorage = useSelector(
+    (state: RootState) => state.auth.isFetchingTokenFromStorage
+  );
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchTokensFromStorage());
+    const tryLogin = async () => {
+      const storedAuthData = await AsyncStorage.getItem("authData");
+      if (storedAuthData === null) {
+        dispatch(emptyStorage());
+      } else {
+        const parsedAuthData = JSON.parse(storedAuthData);
+        const { refreshToken, refreshTokenExpiryDate } = parsedAuthData;
+        const refreshTokenExpirationDate = new Date(refreshTokenExpiryDate);
+        if (refreshToken && refreshTokenExpirationDate > new Date()) {
+          await dispatch(
+            getRefreshedAccessToken(refreshToken)
+          ).catch((reason) =>
+            console.log(
+              "Reason returned by getting refreshed access token " + reason
+            )
+          );
+        } else {
+          dispatch(storedTokensExpired());
+        }
+      }
+    };
+    tryLogin();
+  }, [dispatch]);
+
+  if (isFetchingTokenFromStorage) {
+    return <SplashScreen />;
+  }
   return (
     <NavigationContainer>
-      {isAuthorized && <MatchNavigator />}
-      {!isAuthorized && <AuthNavigator />}
+      {hasValidAccessToken && <MatchNavigator />}
+      {!hasValidAccessToken && <AuthNavigator />}
     </NavigationContainer>
   );
 };

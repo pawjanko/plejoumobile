@@ -1,7 +1,9 @@
 import {
   AuthActionTypes,
   AuthsState,
+  EMPTY_STORAGE,
   STORE_TOKENS,
+  STORED_TOKENS_EXPIRED,
 } from "../../types/auth/auth";
 
 const initialState: AuthsState = {
@@ -12,6 +14,7 @@ const initialState: AuthsState = {
     refreshTokenExpiresIn: null,
     lastUpdate: null,
   },
+  isFetchingTokenFromStorage: true,
 };
 
 const authReducer = (
@@ -23,6 +26,13 @@ const authReducer = (
       return {
         ...state,
         tokens: action.tokens,
+        isFetchingTokenFromStorage: action.isFetchingTokenFromStorage,
+      };
+    case EMPTY_STORAGE:
+    case STORED_TOKENS_EXPIRED:
+      return {
+        ...state,
+        isFetchingTokenFromStorage: action.isFetchingTokenFromStorage,
       };
     default:
       return state;

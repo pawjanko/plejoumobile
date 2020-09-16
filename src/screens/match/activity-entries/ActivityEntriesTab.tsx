@@ -45,7 +45,7 @@ export const ActivityEntriesTab = ({route, navigation}: Props) => {
                     <View>
                         <Image
                             style={styles.hostIcon}
-                            source={require("../../../../assets/icons/user/user.png")}
+                            source={require("../../../../assets/icons/users/user.png")}
                         />
                     </View>
                     <Text style={styles.hostText}>{hostName}</Text>
