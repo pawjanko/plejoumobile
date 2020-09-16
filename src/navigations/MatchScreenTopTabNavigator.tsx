@@ -4,6 +4,7 @@ import { ActivityEntriesTab } from "../screens/match/activity-entries/ActivityEn
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { ActivityEntry } from "../model/match-details/ActivityEntry";
 import { Discussion } from "../model/match-details/Discussion";
+import { User } from "../model/user/User";
 
 export type MatchScreenTopTabProps = {
   Information: {
@@ -11,6 +12,7 @@ export type MatchScreenTopTabProps = {
     description: string;
     takenSpots: string;
     activityEntries: ActivityEntry[];
+    participants: User[];
   };
   Discussions: {
     discussions: Discussion[];
@@ -25,6 +27,7 @@ type Props = {
   takenSpots: string;
   activityEntries: ActivityEntry[];
   discussions: Discussion[];
+  participants: User[];
 };
 
 //TODO top tab styling!
@@ -56,6 +59,7 @@ export const MatchScreenTopTabNavigator = (props: Props) => {
           description: props.description,
           takenSpots: props.takenSpots,
           activityEntries: props.activityEntries,
+          participants: props.participants,
         }}
       />
       <Tab.Screen

@@ -22,9 +22,9 @@ import { DateIcon } from "../../../assets/icons/date/DateIcon";
 import { PriceIcon } from "../../../assets/icons/price/PriceIcon";
 import { RootState } from "../../store/store";
 
-export type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Match">;
+type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Match">;
 
-export type Props = {
+type Props = {
   route: MatchScreenRouteProp;
 };
 
@@ -124,6 +124,7 @@ export const MatchScreen = ({ route }: Props) => {
             takenSpots={takenSpots}
             activityEntries={matchDetails.activityEntries}
             discussions={matchDetails.discussions}
+            participants={matchDetails.participants}
           />
         </View>
       </View>

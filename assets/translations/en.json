@@ -43,6 +43,7 @@
     "participants": "Participants",
     "activityEntries": "Activity entries",
     "yourComment": "Your comment",
-    "writeComment": "Write a comment     "
+    "writeComment": "Write a comment     ",
+    "showParticipants": "Show participants"
   }
 }
