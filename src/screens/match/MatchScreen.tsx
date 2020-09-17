@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Text,
   View,
+  YellowBox,
 } from "react-native";
 import { MatchStackParamList } from "../../navigations/MatchNavigator";
 import { RouteProp } from "@react-navigation/native";
@@ -21,6 +22,9 @@ import { LevelIcon } from "../../../assets/icons/level/LevelIcon";
 import { DateIcon } from "../../../assets/icons/date/DateIcon";
 import { PriceIcon } from "../../../assets/icons/price/PriceIcon";
 import { RootState } from "../../store/store";
+
+// based on https://github.com/GeekyAnts/NativeBase/issues/2947
+YellowBox.ignoreWarnings(["VirtualizedLists should never be nested"]); // TODO: Remove when fixed
 
 type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Match">;
 
@@ -131,11 +135,7 @@ export const MatchScreen = ({ route }: Props) => {
     );
   }
 
-  return (
-    // TODO VirtualizedLists should never be nested inside plain ScrollViews with the same orientation - use another VirtualizedList-backed container instead.
-    // huge discussion about it https://github.com/GeekyAnts/NativeBase/issues/2947
-    <ScrollView style={styles.screen}>{displayedMatch}</ScrollView>
-  );
+  return <ScrollView style={styles.screen}>{displayedMatch}</ScrollView>;
 };
 
 const styles = StyleSheet.create({
