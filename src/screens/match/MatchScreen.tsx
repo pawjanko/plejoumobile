@@ -5,6 +5,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
   YellowBox,
 } from "react-native";
@@ -22,17 +23,24 @@ import { LevelIcon } from "../../../assets/icons/level/LevelIcon";
 import { DateIcon } from "../../../assets/icons/date/DateIcon";
 import { PriceIcon } from "../../../assets/icons/price/PriceIcon";
 import { RootState } from "../../store/store";
+import { StackNavigationProp } from "@react-navigation/stack";
 
 // based on https://github.com/GeekyAnts/NativeBase/issues/2947
 YellowBox.ignoreWarnings(["VirtualizedLists should never be nested"]); // TODO: Remove when fixed
 
 type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Match">;
 
+type MatchScreenNavigationProp = StackNavigationProp<
+  MatchStackParamList,
+  "Match"
+>;
+
 type Props = {
   route: MatchScreenRouteProp;
+  navigation: MatchScreenNavigationProp;
 };
 
-export const MatchScreen = ({ route }: Props) => {
+export const MatchScreen = ({ route, navigation }: Props) => {
   const dispatch = useDispatch();
   const { matchDetails, error } = useSelector(
     (state: RootState) => state.matchDetails
@@ -99,9 +107,18 @@ export const MatchScreen = ({ route }: Props) => {
             {matchDetails.location.city}
           </Text>
         </View>
-        <View style={styles.mapContainer}>
-          <Image source={require("../../../assets/images/sample_map.png")} />
-        </View>
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate("Map", {
+              location: matchDetails.location,
+              readonly: true,
+            });
+          }}
+        >
+          <View style={styles.mapContainer}>
+            <Image source={require("../../../assets/images/sample_map.png")} />
+          </View>
+        </TouchableOpacity>
 
         <BasicInformationHeader
           headerText={startDate + " | " + startTime + " - " + endTime}

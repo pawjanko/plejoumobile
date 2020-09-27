@@ -45,7 +45,9 @@ export const AppNavigator = () => {
         }
       }
     };
-    tryLogin();
+    tryLogin().catch((reason) =>
+      console.log("Reason returned when trying to login " + reason)
+    );
   }, [dispatch]);
 
   if (isFetchingTokenFromStorage) {

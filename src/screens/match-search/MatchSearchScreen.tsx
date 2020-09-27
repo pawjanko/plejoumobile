@@ -14,7 +14,6 @@ import { Match } from "../../model/match/Match";
 import { SortingButton } from "../../components/match/SortingButton";
 import { AddressInput } from "../../components/match/AddressInput";
 import { MatchCard } from "../../components/match/MatchCard";
-import { Location } from "../../model/match/Location";
 import { useDispatch, useSelector } from "react-redux";
 import { SortingOption } from "../../model/match/SortingOption";
 import { translate } from "../../services/translation/Translate";
@@ -52,11 +51,7 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
   }, [dispatch, loadMatches]);
 
   //TODO default value should be set with usage of user's localization
-  const [location, setLocation] = useState<Location>({
-    street: "",
-    city: "",
-    streetNumber: "",
-  });
+  const [location, setLocation] = useState<string>("");
 
   const [sortingOption, setSortingOption] = useState<SortingOption>(
     SortingOption.DISTANCE
@@ -108,10 +103,8 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
   return (
     <View style={styles.screen}>
       <AddressInput
-        inputValue={location.street}
-        onChangeText={(text: string) =>
-          setLocation({ street: text, city: "", streetNumber: "" })
-        }
+        inputValue={location}
+        onChangeText={(text: string) => setLocation(text)}
         placeholder={enterLocation}
       />
       <View style={styles.sortContainer}>

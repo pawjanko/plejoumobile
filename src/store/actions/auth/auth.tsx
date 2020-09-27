@@ -8,8 +8,12 @@ import {
   STORE_TOKENS,
   STORED_TOKENS_EXPIRED,
 } from "../../types/auth/auth";
-import {createUser, getTokens, refreshToken,} from "../../../transport/api/authApi";
-import {store} from "../../store";
+import {
+  createUser,
+  getTokens,
+  refreshToken,
+} from "../../../transport/api/authApi";
+import { store } from "../../store";
 import AsyncStorage from "@react-native-community/async-storage";
 
 export const registerUser = (dto: CreateUserDto) => {
@@ -72,6 +76,7 @@ export const obtainTokens = (email: string, password: string) => {
   };
 };
 
+//TODO sooner or later we have to fix this action by wrapping with middleware like we do everywhere else (error appear)
 export const getRefreshedAccessToken = async (tokenToRefresh: string) => {
   store.dispatch({ type: REFRESH_TOKENS });
   let response = await refreshToken(tokenToRefresh);
@@ -88,6 +93,7 @@ export const getRefreshedAccessToken = async (tokenToRefresh: string) => {
 
   saveAuthDataToStorage(responseData.refresh_token, refreshTokenExpiration);
   await store.dispatch(
+    // @ts-ignore
     authenticate(
       responseData.access_token,
       responseData.refresh_token,
