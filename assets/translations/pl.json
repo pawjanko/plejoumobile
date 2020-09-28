@@ -22,8 +22,8 @@
   "matchSearch": {
     "sort": {
       "distance": "Najbliższy",
-      "price": "Za darmo",
-      "participants": "Max graczy",
+      "price": "Free",
+      "participants": "Liczba graczy",
       "latest": "Najnowsze"
     },
     "errorHeadline": "Wystąpił błąd",

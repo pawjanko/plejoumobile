@@ -17,7 +17,11 @@ import { MatchCard } from "../../components/match/MatchCard";
 import { useDispatch, useSelector } from "react-redux";
 import { SortingOption } from "../../model/match/SortingOption";
 import { translate } from "../../services/translation/Translate";
-import { fetchMatches, sortMatches } from "../../store/actions/matches/matches";
+import {
+  fetchMatches,
+  sortMatches,
+  storeUserLocation,
+} from "../../store/actions/matches/matches";
 import { RootState } from "../../store/store";
 import { BACKGROUND } from "../../constants/colors";
 
@@ -32,15 +36,22 @@ type Props = {
 
 export const MatchSearchScreen = ({ navigation }: Props) => {
   const { matches, error } = useSelector((state: RootState) => state.matches);
+  const { userLocation } = useSelector((state: RootState) => state.matches);
+
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [location, setLocation] = useState<string>("");
+
+  const [sortingOption, setSortingOption] = useState<SortingOption>();
+
   const dispatch = useDispatch();
+
   const refreshMessage = translate("translation:matchSearch:refresh");
   const errorMessage = translate("translation:matchSearch:errorHeadline");
   const loadingMessage = translate("translation:matchSearch:lackOfMatches");
   const enterLocation = translate("translation:matchSearch:enterLocation");
 
   const loadMatches = useCallback(async () => {
-    await dispatch(fetchMatches());
+    dispatch(fetchMatches());
   }, [dispatch]);
 
   useEffect(() => {
@@ -50,14 +61,20 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
     });
   }, [dispatch, loadMatches]);
 
-  //TODO default value should be set with usage of user's localization
-  const [location, setLocation] = useState<string>("");
-
-  const [sortingOption, setSortingOption] = useState<SortingOption>(
-    SortingOption.DISTANCE
-  );
+  useEffect(() => {
+    if (SortingOption.DISTANCE === sortingOption && userLocation) {
+      dispatch(sortMatches(sortingOption));
+    }
+  }, [userLocation]);
 
   const sortByHandler = (sortingOption: SortingOption) => {
+    if (SortingOption.DISTANCE === sortingOption && !userLocation) {
+      dispatch(storeUserLocation());
+      if (!userLocation) {
+        setSortingOption(sortingOption);
+        return;
+      }
+    }
     setSortingOption(sortingOption);
     dispatch(sortMatches(sortingOption));
   };
@@ -148,7 +165,7 @@ const styles = StyleSheet.create({
   sortContainer: {
     marginTop: 16,
     flexDirection: "row",
-    justifyContent: "space-between",
+    marginRight: 16,
   },
   cardContainer: {
     marginTop: 24,

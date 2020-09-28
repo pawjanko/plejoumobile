@@ -1,15 +1,18 @@
 import { Match } from "../../../model/match/Match";
 import {
-  STORE_MATCHES,
   FETCH_MATCHES_FAILED,
   MatchesActionTypes,
   MatchesState,
   SORT_MATCHES,
+  STORE_MATCHES,
+  STORE_USER_LOCATION,
 } from "../../types/matches/matches";
 import { SortingOption } from "../../../model/match/SortingOption";
 
 const initialState: MatchesState = {
   matches: [],
+  // @ts-ignore
+  userLocation: null,
   error: false,
 };
 
@@ -75,6 +78,11 @@ const matchesReducer = (
       return {
         ...state,
         error: true,
+      };
+    case STORE_USER_LOCATION:
+      return {
+        ...state,
+        userLocation: action.userLocation,
       };
     default:
       return state;
