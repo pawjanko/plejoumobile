@@ -28,8 +28,7 @@
     },
     "errorHeadline": "Error occurred",
     "lackOfMatches": "Lack of matches",
-    "refresh": "Refresh",
-    "enterLocation": "Enter location"
+    "refresh": "Refresh"
   },
   "matchCard": {
     "players": "players",

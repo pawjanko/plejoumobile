@@ -31,10 +31,9 @@ export const SortingButton = (props: Props) => {
 
 const styles = StyleSheet.create({
   buttonContainer: {
-    marginRight: 12,
     backgroundColor: BACKGROUND,
     paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingHorizontal: 8,
   },
   backgroundContainer: {
     backgroundColor: BACKGROUND,
@@ -57,7 +56,7 @@ const styles = StyleSheet.create({
     color: PRIMARY_TEXT,
     fontFamily: "Muli",
     fontStyle: "normal",
-    fontWeight: "normal",
+    fontWeight: "400",
     lineHeight: 16,
     fontSize: 13,
   },

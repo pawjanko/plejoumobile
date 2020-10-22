@@ -12,8 +12,6 @@ import {
 import { StackNavigationProp } from "@react-navigation/stack";
 import { MatchStackParamList } from "../../navigations/MatchNavigator";
 import { Match } from "../../model/match/Match";
-import { SortingButton } from "../../components/match/SortingButton";
-import { AddressInput } from "../../components/match/AddressInput";
 import { MatchCard } from "../../components/match/MatchCard";
 import { useDispatch, useSelector } from "react-redux";
 import { SortingOption } from "../../model/match/SortingOption";
@@ -26,6 +24,7 @@ import {
 import { RootState } from "../../store/store";
 import { BACKGROUND, RED } from "../../constants/colors";
 import { FloatingAction } from "react-native-floating-action";
+import { SortingComponent } from "../../components/match/SortingComponent";
 
 type MatchSearchScreenNavigationProp = StackNavigationProp<
   MatchStackParamList,
@@ -37,20 +36,15 @@ type Props = {
 };
 
 export const MatchSearchScreen = ({ navigation }: Props) => {
-  const { matches, error } = useSelector((state: RootState) => state.matches);
-  const { userLocation } = useSelector((state: RootState) => state.matches);
-
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [location, setLocation] = useState<string>("");
-
-  const [sortingOption, setSortingOption] = useState<SortingOption>();
-
-  const dispatch = useDispatch();
-
   const refreshMessage = translate("translation:matchSearch:refresh");
   const errorMessage = translate("translation:matchSearch:errorHeadline");
   const loadingMessage = translate("translation:matchSearch:lackOfMatches");
-  const enterLocation = translate("translation:matchSearch:enterLocation");
+
+  const { matches, error } = useSelector((state: RootState) => state.matches);
+  const { userLocation } = useSelector((state: RootState) => state.matches);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [sortingOption, setSortingOption] = useState<SortingOption>();
+  const dispatch = useDispatch();
 
   const loadMatches = useCallback(async () => {
     dispatch(fetchMatches());
@@ -122,33 +116,10 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
   return (
     <View style={styles.screen}>
       <ScrollView>
-        <AddressInput
-          inputValue={location}
-          onChangeText={(text: string) => setLocation(text)}
-          placeholder={enterLocation}
+        <SortingComponent
+          sortingOption={sortingOption}
+          onPress={(sortingOption) => sortByHandler(sortingOption)}
         />
-        <View style={styles.sortContainer}>
-          <SortingButton
-            title={translate("translation:matchSearch:sort:price")}
-            onPress={() => sortByHandler(SortingOption.PRICE)}
-            sortBy={SortingOption.PRICE === sortingOption}
-          />
-          <SortingButton
-            title={translate("translation:matchSearch:sort:distance")}
-            onPress={() => sortByHandler(SortingOption.DISTANCE)}
-            sortBy={SortingOption.DISTANCE === sortingOption}
-          />
-          <SortingButton
-            title={translate("translation:matchSearch:sort:participants")}
-            onPress={() => sortByHandler(SortingOption.PARTICIPANTS)}
-            sortBy={SortingOption.PARTICIPANTS === sortingOption}
-          />
-          <SortingButton
-            title={translate("translation:matchSearch:sort:latest")}
-            onPress={() => sortByHandler(SortingOption.DATE)}
-            sortBy={SortingOption.DATE === sortingOption}
-          />
-        </View>
         <View style={styles.cardContainer}>{listOfMatches}</View>
       </ScrollView>
       <FloatingAction
@@ -176,10 +147,6 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "column",
   },
-  sortContainer: {
-    marginTop: 16,
-    flexDirection: "row",
-  },
   cardContainer: {
     marginTop: 24,
   },
@@ -187,10 +154,5 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-  },
-  actionButtonIcon: {
-    fontSize: 20,
-    height: 22,
-    color: "white",
   },
 });

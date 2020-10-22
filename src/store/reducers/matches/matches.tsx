@@ -24,8 +24,8 @@ const compareBySortingOption = (
   switch (sortingOption) {
     case SortingOption.DISTANCE: {
       //TODO alphabetical, ofc will be handled properly
-      if (match.location.street > secondMatch.location.street) return 1;
-      if (match.location.street < secondMatch.location.street) return -1;
+      if (match.location.name > secondMatch.location.name) return 1;
+      if (match.location.name < secondMatch.location.name) return -1;
       return 0;
     }
     case SortingOption.DATE: {

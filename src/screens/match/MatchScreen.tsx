@@ -103,8 +103,7 @@ export const MatchScreen = ({ route, navigation }: Props) => {
       <View>
         <View style={styles.addressContainer}>
           <Text style={styles.addressText}>
-            {matchDetails.location.street} {matchDetails.location.streetNumber},{" "}
-            {matchDetails.location.city}
+            {matchDetails.location.name}
           </Text>
         </View>
         <TouchableOpacity

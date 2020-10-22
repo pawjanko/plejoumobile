@@ -22,14 +22,13 @@
   "matchSearch": {
     "sort": {
       "distance": "Najbliższy",
-      "price": "Free",
-      "participants": "Liczba graczy",
-      "latest": "Najnowsze"
+      "price": "Za darmo",
+      "participants": "Max graczy",
+      "latest": "Nadchodzące"
     },
     "errorHeadline": "Wystąpił błąd",
     "lackOfMatches": "Brak aktywnych wydarzeń",
-    "refresh": "Odśwież",
-    "enterLocation": "Wprowadź adres"
+    "refresh": "Odśwież"
   },
   "matchCard": {
     "players": "graczy",

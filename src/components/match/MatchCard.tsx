@@ -37,10 +37,7 @@ export const MatchCard = ({ match, onMatchPress }: Props) => {
       <View style={styles.matchContainer}>
         {founderLabel}
         <View style={styles.headerContainer}>
-          <Text style={styles.headerText}>
-            {match.location.street} {match.location.streetNumber},{" "}
-            {match.location.city}
-          </Text>
+          <Text style={styles.headerText}>{match.location.name}</Text>
         </View>
         <View style={styles.dateContainer}>
           <Text style={styles.dataText}>
