@@ -11,5 +11,6 @@ export interface Match {
   location: Location;
   price: Price;
   spots: number;
+  //TODO where used, should be translated
   level: string;
 }

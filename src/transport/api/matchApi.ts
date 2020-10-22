@@ -1,4 +1,5 @@
 import axios from "axios";
+import { CreateMatchDto } from "../dtos/CreateMatchDto";
 
 export const getMatches = () => {
   return axios.get("http://localhost:8080/v1/matches", {
@@ -11,6 +12,15 @@ export const getMatches = () => {
 
 export const getMatchDetails = (id: string) => {
   return axios.get(`http://localhost:8080/v1/matches/${id}`, {
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+  });
+};
+
+export const createMatch = (match: CreateMatchDto) => {
+  return axios.post(`http://localhost:8080/v1/matches`, match, {
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",

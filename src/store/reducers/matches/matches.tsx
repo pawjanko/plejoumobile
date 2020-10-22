@@ -35,7 +35,7 @@ const compareBySortingOption = (
       );
     }
     case SortingOption.PRICE: {
-      if (match.price === null) {
+      if (match.price === null || match.price.amount === null) {
         return -1;
       } else if (secondMatch.price === null) {
         return 1;

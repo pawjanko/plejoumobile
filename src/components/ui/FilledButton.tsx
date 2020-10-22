@@ -8,9 +8,9 @@ type Props = {
   onPress: () => void;
 };
 
-export const Button = (props: Props) => {
+export const FilledButton = (props: Props) => {
   return (
-    <TouchableItem style={styles.touchableStyle} onPress={props.onPress}>
+    <TouchableItem style={styles.buttonContainer} onPress={props.onPress}>
       <View>
         <Text style={styles.buttonText}>{props.title}</Text>
       </View>
@@ -19,7 +19,7 @@ export const Button = (props: Props) => {
 };
 
 const styles = StyleSheet.create({
-  touchableStyle: {
+  buttonContainer: {
     overflow: "hidden",
     backgroundColor: RED,
     borderRadius: 8,

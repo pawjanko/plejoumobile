@@ -1,5 +1,7 @@
-import {SortingOption} from "../../../model/match/SortingOption";
+import { SortingOption } from "../../../model/match/SortingOption";
 import {
+  CREATE_MATCH,
+  CREATE_MATCH_FAILED,
   FETCH_MATCHES,
   FETCH_MATCHES_FAILED,
   FETCH_USER_LOCATION_FAILED,
@@ -9,10 +11,11 @@ import {
   STORE_USER_LOCATION,
   VERIFY_LOCATION_PERMISSION,
 } from "../../types/matches/matches";
-import {getMatches} from "../../../transport/api/matchApi";
-import {Coordinates} from "../../../model/user/Coordinates";
+import { createMatch, getMatches } from "../../../transport/api/matchApi";
+import { Coordinates } from "../../../model/user/Coordinates";
 import * as Permissions from "expo-permissions";
 import * as Location from "expo-location";
+import { CreateMatchDto } from "../../../transport/dtos/CreateMatchDto";
 
 export const fetchMatches = () => {
   //TODO define types of ThunkActions
@@ -48,10 +51,7 @@ export const sortMatches = (
 
 const verifyPermissions = async () => {
   const result = await Permissions.askAsync(Permissions.LOCATION);
-  if (result.status !== "granted") {
-    return false;
-  }
-  return true;
+  return result.status === "granted";
 };
 
 export const storeUserLocation = () => {
@@ -75,6 +75,21 @@ export const storeUserLocation = () => {
       });
     } catch (err) {
       dispatch({ type: FETCH_USER_LOCATION_FAILED });
+    }
+  };
+};
+
+export const addNewMatch = (match: CreateMatchDto) => {
+  return async (dispatch: any) => {
+    dispatch({ type: CREATE_MATCH });
+    try {
+      let response = await createMatch(match);
+      if (response.status !== 200) {
+        throw new Error("Something went wrong");
+      }
+      dispatch(fetchMatches());
+    } catch (exception) {
+      dispatch({ type: CREATE_MATCH_FAILED });
     }
   };
 };

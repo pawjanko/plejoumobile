@@ -1,8 +1,9 @@
 export const mapToDate = (dateTime: Date) => {
   //TODO mapper for literal presentation of date -> Today/Tomorrow/Yesterday
-  const month = addLeadingZero(dateTime.getMonth());
+  const day = addLeadingZero(dateTime.getDate());
+  const month = addLeadingZero(dateTime.getMonth() + 1);
 
-  return dateTime.getDate() + "/" + month + "/" + dateTime.getFullYear();
+  return day + "/" + month + "/" + dateTime.getFullYear();
 };
 
 export const mapToTime = (dateTime: Date) => {

@@ -7,13 +7,15 @@ import { User } from "../model/user/User";
 import { ParticipantsScreen } from "../screens/match/participants/ParticipantsScreen";
 import { BackIcon } from "../../assets/icons/back/BackIcon";
 import { MapScreen } from "../screens/match/map/MapScreen";
-import { Location } from "../model/match/Location";
+import { AddEditMatchScreen } from "../screens/add-edit-match/AddEditMatchScreen";
+import { Coordinates } from "../model/user/Coordinates";
 
 export type MatchStackParamList = {
   MatchSearch: undefined;
   Match: { id: string };
   Participants: { participants: User[] };
-  Map: { location: Location; readonly: boolean };
+  Map: { coordinates: Coordinates; readonly: boolean };
+  AddEditMatch: { coordinates: Coordinates };
 };
 
 const Stack = createStackNavigator<MatchStackParamList>();
@@ -49,6 +51,15 @@ export const MatchNavigator = () => {
       <Stack.Screen
         name={"Map"}
         component={MapScreen}
+        options={{
+          title: "",
+          headerStyle: styles.transparentHeader,
+          headerBackImage: () => <BackIcon />,
+        }}
+      />
+      <Stack.Screen
+        name={"AddEditMatch"}
+        component={AddEditMatchScreen}
         options={{
           title: "",
           headerStyle: styles.transparentHeader,

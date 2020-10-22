@@ -29,7 +29,7 @@
     "errorHeadline": "Error occurred",
     "lackOfMatches": "Lack of matches",
     "refresh": "Refresh",
-    "enterLocation": "Enter location     "
+    "enterLocation": "Enter location"
   },
   "matchCard": {
     "players": "players",
@@ -43,7 +43,38 @@
     "participants": "Participants",
     "activityEntries": "Activity entries",
     "yourComment": "Your comment",
-    "writeComment": "Write a comment     ",
+    "writeComment": "Write a comment",
     "showParticipants": "Show participants"
+  },
+  "addEditMatch": {
+    "addMatch": "Add match",
+    "locationName": "Location name",
+    "enterLocationName": "Enter location",
+    "location": "Location",
+    "markOnMap": "Mark on map",
+    "date": "Date",
+    "enterDate": "Enter date",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "price": "Price",
+    "enterPrice": "Enter price",
+    "freeMatch": "Free match",
+    "searchedPlayers": "Players searched",
+    "enterSearchedPlayersCount": "Number of players",
+    "maxPlayersCount": "Max players",
+    "enterMaxPlayers": "Max number of players ",
+    "from": "from",
+    "playersConfirmation": "Way of confirming players",
+    "choosePlayersConfirmation": "Choose way of confirming players",
+    "level": "Level of game",
+    "chooseGameLevel": "Choose level of game",
+    "matchDescription": "Description",
+    "enterMatchDescription": "Enter description",
+    "createMatch": "Create a match",
+    "easyLevel": "Easy",
+    "mediumLevel": "Medium",
+    "hardLevel": "Hard",
+    "host": "Host",
+    "lack": "-"
   }
 }

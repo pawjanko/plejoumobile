@@ -55,6 +55,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   input: {
+    width: "50%",
     marginLeft: 16,
     fontFamily: "Muli",
     fontStyle: "normal",

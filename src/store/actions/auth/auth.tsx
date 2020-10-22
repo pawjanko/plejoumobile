@@ -15,6 +15,7 @@ import {
 } from "../../../transport/api/authApi";
 import { store } from "../../store";
 import AsyncStorage from "@react-native-community/async-storage";
+import {CreateUserDto} from "../../../transport/dtos/CreateUserDto";
 
 export const registerUser = (dto: CreateUserDto) => {
   return async (dispatch: any) => {

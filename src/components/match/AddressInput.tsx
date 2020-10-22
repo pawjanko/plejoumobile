@@ -57,7 +57,7 @@ export const AddressInput = (props: Props) => {
   if (!isLocationEnabled) {
     locationIcon = (
       <TouchableOpacity onPress={locationHandler}>
-        <View style={styles.localizationPicker}>
+        <View style={styles.datePickerContainer}>
           <Image
             style={styles.icon}
             source={require("../../../assets/icons/set-location/set_location.png")}
@@ -103,10 +103,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "flex-start",
   },
-  localizationPicker: {
+  datePickerContainer: {
     marginRight: 8,
   },
   input: {
+    width: "50%",
     marginLeft: 8,
     fontFamily: "Muli",
     fontStyle: "normal",
@@ -116,7 +117,7 @@ const styles = StyleSheet.create({
     color: PRIMARY_TEXT,
   },
   icon: {
-    marginLeft: 16,
+    marginLeft: 12,
     width: 18,
     height: 18,
   },

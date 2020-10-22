@@ -12,7 +12,7 @@ export const SortingButton = (props: Props) => {
   return (
     <TouchableOpacity
       style={[
-        styles.touchableStyle,
+        styles.buttonContainer,
         props.sortBy ? styles.touchedButtonBorder : {},
       ]}
       onPress={props.onPress}
@@ -30,8 +30,8 @@ export const SortingButton = (props: Props) => {
 };
 
 const styles = StyleSheet.create({
-  touchableStyle: {
-    marginRight: 16,
+  buttonContainer: {
+    marginRight: 12,
     backgroundColor: BACKGROUND,
     paddingVertical: 8,
     paddingHorizontal: 12,

@@ -1,4 +1,5 @@
 import axios from "axios";
+import {CreateUserDto} from "../dtos/CreateUserDto";
 
 export const getTokens = (formData: URLSearchParams) => {
   return axios.post(

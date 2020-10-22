@@ -16,13 +16,13 @@ type Props = {
 
 export const MatchCard = ({ match, onMatchPress }: Props) => {
   const priceText =
-    match.price != null
+    //TODO fix backend values where Price can't be null and make below statement based on isFree value
+    match.price != null && match.price.amount != null
       ? match.price.amount + " " + match.price.currency
       : "Free";
   const startDate = mapToDate(new Date(match.startDate));
   const startTime = mapToTime(new Date(match.startDate));
   const endTime = mapToTime(new Date(match.endDate));
-
   let founderLabel;
   //TODO we logged user's id will equal founder one, we should display a founder label
   if (match.host.name === "participant 7") {
@@ -47,6 +47,7 @@ export const MatchCard = ({ match, onMatchPress }: Props) => {
             {startDate} | {startTime} - {endTime}
           </Text>
         </View>
+
         <View style={styles.dataContainer}>
           <View style={styles.participantsContainer}>
             <View style={styles.icon}>
@@ -59,11 +60,13 @@ export const MatchCard = ({ match, onMatchPress }: Props) => {
               </Text>
             </View>
           </View>
+
           <View style={styles.levelAndPriceContainer}>
             <View style={styles.levelContainer}>
               <View style={styles.icon}>
                 <LevelIcon />
               </View>
+              {/*TODO match level has to be translated*/}
               <View>
                 <Text style={styles.dataText}>{match.level}</Text>
               </View>
@@ -91,7 +94,7 @@ const styles = StyleSheet.create({
     backgroundColor: WHITE,
     overflow: "hidden",
     borderRadius: 10,
-    shadowColor: "#EEF1F8",
+    shadowColor: "#EEF1F8", //TODO
     paddingHorizontal: 16,
   },
   headerContainer: {

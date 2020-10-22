@@ -18,7 +18,7 @@ import { MatchScreenTopTabNavigator } from "../../navigations/MatchScreenTopTabN
 import { mapToDate, mapToTime } from "../../services/mapper/DateMapper";
 import { BasicInformationHeader } from "../../components/match-details/BasicInformationHeader";
 import { INDICATOR, PRIMARY_TEXT, WHITE } from "../../constants/colors";
-import { Button } from "../../components/ui/Button";
+import { FilledButton } from "../../components/ui/FilledButton";
 import { LevelIcon } from "../../../assets/icons/level/LevelIcon";
 import { DateIcon } from "../../../assets/icons/date/DateIcon";
 import { PriceIcon } from "../../../assets/icons/price/PriceIcon";
@@ -68,7 +68,7 @@ export const MatchScreen = ({ route, navigation }: Props) => {
     displayedMatch = (
       <View style={styles.centered}>
         <Text>{errorMessage}</Text>
-        <Button title={refreshMessage} onPress={loadMatchDetails} />
+        <FilledButton title={refreshMessage} onPress={loadMatchDetails} />
       </View>
     );
   } else if (isLoading) {
@@ -110,7 +110,7 @@ export const MatchScreen = ({ route, navigation }: Props) => {
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("Map", {
-              location: matchDetails.location,
+              coordinates: matchDetails.location,
               readonly: true,
             });
           }}
@@ -134,8 +134,8 @@ export const MatchScreen = ({ route, navigation }: Props) => {
           headerText={matchDetails.level}
           iconComponent={<LevelIcon />}
         />
-        <View style={styles.touchableStyle}>
-          <Button title={join} onPress={() => {}} />
+        <View style={styles.buttonContainer}>
+          <FilledButton title={join} onPress={() => {}} />
         </View>
         <View style={styles.border} />
         <View style={styles.tabContainer}>
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
-  touchableStyle: {
+  buttonContainer: {
     width: "100%",
     marginTop: 8,
     marginBottom: 24,

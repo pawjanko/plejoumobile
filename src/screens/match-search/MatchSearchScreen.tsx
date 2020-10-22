@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Button,
   FlatList,
+  ScrollView,
   StatusBar,
   StyleSheet,
   Text,
@@ -23,7 +24,8 @@ import {
   storeUserLocation,
 } from "../../store/actions/matches/matches";
 import { RootState } from "../../store/store";
-import { BACKGROUND } from "../../constants/colors";
+import { BACKGROUND, RED } from "../../constants/colors";
+import { FloatingAction } from "react-native-floating-action";
 
 type MatchSearchScreenNavigationProp = StackNavigationProp<
   MatchStackParamList,
@@ -119,34 +121,46 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
 
   return (
     <View style={styles.screen}>
-      <AddressInput
-        inputValue={location}
-        onChangeText={(text: string) => setLocation(text)}
-        placeholder={enterLocation}
+      <ScrollView>
+        <AddressInput
+          inputValue={location}
+          onChangeText={(text: string) => setLocation(text)}
+          placeholder={enterLocation}
+        />
+        <View style={styles.sortContainer}>
+          <SortingButton
+            title={translate("translation:matchSearch:sort:price")}
+            onPress={() => sortByHandler(SortingOption.PRICE)}
+            sortBy={SortingOption.PRICE === sortingOption}
+          />
+          <SortingButton
+            title={translate("translation:matchSearch:sort:distance")}
+            onPress={() => sortByHandler(SortingOption.DISTANCE)}
+            sortBy={SortingOption.DISTANCE === sortingOption}
+          />
+          <SortingButton
+            title={translate("translation:matchSearch:sort:participants")}
+            onPress={() => sortByHandler(SortingOption.PARTICIPANTS)}
+            sortBy={SortingOption.PARTICIPANTS === sortingOption}
+          />
+          <SortingButton
+            title={translate("translation:matchSearch:sort:latest")}
+            onPress={() => sortByHandler(SortingOption.DATE)}
+            sortBy={SortingOption.DATE === sortingOption}
+          />
+        </View>
+        <View style={styles.cardContainer}>{listOfMatches}</View>
+      </ScrollView>
+      <FloatingAction
+        buttonSize={50}
+        color={RED}
+        distanceToEdge={15}
+        animated={false}
+        showBackground={false}
+        onPressMain={() => {
+          navigation.navigate("AddEditMatch", { coordinates: userLocation });
+        }}
       />
-      <View style={styles.sortContainer}>
-        <SortingButton
-          title={translate("translation:matchSearch:sort:price")}
-          onPress={() => sortByHandler(SortingOption.PRICE)}
-          sortBy={SortingOption.PRICE === sortingOption}
-        />
-        <SortingButton
-          title={translate("translation:matchSearch:sort:distance")}
-          onPress={() => sortByHandler(SortingOption.DISTANCE)}
-          sortBy={SortingOption.DISTANCE === sortingOption}
-        />
-        <SortingButton
-          title={translate("translation:matchSearch:sort:participants")}
-          onPress={() => sortByHandler(SortingOption.PARTICIPANTS)}
-          sortBy={SortingOption.PARTICIPANTS === sortingOption}
-        />
-        <SortingButton
-          title={translate("translation:matchSearch:sort:latest")}
-          onPress={() => sortByHandler(SortingOption.DATE)}
-          sortBy={SortingOption.DATE === sortingOption}
-        />
-      </View>
-      <View style={styles.cardContainer}>{listOfMatches}</View>
     </View>
   );
 };
@@ -165,7 +179,6 @@ const styles = StyleSheet.create({
   sortContainer: {
     marginTop: 16,
     flexDirection: "row",
-    marginRight: 16,
   },
   cardContainer: {
     marginTop: 24,
@@ -174,5 +187,10 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+  },
+  actionButtonIcon: {
+    fontSize: 20,
+    height: 22,
+    color: "white",
   },
 });
