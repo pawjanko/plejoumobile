@@ -12,6 +12,7 @@ import {
   getRefreshedAccessToken,
   storedTokensExpired,
 } from "../store/actions/auth/auth";
+import {BottomTabNavigator} from "./BottomTabNavigator";
 
 export const AppNavigator = () => {
   const hasValidAccessToken = useSelector(
@@ -55,7 +56,7 @@ export const AppNavigator = () => {
   }
   return (
     <NavigationContainer>
-      {hasValidAccessToken && <MatchNavigator />}
+      {hasValidAccessToken && <BottomTabNavigator />}
       {!hasValidAccessToken && <AuthNavigator />}
     </NavigationContainer>
   );
