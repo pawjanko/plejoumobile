@@ -7,6 +7,7 @@ import {
 } from "../../types/auth/auth";
 
 const initialState: AuthsState = {
+  userId: null,
   tokens: {
     accessToken: null,
     accessTokenExpiresIn: null,
@@ -25,6 +26,7 @@ const authReducer = (
     case STORE_TOKENS:
       return {
         ...state,
+        userId: action.userId,
         tokens: action.tokens,
         isFetchingTokenFromStorage: action.isFetchingTokenFromStorage,
       };

@@ -1,6 +1,7 @@
 import { Tokens } from "../../../model/auth/Tokens";
 
 export interface AuthsState {
+  userId: string | null;
   tokens: Tokens;
   isFetchingTokenFromStorage: boolean;
 }
@@ -24,6 +25,7 @@ interface REFRESH_TOKENS {
 
 interface STORE_TOKENS {
   type: typeof STORE_TOKENS;
+  userId: string | null;
   tokens: Tokens;
   isFetchingTokenFromStorage: boolean;
 }

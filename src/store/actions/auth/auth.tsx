@@ -15,7 +15,8 @@ import {
 } from "../../../transport/api/authApi";
 import { store } from "../../store";
 import AsyncStorage from "@react-native-community/async-storage";
-import {CreateUserDto} from "../../../transport/dtos/CreateUserDto";
+import { CreateUserDto } from "../../../transport/dtos/CreateUserDto";
+import { getUserId } from "../../../util/jwt";
 
 export const registerUser = (dto: CreateUserDto) => {
   return async (dispatch: any) => {
@@ -118,6 +119,7 @@ const authenticate = (
     try {
       dispatch({
         type: STORE_TOKENS,
+        userId: getUserId(token),
         tokens: {
           accessToken: token,
           refreshToken: refreshToken,
