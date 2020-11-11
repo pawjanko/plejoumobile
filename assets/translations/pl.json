@@ -43,7 +43,9 @@
     "activityEntries": "Historia aktywności",
     "yourComment": "Twój komentarz",
     "writeComment": "Wpisz swój komentarz",
-    "showParticipants": "Zobacz użytkowników"
+    "showParticipants": "Zobacz użytkowników",
+    "information": "Informacje",
+    "discussion": "Dyskusja"
   },
   "addEditMatch": {
     "addMatch": "Dodaj wydarzenie",
@@ -91,5 +93,14 @@
       "endTime": "Wybierz godzinę zakończenia",
       "timeComparison": "Godzina ropoczęcia nie może przekraczać godziny zakończenia"
     }
+  },
+  "myMatches": {
+    "errorHeadline": "Wystąpił błąd",
+    "noActiveMatches": "Nie bierzesz jeszcze udziału w żadnym wydarzeniu",
+    "noFinishedMatches": "Nie wziąłeś jeszcze udziału w żadnym wydarzeniu",
+    "refresh": "Odśwież",
+    "header": "Moje wydarzenia",
+    "active": "Aktywne",
+    "finished": "Zakończone"
   }
 }

@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { MatchStackParamList } from "../../navigations/MatchNavigator";
+import { MatchSearchStackParamList } from "../../navigations/MatchSearchNavigator";
 import { Match } from "../../model/match/Match";
 import { MatchCard } from "../../components/match/MatchCard";
 import { useDispatch, useSelector } from "react-redux";
@@ -27,7 +27,7 @@ import { FloatingAction } from "react-native-floating-action";
 import { SortingComponent } from "../../components/match/SortingComponent";
 
 type MatchSearchScreenNavigationProp = StackNavigationProp<
-  MatchStackParamList,
+  MatchSearchStackParamList,
   "MatchSearch"
 >;
 

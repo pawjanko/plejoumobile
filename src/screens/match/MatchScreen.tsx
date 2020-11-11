@@ -9,7 +9,7 @@ import {
   View,
   YellowBox,
 } from "react-native";
-import { MatchStackParamList } from "../../navigations/MatchNavigator";
+import { MatchSearchStackParamList } from "../../navigations/MatchSearchNavigator";
 import { RouteProp } from "@react-navigation/native";
 import { useDispatch, useSelector } from "react-redux";
 import { translate } from "../../services/translation/Translate";
@@ -28,10 +28,10 @@ import { StackNavigationProp } from "@react-navigation/stack";
 // based on https://github.com/GeekyAnts/NativeBase/issues/2947
 YellowBox.ignoreWarnings(["VirtualizedLists should never be nested"]); // TODO: Remove when fixed
 
-type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Match">;
+type MatchScreenRouteProp = RouteProp<MatchSearchStackParamList, "Match">;
 
 type MatchScreenNavigationProp = StackNavigationProp<
-  MatchStackParamList,
+  MatchSearchStackParamList,
   "Match"
 >;
 
@@ -102,9 +102,7 @@ export const MatchScreen = ({ route, navigation }: Props) => {
     displayedMatch = (
       <View>
         <View style={styles.addressContainer}>
-          <Text style={styles.addressText}>
-            {matchDetails.location.name}
-          </Text>
+          <Text style={styles.addressText}>{matchDetails.location.name}</Text>
         </View>
         <TouchableOpacity
           onPress={() => {

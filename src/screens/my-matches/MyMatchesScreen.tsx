@@ -1,12 +1,90 @@
-import React from "react";
-import {StyleSheet, Text, View} from "react-native";
+import React, { useCallback, useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { useDispatch } from "react-redux";
+import { translate } from "../../services/translation/Translate";
+import { BACKGROUND, PRIMARY_TEXT } from "../../constants/colors";
+import { fetchUserMatches } from "../../store/actions/my-matches/matches";
+import { MyMatchesTopTabNavigator } from "../../navigations/MyMatchesTopTabNavigator";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { MyMatchesStackParamList } from "../../navigations/MyMatchesNavigator";
+
+export type MyMatchesScreenNavigationProp = StackNavigationProp<
+  MyMatchesStackParamList,
+  "MyMatches"
+>;
 
 export const MyMatchesScreen = () => {
-    return (
-        <View>
-            <Text>My matches screen</Text>
-        </View>
-    )
-}
+  const myMatchesHeader = translate("translation:myMatches:header");
 
-const styles = StyleSheet.create({})
+  const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  const loadMatches = useCallback(async () => {
+    //TODO should be userId from authData
+    dispatch(fetchUserMatches("573e1fb3-c1bc-4567-8fcd-d10f8e369123"));
+  }, [dispatch]);
+
+  useEffect(() => {
+    loadMatches().then(() => {
+      setIsLoading(false);
+    });
+  }, [dispatch, loadMatches]);
+
+  return (
+    <View style={styles.screen}>
+      <View style={styles.headerContainer}>
+        <Text style={styles.headerText}>{myMatchesHeader}</Text>
+      </View>
+      {isLoading ? (
+        <View style={styles.centered}>
+          <ActivityIndicator size={"large"} />
+        </View>
+      ) : (
+        <View style={styles.tabContainer}>
+          <MyMatchesTopTabNavigator />
+        </View>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  screen: {
+    // @ts-ignore
+    marginTop: StatusBar.currentHeight,
+    backgroundColor: BACKGROUND,
+    height: "100%",
+    width: "100%",
+    paddingHorizontal: 16,
+    flex: 1,
+    flexDirection: "column",
+  },
+  headerContainer: {
+    width: "100%",
+    marginTop: 72,
+    marginBottom: 8,
+  },
+  headerText: {
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "bold",
+    fontSize: 23,
+    lineHeight: 32,
+    color: PRIMARY_TEXT,
+  },
+  tabContainer: {
+    flex: 1,
+    marginTop: 24,
+  },
+  centered: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});

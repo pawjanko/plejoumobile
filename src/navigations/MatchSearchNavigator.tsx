@@ -10,7 +10,7 @@ import { MapScreen } from "../screens/match/map/MapScreen";
 import { AddEditMatchScreen } from "../screens/add-edit-match/AddEditMatchScreen";
 import { Coordinates } from "../model/user/Coordinates";
 
-export type MatchStackParamList = {
+export type MatchSearchStackParamList = {
   MatchSearch: undefined;
   Match: { id: string };
   Participants: { participants: User[] };
@@ -18,9 +18,9 @@ export type MatchStackParamList = {
   AddEditMatch: { coordinates: Coordinates };
 };
 
-const Stack = createStackNavigator<MatchStackParamList>();
+const Stack = createStackNavigator<MatchSearchStackParamList>();
 
-export const MatchNavigator = () => {
+export const MatchSearchNavigator = () => {
   return (
     <Stack.Navigator initialRouteName={"MatchSearch"}>
       <Stack.Screen
@@ -28,6 +28,7 @@ export const MatchNavigator = () => {
         component={MatchSearchScreen}
         options={{ headerShown: false, title: "App title" }}
       />
+      {/*TODO extract MatchNavigator used here and in MatchSearchNavigator*/}
       {/*TODO style of button has to be changed + Report button*/}
       <Stack.Screen
         name={"Match"}

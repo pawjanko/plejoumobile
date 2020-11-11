@@ -1,13 +1,13 @@
 import React from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { RouteProp } from "@react-navigation/native";
-import { MatchStackParamList } from "../../../navigations/MatchNavigator";
+import { MatchSearchStackParamList } from "../../../navigations/MatchSearchNavigator";
 import { PRIMARY_TEXT, WHITE } from "../../../constants/colors";
 import { translate } from "../../../services/translation/Translate";
 import { User } from "../../../model/user/User";
 import { ParticipantCard } from "../../../components/match-details/ParticipantCard";
 
-type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Participants">;
+type MatchScreenRouteProp = RouteProp<MatchSearchStackParamList, "Participants">;
 
 type Props = {
   route: MatchScreenRouteProp;

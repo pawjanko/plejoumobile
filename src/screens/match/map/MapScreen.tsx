@@ -2,14 +2,14 @@ import React, { useCallback, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import MapView, { MapEvent, Marker } from "react-native-maps";
 import { RouteProp } from "@react-navigation/native";
-import { MatchStackParamList } from "../../../navigations/MatchNavigator";
+import { MatchSearchStackParamList } from "../../../navigations/MatchSearchNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { BLUE } from "../../../constants/colors";
 
-type MatchScreenRouteProp = RouteProp<MatchStackParamList, "Map">;
+type MatchScreenRouteProp = RouteProp<MatchSearchStackParamList, "Map">;
 
 type MatchScreenNavigationProp = StackNavigationProp<
-  MatchStackParamList,
+  MatchSearchStackParamList,
   "Map"
 >;
 

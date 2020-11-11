@@ -1,9 +1,9 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { SettingScreen } from "../screens/settings/SettingsScreen";
-import { MyMatchesScreen } from "../screens/my-matches/MyMatchesScreen";
 import { Image, StyleSheet, View } from "react-native";
-import { MatchNavigator } from "./MatchNavigator";
+import { MyMatchesNavigator } from "./MyMatchesNavigator";
+import { MatchSearchNavigator } from "./MatchSearchNavigator";
 
 const Tab = createBottomTabNavigator();
 
@@ -27,7 +27,7 @@ export const BottomTabNavigator = () => {
     >
       <Tab.Screen
         name="MatchNavigator"
-        component={MatchNavigator}
+        component={MatchSearchNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
             <View>
@@ -45,7 +45,7 @@ export const BottomTabNavigator = () => {
       />
       <Tab.Screen
         name="MyMatches"
-        component={MyMatchesScreen}
+        component={MyMatchesNavigator}
         options={{
           tabBarIcon: ({ focused }) => (
             <View>

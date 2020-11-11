@@ -43,7 +43,9 @@
     "activityEntries": "Activity entries",
     "yourComment": "Your comment",
     "writeComment": "Write a comment",
-    "showParticipants": "Show participants"
+    "showParticipants": "Show participants",
+    "information": "Information",
+    "discussion": "Discussion"
   },
   "addEditMatch": {
     "addMatch": "Add match",
@@ -91,5 +93,14 @@
       "endTime": "Pick end time",
       "timeComparison": "End time can not exceed start time"
     }
+  },
+  "myMatches": {
+    "errorHeadline": "Error occurred",
+    "refresh": "Refresh",
+    "noActiveMatches": "You are not yet participating in any event",
+    "noFinishedMatches": "You haven't yet participated in any event",
+    "header": "My matches",
+    "active": "Active",
+    "finished": "Finished"
   }
 }

@@ -5,6 +5,8 @@ import { createMaterialTopTabNavigator } from "@react-navigation/material-top-ta
 import { ActivityEntry } from "../model/match-details/ActivityEntry";
 import { Discussion } from "../model/match-details/Discussion";
 import { User } from "../model/user/User";
+import { translate } from "../services/translation/Translate";
+import { BLUE, WHITE } from "../constants/colors";
 
 export type MatchScreenTopTabProps = {
   Information: {
@@ -27,19 +29,27 @@ type Props = {
   takenSpots: string;
   activityEntries: ActivityEntry[];
   discussions: Discussion[];
+
   participants: User[];
 };
 
-//TODO top tab styling!
+//TODO to make it look exact like on design, we will have to make our own component of tab navigator
 export const MatchScreenTopTabNavigator = (props: Props) => {
+  const information = translate("translation:matchDetails:information");
+  const discussion = translate("translation:matchDetails:discussion");
+
   return (
     <Tab.Navigator
       tabBarOptions={{
         activeTintColor: "#3C425F",
         inactiveTintColor: "#8A93B0",
-        tabStyle: {},
+        tabStyle: {
+          width: 130,
+          alignItems: "center",
+        },
         indicatorStyle: {
-          // width: 81,
+          backgroundColor: BLUE,
+          width: 130,
         },
         labelStyle: {
           textTransform: "none",
@@ -48,11 +58,17 @@ export const MatchScreenTopTabNavigator = (props: Props) => {
           fontSize: 16,
           lineHeight: 20,
         },
+        style: {
+          elevation: 0,
+          backgroundColor: WHITE,
+        },
       }}
-      style={{}}
     >
       <Tab.Screen
         name="Information"
+        options={{
+          tabBarLabel: information,
+        }}
         component={ActivityEntriesTab}
         initialParams={{
           hostName: props.hostName,
@@ -64,6 +80,9 @@ export const MatchScreenTopTabNavigator = (props: Props) => {
       />
       <Tab.Screen
         name="Discussions"
+        options={{
+          tabBarLabel: discussion,
+        }}
         component={DiscussionsTab}
         initialParams={{ discussions: props.discussions }}
       />

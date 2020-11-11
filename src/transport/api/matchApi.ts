@@ -27,3 +27,12 @@ export const createMatch = (match: CreateMatchDto) => {
     },
   });
 };
+
+export const getUserMatches = (userId:string) => {
+  return axios.get(`http://localhost:8080/v1/matches/user/${userId}`, {
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+  });
+};

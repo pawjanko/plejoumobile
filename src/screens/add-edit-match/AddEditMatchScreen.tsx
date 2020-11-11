@@ -9,7 +9,7 @@ import { ConfirmationPicker } from "../../components/add-edit-match/Confirmation
 import { LevelPicker } from "../../components/add-edit-match/LevelPicker";
 import { DescriptionInput } from "../../components/add-edit-match/DescriptionInput";
 import { RouteProp } from "@react-navigation/native";
-import { MatchStackParamList } from "../../navigations/MatchNavigator";
+import { MatchSearchStackParamList } from "../../navigations/MatchSearchNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../store/store";
@@ -22,10 +22,13 @@ import { TimePickerComponent } from "../../components/add-edit-match/TimePickers
 import { PriceComponent } from "../../components/add-edit-match/PriceComponent";
 import { Price } from "../../model/match/Price";
 
-type MatchScreenRouteProp = RouteProp<MatchStackParamList, "AddEditMatch">;
+type MatchScreenRouteProp = RouteProp<
+  MatchSearchStackParamList,
+  "AddEditMatch"
+>;
 
 type MatchScreenNavigationProp = StackNavigationProp<
-  MatchStackParamList,
+  MatchSearchStackParamList,
   "AddEditMatch"
 >;
 
@@ -110,7 +113,6 @@ export const AddEditMatchScreen = ({ route, navigation }: Props) => {
     formIsValid: false,
   });
 
-
   const createMatchHandler = async () => {
     if (!formState.formIsValid) {
       setValidityAlert(true);
@@ -130,10 +132,9 @@ export const AddEditMatchScreen = ({ route, navigation }: Props) => {
       level: formState.inputValues.gameLevel,
       description: formState.inputValues.description,
     };
-    console.log(createMatchDto)
-    dispatch(addNewMatch(createMatchDto));
-    //TODO currently back, but should to user's matches
+    await dispatch(addNewMatch(createMatchDto));
     navigation.goBack();
+    navigation.navigate("MyMatches");
   };
 
   const inputChangeHandler = useCallback(

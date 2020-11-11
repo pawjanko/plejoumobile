@@ -14,7 +14,7 @@ import {
 import { UsersIcon } from "../../../../assets/icons/users/UsersIcon";
 import { translate } from "../../../services/translation/Translate";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { MatchStackParamList } from "../../../navigations/MatchNavigator";
+import { MatchSearchStackParamList } from "../../../navigations/MatchSearchNavigator";
 
 type ActivityEntriesScreenRouteProp = RouteProp<
   MatchScreenTopTabProps,
@@ -22,7 +22,7 @@ type ActivityEntriesScreenRouteProp = RouteProp<
 >;
 
 type MatchScreenNavigationProp = StackNavigationProp<
-  MatchStackParamList,
+  MatchSearchStackParamList,
   "Match"
 >;
 

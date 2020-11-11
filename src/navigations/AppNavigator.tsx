@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { AuthNavigator } from "./AuthNavigator";
-import { MatchNavigator } from "./MatchNavigator";
 import AsyncStorage from "@react-native-community/async-storage";
 import { SplashScreen } from "../screens/splash/SplashScreen";
 import { RootState } from "../store/store";
@@ -12,7 +11,7 @@ import {
   getRefreshedAccessToken,
   storedTokensExpired,
 } from "../store/actions/auth/auth";
-import {BottomTabNavigator} from "./BottomTabNavigator";
+import { BottomTabNavigator } from "./BottomTabNavigator";
 
 export const AppNavigator = () => {
   const hasValidAccessToken = useSelector(
