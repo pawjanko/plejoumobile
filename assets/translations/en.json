@@ -58,15 +58,15 @@
     "price": "Price",
     "enterPrice": "Enter price",
     "freeMatch": "Free match",
-    "searchedPlayers": "Players searched",
-    "enterSearchedPlayersCount": "Number of players",
-    "maxPlayersCount": "Max players",
+    "playersCount": "Players count",
+    "enterPlayersCount": "Number of players",
+    "maxPlayers": "Max players",
     "enterMaxPlayers": "Max number of players ",
     "from": "from",
     "playersConfirmation": "Way of confirming players",
     "choosePlayersConfirmation": "Choose way of confirming players",
     "level": "Level of game",
-    "chooseGameLevel": "Choose level of game",
+    "chooseGameLevel": "Choose game level",
     "matchDescription": "Description",
     "enterMatchDescription": "Enter description",
     "createMatch": "Create a match",
@@ -74,6 +74,22 @@
     "mediumLevel": "Medium",
     "hardLevel": "Hard",
     "host": "Host",
-    "lack": "-"
+    "lack": "-",
+    "inputErrors": {
+      "location": "Please enter the location",
+      "description": "Description must no exceed 100 characters",
+      "date": "Please enter a valid date",
+      "coordinates": "Map location",
+      "gameLevel": "Choose game level",
+      "confirmation": "Select way of confirmation",
+      "playersCount": "Enter number of searched players",
+      "maxPlayers": "Enter number of participating players",
+      "tooManyPlayers": "There can't be more searched players than max players",
+      "amount": "Enter price or make it free",
+      "price": "Decide whether match is free or there is a price",
+      "startTime": "Pick start time",
+      "endTime": "Pick end time",
+      "timeComparison": "End time can not exceed start time"
+    }
   }
 }

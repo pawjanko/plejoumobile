@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { SECONDARY_TEXT } from "../../constants/colors";
+import { RED, SECONDARY_TEXT } from "../../constants/colors";
 import { translate } from "../../services/translation/Translate";
 import { Coordinates } from "../../model/user/Coordinates";
 import { UnfilledButton } from "../ui/UnfilledButton";
@@ -11,12 +11,24 @@ type Props = {
   userLocation: Coordinates;
   navigation: any;
   dispatch: any;
+  validityAlert: boolean;
 };
 
-//TODO if marked we should display Edit, click to confirm
+//TODO during implementation of match edit - if marked, we should display checkbox.
 export const CoordinatesPicker = (props: Props) => {
   const locationHeader = translate("translation:addEditMatch:location");
   const markOnMap = translate("translation:addEditMatch:markOnMap");
+  const errorMessage = translate(
+    "translation:addEditMatch:inputErrors:coordinates"
+  );
+
+  const [touched, setTouched] = useState<boolean>(false);
+  const isValid =
+    props.coordinates !== null && props.coordinates !== props.userLocation;
+
+  useEffect(() => {
+    setTouched(props.validityAlert);
+  }, [props.validityAlert]);
 
   return (
     <View style={styles.descriptionContainer}>
@@ -37,9 +49,16 @@ export const CoordinatesPicker = (props: Props) => {
                 : props.userLocation,
               readonly: false,
             });
+            //TODO to check if it's necessary on actual app
+            setTimeout(() => setTouched(true), 500);
           }}
         />
       </View>
+      {!isValid && touched && (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>{errorMessage}</Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -60,5 +79,15 @@ const styles = StyleSheet.create({
   markOnMapButtonContainer: {
     width: "50%",
     marginTop: 8,
+  },
+  errorContainer: {
+    marginTop: 12,
+  },
+  errorText: {
+    fontFamily: "Muli",
+    color: RED,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "900",
   },
 });

@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import {
   INDICATOR,
   PRIMARY_TEXT,
+  RED,
   SECONDARY_TEXT,
   TEXT_PLACEHOLDER,
   WHITE,
@@ -10,13 +11,45 @@ import {
 import { translate } from "../../services/translation/Translate";
 
 type Props = {
-  inputValue: string;
-  onChangeText: (arg: string) => void;
+  onChange: (inputValue: string, inputValidity: boolean) => void;
+  validityAlert: boolean;
 };
 
-export const PriceInput = (props: Props) => {
+export const PriceAmountInput = (props: Props) => {
   const priceHeader = translate("translation:addEditMatch:price");
   const enterPrice = translate("translation:addEditMatch:enterPrice");
+  const errorMessage = translate("translation:addEditMatch:inputErrors:amount");
+
+  const [inputValue, setInputValue] = useState<string>("");
+  const [isValid, setIsValid] = useState<boolean>(false);
+  const [touched, setTouched] = useState<boolean>(false);
+
+  useEffect(() => {
+    setTouched(props.validityAlert);
+  }, [props.validityAlert]);
+
+  useEffect(() => {
+    if (touched) {
+      props.onChange(inputValue, isValid);
+    }
+  }, [touched, inputValue, isValid]);
+
+  const textChangedHandler = (textInput: string) => {
+    let isValid = true;
+    if (
+      !textInput ||
+      textInput.trim().length === 0 ||
+      parseInt(textInput) <= 0
+    ) {
+      isValid = false;
+    }
+    setIsValid(isValid);
+    setInputValue(textInput);
+  };
+
+  const lostFocusHandler = () => {
+    setTouched(true);
+  };
 
   return (
     <View style={styles.descriptionContainer}>
@@ -27,8 +60,9 @@ export const PriceInput = (props: Props) => {
         <View style={{ flex: 1 }}>
           <TextInput
             style={styles.input}
-            value={props.inputValue}
-            onChangeText={props.onChangeText}
+            value={inputValue}
+            onChangeText={textChangedHandler}
+            onBlur={lostFocusHandler}
             placeholder={enterPrice}
             placeholderTextColor={TEXT_PLACEHOLDER}
             keyboardType={"decimal-pad"}
@@ -38,6 +72,11 @@ export const PriceInput = (props: Props) => {
           <Text style={styles.input}>zł</Text>
         </View>
       </View>
+      {!isValid && touched && (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>{errorMessage}</Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -79,5 +118,15 @@ const styles = StyleSheet.create({
   },
   currencyContainer: {
     marginRight: 16,
+  },
+  errorContainer: {
+    marginTop: 12,
+  },
+  errorText: {
+    fontFamily: "Muli",
+    color: RED,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "900",
   },
 });

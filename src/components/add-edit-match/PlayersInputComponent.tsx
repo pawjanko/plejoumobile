@@ -1,57 +1,149 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { SECONDARY_TEXT } from "../../constants/colors";
+import { RED, SECONDARY_TEXT } from "../../constants/colors";
 import { PlayersInput } from "./PlayersInput";
 import { translate } from "../../services/translation/Translate";
 
 type Props = {
-  searchedPlayers: string;
-  onChangedSearchedPlayers: (arg: string) => void;
-  maxPlayers: string;
-  onChangedMaxPlayers: (arg: string) => void;
+  onPlayersCountChange: (inputValue: string, inputValidity: boolean) => void;
+  onMaxPlayersChange: (inputValue: string, inputValidity: boolean) => void;
+  validityAlert: boolean;
 };
 
 export const PlayersInputComponent = (props: Props) => {
-  const searchedPlayersHeader = translate(
-    "translation:addEditMatch:searchedPlayers"
+  const playersCountHeader = translate("translation:addEditMatch:playersCount");
+  const enterPlayersCount = translate(
+    "translation:addEditMatch:enterPlayersCount"
   );
-  const enterSearchedPlayers = translate(
-    "translation:addEditMatch:enterSearchedPlayersCount"
-  );
-  const maxPlayersHeader = translate(
-    "translation:addEditMatch:maxPlayersCount"
-  );
+  const maxPlayersHeader = translate("translation:addEditMatch:maxPlayers");
   const enterMaxPlayers = translate("translation:addEditMatch:enterMaxPlayers");
   const from = translate("translation:addEditMatch:from");
+  const errorMessagePlayersCount = translate(
+    "translation:addEditMatch:inputErrors:playersCount"
+  );
+  const errorMessageMaxPlayers = translate(
+    "translation:addEditMatch:inputErrors:maxPlayers"
+  );
+  const errorMessageTooManyPlayers = translate(
+    "translation:addEditMatch:inputErrors:tooManyPlayers"
+  );
+
+  const [playersCount, setPlayersCount] = useState<string>("");
+  const [arePlayersCountValid, setArePlayersCountValid] = useState<boolean>(
+    false
+  );
+  const [playersCountTouched, setPlayersCountTouched] = useState<boolean>(
+    false
+  );
+  const [maxPlayers, setMaxPlayers] = useState<string>("");
+  const [areMaxPlayersValid, setAreMaxPlayersValid] = useState<boolean>(false);
+  const [maxPlayersTouched, setMaxPlayersTouched] = useState<boolean>(false);
+  const [areInputPlayersValid, setArePlayersInputValid] = useState<boolean>(
+    true
+  );
+
+  useEffect(() => {
+    if (playersCountTouched) {
+      props.onPlayersCountChange(playersCount, arePlayersCountValid);
+      setArePlayersCountValid(arePlayersCountValid);
+    }
+  }, [playersCount, maxPlayers]);
+
+  useEffect(() => {
+    if (maxPlayersTouched) {
+      props.onMaxPlayersChange(maxPlayers, areMaxPlayersValid);
+      setAreMaxPlayersValid(areMaxPlayersValid);
+    }
+  }, [maxPlayers, playersCount]);
+
+  useEffect(() => {
+    if (
+      maxPlayersTouched &&
+      playersCountTouched &&
+      areMaxPlayersValid &&
+      arePlayersCountValid &&
+      parseInt(maxPlayers) <= parseInt(playersCount)
+    ) {
+      props.onPlayersCountChange(playersCount, false);
+      props.onMaxPlayersChange(maxPlayers, false);
+      setArePlayersInputValid(false);
+    } else {
+      setArePlayersInputValid(true);
+    }
+  }, [playersCount, maxPlayers]);
+
+  const playersCountHandler = (
+    inputValue: string,
+    inputValidity: boolean,
+    isTouched: boolean
+  ) => {
+    setPlayersCount(inputValue);
+    setArePlayersCountValid(inputValidity);
+    setPlayersCountTouched(isTouched);
+  };
+
+  const maxPlayersHandler = (
+    inputValue: string,
+    inputValidity: boolean,
+    isTouched: boolean
+  ) => {
+    setMaxPlayers(inputValue);
+    setAreMaxPlayersValid(inputValidity);
+    setMaxPlayersTouched(isTouched);
+  };
 
   return (
-    <View style={styles.playersContainer}>
-      <View style={styles.searchedPlayerContainer}>
+    <View>
+      <View style={styles.playersContainer}>
+        <View style={styles.searchedPlayerContainer}>
+          <View>
+            <Text style={styles.descriptionText}>{playersCountHeader}</Text>
+          </View>
+          <View>
+            <PlayersInput
+              onChange={playersCountHandler}
+              placeholder={enterPlayersCount}
+              validityAlert={props.validityAlert}
+            />
+            {!arePlayersCountValid && playersCountTouched && (
+              <View style={styles.errorContainer}>
+                <Text style={styles.errorText}>{errorMessagePlayersCount}</Text>
+              </View>
+            )}
+          </View>
+        </View>
+
         <View>
-          <Text style={styles.descriptionText}>{searchedPlayersHeader}</Text>
+          <View style={{ flex: 1 }}>
+            <View style={styles.fromPlayersContainer}>
+              <Text style={styles.descriptionText}>{from}</Text>
+            </View>
+          </View>
         </View>
-        <PlayersInput
-          inputValue={props.searchedPlayers}
-          onChangeText={(text) => props.onChangedSearchedPlayers(text)}
-          placeholder={enterSearchedPlayers}
-        />
-      </View>
-      <View>
-        <View style={{ flex: 1 }} />
-        <View style={styles.fromPlayersContainer}>
-          <Text style={styles.descriptionText}>{from}</Text>
+
+        <View style={styles.maxPlayersContainer}>
+          <View>
+            <Text style={styles.descriptionText}>{maxPlayersHeader}</Text>
+          </View>
+          <View>
+            <PlayersInput
+              onChange={maxPlayersHandler}
+              placeholder={enterMaxPlayers}
+              validityAlert={props.validityAlert}
+            />
+            {!areMaxPlayersValid && maxPlayersTouched && (
+              <View style={styles.errorContainer}>
+                <Text style={styles.errorText}>{errorMessageMaxPlayers}</Text>
+              </View>
+            )}
+          </View>
         </View>
       </View>
-      <View style={styles.maxPlayersContainer}>
-        <View>
-          <Text style={styles.descriptionText}>{maxPlayersHeader}</Text>
+      {!areInputPlayersValid && (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>{errorMessageTooManyPlayers}</Text>
         </View>
-        <PlayersInput
-          inputValue={props.maxPlayers}
-          onChangeText={(text) => props.onChangedMaxPlayers(text)}
-          placeholder={enterMaxPlayers}
-        />
-      </View>
+      )}
     </View>
   );
 };
@@ -78,10 +170,20 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 8,
     marginRight: 8,
-    alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "flex-start",
+    marginTop: 32,
   },
   maxPlayersContainer: {
     flex: 1,
+  },
+  errorContainer: {
+    marginTop: 12,
+  },
+  errorText: {
+    fontFamily: "Muli",
+    color: RED,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "900",
   },
 });

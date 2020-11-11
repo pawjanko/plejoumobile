@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Platform,
@@ -18,32 +18,52 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import { mapToTime } from "../../services/mapper/DateMapper";
 
 type Props = {
-  inputValue: Date;
-  onPickedTime: (arg: Date) => void;
+  onChange: (
+    inputValue: Date,
+    inputValidity: boolean,
+    touched: boolean
+  ) => void;
   placeholder: string;
+  validityAlert: boolean;
 };
 
 //TODO changes in style of DateTimePicker are only available by changing android native styles what is not able
 // with usage of expo
 export const TimePicker = (props: Props) => {
   const initialValue = new Date(Date.now());
-  const [time, setTime] = useState<Date>(initialValue);
   const [show, setShow] = useState<boolean>(false);
+  const [time, setTime] = useState<Date>(initialValue);
+  const [isValid, setIsValid] = useState<boolean>(false);
+  const [touched, setTouched] = useState<boolean>(false);
+
+  useEffect(() => {
+    setTouched(props.validityAlert);
+  }, [props.validityAlert]);
+
+  useEffect(() => {
+    if (touched) {
+      props.onChange(time, isValid, touched);
+    }
+  }, [time, isValid, touched]);
 
   const onChange = (event: any, selectedTime: any) => {
-    const currentTime = selectedTime || time;
     setShow(Platform.OS === "ios");
-    setTime(currentTime);
-    props.onPickedTime(currentTime);
+    if (selectedTime == undefined && event.type === "dismissed") {
+      setTouched(true);
+      setIsValid(false);
+    } else if (selectedTime != undefined) {
+      selectedTime.setSeconds(0, 0);
+      setTouched(true);
+      setIsValid(true);
+      setTime(selectedTime);
+    }
   };
 
   let displayedText = (
     <Text style={styles.datePlaceholder}>{props.placeholder}</Text>
   );
-  if (props.inputValue) {
-    displayedText = (
-      <Text style={styles.filledDate}>{mapToTime(props.inputValue)}</Text>
-    );
+  if (time && isValid) {
+    displayedText = <Text style={styles.filledDate}>{mapToTime(time)}</Text>;
   }
 
   return (

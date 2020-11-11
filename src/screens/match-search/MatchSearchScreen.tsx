@@ -35,6 +35,7 @@ type Props = {
   navigation: MatchSearchScreenNavigationProp;
 };
 
+//TODO spinner during fetching matches doesn't appear!!
 export const MatchSearchScreen = ({ navigation }: Props) => {
   const refreshMessage = translate("translation:matchSearch:refresh");
   const errorMessage = translate("translation:matchSearch:errorHeadline");
@@ -139,7 +140,7 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
 const styles = StyleSheet.create({
   screen: {
     // @ts-ignore
-    marginTop: StatusBar.currentHeight + 22,
+    marginTop: StatusBar.currentHeight,
     backgroundColor: BACKGROUND,
     height: "100%",
     width: "100%",

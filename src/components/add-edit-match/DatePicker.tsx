@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   Platform,
@@ -10,6 +10,7 @@ import {
 import {
   INDICATOR,
   PRIMARY_TEXT,
+  RED,
   SECONDARY_TEXT,
   TEXT_PLACEHOLDER,
   WHITE,
@@ -19,8 +20,8 @@ import { mapToDate } from "../../services/mapper/DateMapper";
 import { translate } from "../../services/translation/Translate";
 
 type Props = {
-  inputValue: Date;
-  onPickedDate: (arg: Date) => void;
+  onChange: (pickedDate: Date, inputValidity: boolean) => void;
+  validityAlert: boolean;
 };
 
 //TODO changes in style of DateTimePicker are only available by changing android native styles what is not able
@@ -28,23 +29,44 @@ type Props = {
 export const DatePicker = (props: Props) => {
   const dateHeader = translate("translation:addEditMatch:date");
   const enterDate = translate("translation:addEditMatch:enterDate");
+  const errorMessage = translate("translation:addEditMatch:inputErrors:date");
 
-  const initialValue = new Date(Date.now());
-  const [date, setDate] = useState<Date>(initialValue);
+  const [date, setDate] = useState<Date>();
   const [show, setShow] = useState<boolean>(false);
+  const [isValid, setIsValid] = useState<boolean>(false);
+  const [touched, setTouched] = useState<boolean>(false);
+
+  useEffect(() => {
+    setTouched(props.validityAlert);
+  }, [props.validityAlert]);
+
+  useEffect(() => {
+    if (touched) {
+      props.onChange(date, isValid);
+    }
+  }, [date]);
 
   const onChange = (event: any, selectedDate: any) => {
-    const currentDate = selectedDate || date;
+    const today = new Date(Date.now());
+    today.setHours(0, 0, 0, 0);
     setShow(Platform.OS === "ios");
-    setDate(currentDate);
-    props.onPickedDate(currentDate);
+    if (selectedDate == undefined && event.type !== "dismissed") {
+      setTouched(false);
+      setIsValid(false);
+    } else if (selectedDate != undefined && selectedDate < today) {
+      setTouched(true);
+      setIsValid(false);
+      setDate(selectedDate);
+    } else if (selectedDate != undefined) {
+      setTouched(true);
+      setIsValid(true);
+      setDate(selectedDate);
+    }
   };
 
   let displayedText = <Text style={styles.datePlaceholder}>{enterDate}</Text>;
-  if (props.inputValue) {
-    displayedText = (
-      <Text style={styles.filledDate}>{mapToDate(props.inputValue)}</Text>
-    );
+  if ((date && isValid) || (date && !isValid && touched)) {
+    displayedText = <Text style={styles.filledDate}>{mapToDate(date)}</Text>;
   }
 
   return (
@@ -67,13 +89,18 @@ export const DatePicker = (props: Props) => {
             <DateTimePicker
               style={styles.input}
               mode={"date"}
-              value={date}
+              value={date || new Date(Date.now())}
               is24Hour={true}
               onChange={(event, date) => onChange(event, date)}
             />
           )}
         </View>
       </View>
+      {!isValid && touched && (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>{errorMessage}</Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -135,5 +162,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 18,
     color: TEXT_PLACEHOLDER,
+  },
+  errorContainer: {
+    marginTop: 12,
+  },
+  errorText: {
+    fontFamily: "Muli",
+    color: RED,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "900",
   },
 });

@@ -25,6 +25,7 @@ import { Email, Name, Password, TermsAccepted } from "./RegisterInputTypes";
 import { translate } from "../../../services/translation/Translate";
 import { useDispatch } from "react-redux";
 import { registerUser } from "../../../store/actions/auth/auth";
+import {CreateUserDto} from "../../../transport/dtos/CreateUserDto";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
   StackParamList,
@@ -40,22 +41,22 @@ export const RegisterScreen = (
 ): React.ReactElement => {
   const dispatch = useDispatch();
   const [name, setName] = useState<Name>({
-    value: "",
+    inputValue: "",
     correct: true,
     errorMessage: EMPTY_MESSAGE,
   });
   const [email, setEmail] = useState<Email>({
-    value: "",
+    inputValue: "",
     correct: true,
     errorMessage: EMPTY_MESSAGE,
   });
   const [password, setPassword] = useState<Password>({
-    value: "",
+    inputValue: "",
     correct: true,
     errorMessage: EMPTY_MESSAGE,
   });
   const [termsAccepted, setTermsAccepted] = useState<TermsAccepted>({
-    value: false,
+    inputValue: false,
     correct: true,
     errorMessage: EMPTY_MESSAGE,
   });
@@ -71,7 +72,7 @@ export const RegisterScreen = (
 
   function checkEmail(email: Email) {
     try {
-      validateEmail(email.value);
+      validateEmail(email.inputValue);
       setEmail({
         ...email,
         correct: true,
@@ -87,7 +88,7 @@ export const RegisterScreen = (
 
   function checkName(name: Name) {
     try {
-      validateName(name.value);
+      validateName(name.inputValue);
       setName({
         ...name,
         correct: true,
@@ -103,7 +104,7 @@ export const RegisterScreen = (
 
   function checkPassword(password: Password) {
     try {
-      validatePassword(password.value);
+      validatePassword(password.inputValue);
       setPassword({
         ...password,
         correct: true,
@@ -119,7 +120,7 @@ export const RegisterScreen = (
 
   function checkTermsAccepted(termsAccepted: TermsAccepted) {
     try {
-      validateTermsAccepted(termsAccepted.value);
+      validateTermsAccepted(termsAccepted.inputValue);
       setTermsAccepted({
         ...termsAccepted,
         correct: true,
@@ -141,18 +142,18 @@ export const RegisterScreen = (
 
     if (
       email.correct &&
-      !isValueEmpty(email.value) &&
+      !isValueEmpty(email.inputValue) &&
       name.correct &&
-      !isValueEmpty(name.value) &&
+      !isValueEmpty(name.inputValue) &&
       password.correct &&
-      !isValueEmpty(password.value) &&
+      !isValueEmpty(password.inputValue) &&
       termsAccepted.correct &&
-      termsAccepted.value
+      termsAccepted.inputValue
     ) {
       register({
-        firstLastName: name.value,
-        email: email.value,
-        password: password.value,
+        firstLastName: name.inputValue,
+        email: email.inputValue,
+        password: password.inputValue,
       });
       props.navigation.navigate("Login");
     }
@@ -174,11 +175,11 @@ export const RegisterScreen = (
         <Input
           label={translate("translation:register:firstLastName")}
           placeholder={translate("translation:register:namePlaceholder")}
-          value={name.value}
+          value={name.inputValue}
           caption={name.correct ? undefined : name.errorMessage}
           status={name.correct ? undefined : "danger"}
           onChangeText={(text) =>
-            setName({ ...name, correct: true, value: text })
+            setName({ ...name, correct: true, inputValue: text })
           }
           onEndEditing={() => checkName(name)}
         />
@@ -186,11 +187,11 @@ export const RegisterScreen = (
           label={translate("translation:auth:mail")}
           placeholder={translate("translation:auth:mailPlaceholder")}
           style={styles.formInput}
-          value={email.value}
+          value={email.inputValue}
           caption={email.correct ? undefined : email.errorMessage}
           status={email.correct ? undefined : "danger"}
           onChangeText={(text: string) =>
-            setEmail({ ...email, correct: true, value: text.trim() })
+            setEmail({ ...email, correct: true, inputValue: text.trim() })
           }
           onEndEditing={() => checkEmail(email)}
         />
@@ -199,23 +200,23 @@ export const RegisterScreen = (
           placeholder={translate("translation:auth:passwordPlaceholder")}
           style={styles.formInput}
           secureTextEntry={true}
-          value={password.value}
+          value={password.inputValue}
           caption={password.correct ? undefined : password.errorMessage}
           status={password.correct ? undefined : "danger"}
           onChangeText={(text) =>
-            setPassword({ ...password, correct: true, value: text })
+            setPassword({ ...password, correct: true, inputValue: text })
           }
           onEndEditing={() => checkPassword(password)}
         />
         <CheckBox
           style={styles.termsCheckBox}
-          checked={termsAccepted.value}
+          checked={termsAccepted.inputValue}
           status={termsAccepted.correct ? undefined : "danger"}
           onChange={(checked: boolean) =>
             setTermsAccepted({
               ...termsAccepted,
               correct: checked,
-              value: checked,
+              inputValue: checked,
             })
           }
         >

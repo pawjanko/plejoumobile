@@ -229,8 +229,8 @@ describe("Should", () => {
     const { getByPlaceholder } = renderAPI;
     const input = getByPlaceholder("Wprowadź adres");
     expect(input).toBeTruthy();
-    expect(input.props.value).toEqual("Klecinska");
+    expect(input.props.inputValue).toEqual("Klecinska");
     fireEvent.changeText(input, "Powstancow");
-    expect(input.props.value).toEqual("Powstancow");
+    expect(input.props.inputValue).toEqual("Powstancow");
   });
 });

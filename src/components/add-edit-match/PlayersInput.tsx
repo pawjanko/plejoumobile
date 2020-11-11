@@ -1,21 +1,55 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 import { INDICATOR, TEXT_PLACEHOLDER, WHITE } from "../../constants/colors";
 
 type Props = {
-  inputValue: string;
-  onChangeText: (arg: string) => void;
+  onChange: (
+    inputValue: string,
+    inputValidity: boolean,
+    isTouched: boolean
+  ) => void;
   placeholder: string;
+  validityAlert: boolean;
 };
 
+//TODO shouldnt allow values < 1
 export const PlayersInput = (props: Props) => {
+  const [inputValue, setInputValue] = useState<string>("");
+  const [isValid, setIsValid] = useState<boolean>(false);
+  const [touched, setTouched] = useState<boolean>(false);
+
+  useEffect(() => {
+    setTouched(props.validityAlert);
+  }, [props.validityAlert]);
+
+  useEffect(() => {
+    props.onChange(inputValue, isValid, touched);
+  }, [inputValue, isValid, touched]);
+
+  const textChangedHandler = (textInput: string) => {
+    if (textInput.trim().length === 0) {
+      setTouched(true);
+      setIsValid(false);
+      setInputValue(textInput);
+    } else {
+      setTouched(true);
+      setIsValid(true);
+      setInputValue(textInput);
+    }
+  };
+
+  const lostFocusHandler = () => {
+    setTouched(true);
+  };
+
   return (
     <View style={styles.localizationContainer}>
       <View style={styles.inputContainer}>
         <TextInput
           style={styles.input}
-          value={props.inputValue}
-          onChangeText={props.onChangeText}
+          value={inputValue}
+          onChangeText={textChangedHandler}
+          onBlur={lostFocusHandler}
           placeholder={props.placeholder}
           placeholderTextColor={TEXT_PLACEHOLDER}
           keyboardType={"decimal-pad"}

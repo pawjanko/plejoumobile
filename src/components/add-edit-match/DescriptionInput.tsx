@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import {
   INDICATOR,
   PRIMARY_TEXT,
+  RED,
   SECONDARY_TEXT,
   TEXT_PLACEHOLDER,
   WHITE,
@@ -10,8 +11,7 @@ import {
 import { translate } from "../../services/translation/Translate";
 
 type Props = {
-  inputValue: string;
-  onChangeText: (arg: string) => void;
+  onChange: (inputValue: string, inputValidity: boolean) => void;
 };
 
 export const DescriptionInput = (props: Props) => {
@@ -21,6 +21,30 @@ export const DescriptionInput = (props: Props) => {
   const enterMatchDescription = translate(
     "translation:addEditMatch:enterMatchDescription"
   );
+  const errorMessage = translate(
+    "translation:addEditMatch:inputErrors:description"
+  );
+
+  const [inputValue, setInputValue] = useState<string>("");
+  const [isValid, setIsValid] = useState<boolean>(true);
+  const [touched, setTouched] = useState<boolean>(false);
+
+  useEffect(() => {
+    props.onChange(inputValue, isValid);
+  }, [inputValue]);
+
+  const textChangedHandler = (textInput: string) => {
+    let isValid = true;
+    if (!textInput || textInput.length > 100) {
+      isValid = false;
+    }
+    setIsValid(isValid);
+    setInputValue(textInput);
+  };
+
+  const lostFocusHandler = () => {
+    setTouched(true);
+  };
 
   return (
     <View style={styles.descriptionContainer}>
@@ -31,13 +55,19 @@ export const DescriptionInput = (props: Props) => {
         <TextInput
           multiline={true}
           style={styles.input}
-          value={props.inputValue}
-          onChangeText={props.onChangeText}
+          value={inputValue}
+          onChangeText={textChangedHandler}
+          onBlur={lostFocusHandler}
           placeholder={enterMatchDescription}
           placeholderTextColor={TEXT_PLACEHOLDER}
           textAlignVertical={"top"}
         />
       </View>
+      {!isValid && touched && (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>{errorMessage}</Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -78,5 +108,15 @@ const styles = StyleSheet.create({
     color: PRIMARY_TEXT,
     marginTop: 12,
     marginRight: 16,
+  },
+  errorContainer: {
+    marginTop: 12,
+  },
+  errorText: {
+    fontFamily: "Muli",
+    color: RED,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "900",
   },
 });

@@ -58,9 +58,9 @@
     "price": "Wysokość zrzutki",
     "enterPrice": "Wpisz wysokość zrzutki",
     "freeMatch": "Wydarzenie darmowe",
-    "searchedPlayers": "Poszukiwani gracze",
-    "enterSearchedPlayersCount": "Wpisz ilość graczy",
-    "maxPlayersCount": "Wszyscy gracze",
+    "playersCount": "Poszukiwani gracze",
+    "enterPlayersCount": "Wpisz ilość graczy",
+    "maxPlayers": "Wszyscy gracze",
     "enterMaxPlayers": "Wpisz ilość graczy",
     "from": "z",
     "playersConfirmation": "Akceptacja graczy",
@@ -74,6 +74,22 @@
     "mediumLevel": "Średni",
     "hardLevel": "Ciężki",
     "host": "Organizator",
-    "lack": "-"
+    "lack": "-",
+    "inputErrors": {
+      "location": "Wprowadź lokalizację",
+      "description": "Opis nie może przekraczać 100 znaków",
+      "date": "Wprowadź poprawną datę",
+      "coordinates": "Zmapuj lokalizację",
+      "gameLevel": "Wybierz poziom gry",
+      "confirmation": "Wybierz sposób akceptacji",
+      "playersCount": "Podaj ilość poszukiwanych graczy",
+      "maxPlayers": "Podaj ilość osób biorąych w wydarzeniu",
+      "tooManyPlayers": "Poszukiwanych graczy nie może być więcej od wszytkich graczy",
+      "amount": "Wprowadź kwotę lub zaznacz, że wydarzenie jest darmowe",
+      "price": "Zdecyduj czy wydarzenie jest darmowe, czy składka",
+      "startTime": "Wybierz godzinę rozpoczęcia",
+      "endTime": "Wybierz godzinę zakończenia",
+      "timeComparison": "Godzina ropoczęcia nie może przekraczać godziny zakończenia"
+    }
   }
 }

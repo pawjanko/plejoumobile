@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import {
   INDICATOR,
   PRIMARY_TEXT,
+  RED,
   SECONDARY_TEXT,
   WHITE,
 } from "../../constants/colors";
@@ -11,23 +12,43 @@ import { translate } from "../../services/translation/Translate";
 import { Picker } from "@react-native-community/picker";
 
 type Props = {
-  inputValue: string;
-  onChangeText: (arg: string) => void;
+  onChange: (inputValue: string, inputValidity: boolean) => void;
+  validityAlert: boolean;
 };
 
 //TODO changes in style of Pickers items are only available for IOS or by changing android native styles what is
 // not available with usage of expo. In future we may think about creating our own component.
 export const LevelPicker = (props: Props) => {
   const levelOfGameHeader = translate("translation:addEditMatch:level");
-
   const easy = translate("translation:addEditMatch:easyLevel");
   const medium = translate("translation:addEditMatch:mediumLevel");
   const hard = translate("translation:addEditMatch:hardLevel");
+  const errorMessage = translate(
+    "translation:addEditMatch:inputErrors:gameLevel"
+  );
+
+  const [inputValue, setInputValue] = useState<string>("");
+  const [isValid, setIsValid] = useState<boolean>(false);
+  const [touched, setTouched] = useState<boolean>(false);
+
+  useEffect(() => {
+    setTouched(props.validityAlert);
+  }, [props.validityAlert]);
+
+  useEffect(() => {
+    if (touched) {
+      props.onChange(inputValue, isValid);
+    }
+  }, [inputValue]);
 
   const handleChangeOption = (value: any) => {
-    if (value !== 0) {
-      props.onChangeText(value);
+    let isValid = true;
+    if (value === 0) {
+      isValid = false;
     }
+    setIsValid(isValid);
+    setTouched(true);
+    setInputValue(value);
   };
 
   return (
@@ -38,7 +59,7 @@ export const LevelPicker = (props: Props) => {
       <View style={styles.inputContainer}>
         <Picker
           mode={"dropdown"}
-          selectedValue={props.inputValue}
+          selectedValue={inputValue}
           style={styles.input}
           onValueChange={(itemValue) => handleChangeOption(itemValue)}
         >
@@ -48,6 +69,11 @@ export const LevelPicker = (props: Props) => {
           <Picker.Item label={hard} value={"ADVANCED"} />
         </Picker>
       </View>
+      {!isValid && touched && (
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>{errorMessage}</Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -86,5 +112,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 18,
     color: PRIMARY_TEXT,
+  },
+  errorContainer: {
+    marginTop: 12,
+  },
+  errorText: {
+    fontFamily: "Muli",
+    color: RED,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "900",
   },
 });

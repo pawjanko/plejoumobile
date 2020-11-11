@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useReducer, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { PRIMARY_TEXT, WHITE } from "../../constants/colors";
 import { translate } from "../../services/translation/Translate";
-import { LocationTextInput } from "../../components/add-edit-match/LocationTextInput";
+import { LocationInput } from "../../components/add-edit-match/LocationInput";
 import { FilledButton } from "../../components/ui/FilledButton";
 import { DatePicker } from "../../components/add-edit-match/DatePicker";
-import { PriceInput } from "../../components/add-edit-match/PriceInput";
 import { ConfirmationPicker } from "../../components/add-edit-match/ConfirmationPicker";
 import { LevelPicker } from "../../components/add-edit-match/LevelPicker";
 import { DescriptionInput } from "../../components/add-edit-match/DescriptionInput";
@@ -14,14 +13,14 @@ import { MatchStackParamList } from "../../navigations/MatchNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../store/store";
-import { Coordinates } from "../../model/user/Coordinates";
 import { addNewMatch } from "../../store/actions/matches/matches";
 import { CreateMatchDto } from "../../transport/dtos/CreateMatchDto";
 import { mapToDate, mapToTime } from "../../services/mapper/DateMapper";
 import { CoordinatesPicker } from "../../components/add-edit-match/CoordinatesPicker";
-import { IsFreeCheckbox } from "../../components/add-edit-match/IsFreeCheckbox";
 import { PlayersInputComponent } from "../../components/add-edit-match/PlayersInputComponent";
 import { TimePickerComponent } from "../../components/add-edit-match/TimePickersComponent";
+import { PriceComponent } from "../../components/add-edit-match/PriceComponent";
+import { Price } from "../../model/match/Price";
 
 type MatchScreenRouteProp = RouteProp<MatchStackParamList, "AddEditMatch">;
 
@@ -29,6 +28,31 @@ type MatchScreenNavigationProp = StackNavigationProp<
   MatchStackParamList,
   "AddEditMatch"
 >;
+
+const FORM_INPUT_UPDATE = "UPDATE";
+
+const formReducer = (state: any, action: any) => {
+  if (action.type === FORM_INPUT_UPDATE) {
+    const updatedValues = {
+      ...state.inputValues,
+      [action.inputId]: action.inputValue,
+    };
+    const updatedValidations = {
+      ...state.inputValidations,
+      [action.inputId]: action.inputValidity,
+    };
+    let updatedFormIsValid = true;
+    for (const inputId in updatedValidations) {
+      updatedFormIsValid = updatedFormIsValid && updatedValidations[inputId];
+    }
+    return {
+      inputValues: updatedValues,
+      inputValidations: updatedValidations,
+      formIsValid: updatedFormIsValid,
+    };
+  }
+  return state;
+};
 
 type Props = {
   route: MatchScreenRouteProp;
@@ -41,103 +65,154 @@ export const AddEditMatchScreen = ({ route, navigation }: Props) => {
 
   const dispatch = useDispatch();
   const { userLocation } = useSelector((state: RootState) => state.matches);
+  const { userId } = useSelector((state: RootState) => state.auth);
+  const [validityAlert, setValidityAlert] = useState<boolean>(false);
 
   useEffect(() => {
-    setCoordinates(route.params.coordinates);
+    const coordinates = route.params.coordinates;
+    if (
+      (coordinates != undefined || coordinates !== null) &&
+      coordinates !== userLocation
+    ) {
+      inputChangeHandler("coordinates", coordinates, true);
+    } else {
+      inputChangeHandler("coordinates", null, false);
+    }
   }, [route]);
 
-  const [location, setLocation] = useState<string>("");
-  const [coordinates, setCoordinates] = useState<Coordinates>(null);
-  const [date, setDate] = useState<Date>(null);
-  const [startTime, setStartTime] = useState<Date>(null);
-  const [endTime, setEndTime] = useState<Date>(null);
-  const [price, setPrice] = useState<string>(null);
-  const [isMatchFree, setIsMatchFree] = useState<boolean>(false);
-  const [searchedPlayers, setSearchedPlayers] = useState<string>(null);
-  const [maxPlayers, setMaxPlayers] = useState<string>(null);
-  const [wayOfConfirmation, setWayOfConfirmation] = useState<string>("");
-  const [gameLevel, setGameLevel] = useState<string>("");
-  const [description, setDescription] = useState<string>("");
+  const [formState, dispatchFormState] = useReducer(formReducer, {
+    inputValues: {
+      location: null,
+      date: null,
+      description: null,
+      coordinates: null,
+      gameLevel: null,
+      confirmation: null,
+      playersCount: null,
+      maxPlayers: null,
+      price: null,
+      startTime: null,
+      endTime: null,
+    },
+    inputValidations: {
+      location: false,
+      date: false,
+      description: false,
+      coordinates: false,
+      gameLevel: false,
+      confirmation: false,
+      playersCount: false,
+      maxPlayers: false,
+      price: false,
+      startTime: false,
+      endTime: false,
+    },
+    formIsValid: false,
+  });
+
 
   const createMatchHandler = async () => {
+    if (!formState.formIsValid) {
+      setValidityAlert(true);
+      return;
+    }
     const createMatchDto: CreateMatchDto = {
-      //TODO should be userId
-      hostId: "573e1fb3-c1bc-4567-8fcd-d10f8e369123",
-      locationName: location,
-      coordinates: coordinates,
-      date: mapToDate(date),
-      startTime: mapToTime(startTime),
-      endTime: mapToTime(endTime),
-      price: {
-        amount: parseInt(price),
-        currency: "PLN",
-        isFree: isMatchFree,
-      },
-      freeSpots: parseInt(searchedPlayers),
-      maxSpots: parseInt(maxPlayers),
-      wayOfConfirmation: wayOfConfirmation,
-      level: gameLevel,
-      description: description,
+      hostId: userId,
+      locationName: formState.inputValues.location,
+      coordinates: formState.inputValues.coordinates,
+      date: mapToDate(formState.inputValues.date),
+      startTime: mapToTime(formState.inputValues.startTime),
+      endTime: mapToTime(formState.inputValues.endTime),
+      price: formState.inputValues.price,
+      freeSpots: parseInt(formState.inputValues.playersCount),
+      maxSpots: parseInt(formState.inputValues.maxPlayers),
+      confirmation: formState.inputValues.confirmation,
+      level: formState.inputValues.gameLevel,
+      description: formState.inputValues.description,
     };
-    await dispatch(addNewMatch(createMatchDto));
+    console.log(createMatchDto)
+    dispatch(addNewMatch(createMatchDto));
     //TODO currently back, but should to user's matches
     navigation.goBack();
   };
+
+  const inputChangeHandler = useCallback(
+    (inputIdentifier, inputValue, inputValidity) => {
+      dispatchFormState({
+        type: FORM_INPUT_UPDATE,
+        inputId: inputIdentifier,
+        inputValue: inputValue,
+        inputValidity: inputValidity,
+      });
+    },
+    [dispatchFormState]
+  );
 
   return (
     <ScrollView style={styles.screen}>
       <View style={styles.headerContainer}>
         <Text style={styles.headerText}>{addMatch}</Text>
       </View>
-      <LocationTextInput
-        inputValue={location}
-        onChangeText={(text) => setLocation(text)}
+      <LocationInput
+        onChange={(inputValue: string, inputValidity: boolean) =>
+          inputChangeHandler("location", inputValue, inputValidity)
+        }
+        validityAlert={validityAlert}
       />
       <CoordinatesPicker
-        coordinates={coordinates}
+        coordinates={formState.inputValues.coordinates}
         dispatch={dispatch}
         navigation={navigation}
         userLocation={userLocation}
+        validityAlert={validityAlert}
       />
       <DatePicker
-        inputValue={date}
-        onPickedDate={(dateReceived) => setDate(dateReceived)}
+        onChange={(pickedDate: Date, inputValidity: boolean) =>
+          inputChangeHandler("date", pickedDate, inputValidity)
+        }
+        validityAlert={validityAlert}
       />
       <TimePickerComponent
-        startTime={startTime}
-        onStartTimeChange={(timeReceived) => setStartTime(timeReceived)}
-        endTime={endTime}
-        onEndTimeChange={(timeReceived) => setEndTime(timeReceived)}
+        onStartTimeChange={(inputValue: Date, inputValidity: boolean) =>
+          inputChangeHandler("startTime", inputValue, inputValidity)
+        }
+        onEndTimeChange={(inputValue: Date, inputValidity: boolean) =>
+          inputChangeHandler("endTime", inputValue, inputValidity)
+        }
+        validityAlert={validityAlert}
       />
-      {!isMatchFree && (
-        <PriceInput
-          inputValue={price}
-          onChangeText={(price) => setPrice(price)}
-        />
-      )}
-      <IsFreeCheckbox
-        inputValue={isMatchFree}
-        onValueChange={(isFree) => setIsMatchFree(isFree)}
+      <PriceComponent
+        onChange={(inputValue: Price, inputValidity: boolean) =>
+          inputChangeHandler("price", inputValue, inputValidity)
+        }
+        validityAlert={validityAlert}
       />
       <PlayersInputComponent
-        searchedPlayers={searchedPlayers}
-        onChangedSearchedPlayers={(number) => setSearchedPlayers(number)}
-        maxPlayers={maxPlayers}
-        onChangedMaxPlayers={(number) => setMaxPlayers(number)}
+        onPlayersCountChange={(inputValue: string, inputValidity: boolean) =>
+          inputChangeHandler("playersCount", inputValue, inputValidity)
+        }
+        onMaxPlayersChange={(inputValue: string, inputValidity: boolean) =>
+          inputChangeHandler("maxPlayers", inputValue, inputValidity)
+        }
+        validityAlert={validityAlert}
       />
       <ConfirmationPicker
-        inputValue={wayOfConfirmation}
-        onChangeText={(text) => setWayOfConfirmation(text)}
+        onChange={(inputValue: string, inputValidity: boolean) =>
+          inputChangeHandler("confirmation", inputValue, inputValidity)
+        }
+        validityAlert={validityAlert}
       />
       <LevelPicker
-        inputValue={gameLevel}
-        onChangeText={(text) => setGameLevel(text)}
+        onChange={(inputValue: string, inputValidity: boolean) =>
+          inputChangeHandler("gameLevel", inputValue, inputValidity)
+        }
+        validityAlert={validityAlert}
       />
       <DescriptionInput
-        inputValue={description}
-        onChangeText={(text) => setDescription(text)}
+        onChange={(inputValue: string, inputValidity: boolean) =>
+          inputChangeHandler("description", inputValue, inputValidity)
+        }
       />
-
       <View style={styles.addEditButtonContainer}>
         <FilledButton title={createMatchHeader} onPress={createMatchHandler} />
       </View>
