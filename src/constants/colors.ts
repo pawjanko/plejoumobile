@@ -7,4 +7,5 @@ export const BACKGROUND = "#F2F5FC";
 export const WHITE = "#FFFFFF";
 export const BLUE = "#5B93FF";
 export const RED = "#FF6D6D";
+export const RED_ERROR = "#FF3E3E";
 export const LIGHT_BLUE = "#EBF3FF";

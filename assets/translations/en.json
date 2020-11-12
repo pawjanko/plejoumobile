@@ -4,13 +4,13 @@
     "firstLastName": "Name and surname",
     "namePlaceholder": "Enter your name and surname",
     "terms": "During account creation you are accepting our regulations",
-    "alreadyRegisterd": "Already registered?",
+    "alreadyRegistered": "Already registered? ",
     "login": "Sign in!"
   },
   "login": {
     "header": "Sign in",
     "forgotPassword": "Forgot your password?",
-    "notRegistered": "No account yet",
+    "notRegistered": "No account yet? ",
     "register": "Sign up!"
   },
   "auth": {

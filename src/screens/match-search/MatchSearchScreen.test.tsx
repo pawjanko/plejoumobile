@@ -18,7 +18,7 @@ import configureMockStore from "redux-mock-store";
 
 jest.mock("react-native/Libraries/Animated/src/NativeAnimatedHelper");
 
-describe("Should", () => {
+describe.skip("Should", () => {
   const middlewares = [thunk];
   const mockStore = configureMockStore(middlewares);
   const store = mockStore({ matches: [] });

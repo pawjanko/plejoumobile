@@ -1,21 +1,22 @@
-import React, { useCallback, useState } from "react";
-import { View } from "react-native";
-import {
-  Button,
-  Input,
-  StyleService,
-  Text,
-  useStyleSheet,
-} from "@ui-kitten/components";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { keyboardAvoidingViewDefaultProps } from "../../../components/ui/KeyboardAvoidingView";
-
-import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { WRONG_EMAIL_PASSWORD } from "../../../services/validation/ValidationMessages";
-import { translate } from "../../../services/translation/Translate";
-import { loginUser } from "../../../store/actions/auth/auth";
+import { StyleService, Text, useStyleSheet } from "@ui-kitten/components";
+import React, { useCallback, useState } from "react";
+import { StatusBar, View } from "react-native";
 import { useDispatch } from "react-redux";
+import {
+  EmailInput,
+  EmailInputValue,
+} from "../../../components/auth/EmailInput";
+import {
+  PasswordInput,
+  PasswordInputValue,
+} from "../../../components/auth/PasswrodInput";
+import { FilledButton } from "../../../components/ui/FilledButton";
+import { PRIMARY_TEXT, RED, WHITE } from "../../../constants/colors";
+import { StackParamList } from "../../../navigations/AuthNavigator";
+import { translate } from "../../../services/translation/Translate";
+import { WRONG_EMAIL_PASSWORD } from "../../../services/validation/ValidationMessages";
+import { loginUser } from "../../../store/actions/auth/auth";
 
 type LoginScreenNavigationProp = StackNavigationProp<StackParamList, "Login">;
 
@@ -25,8 +26,14 @@ type LoginScreenProps = {
 
 export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
   const dispatch = useDispatch();
-  const [email, setEmail] = useState<string>();
-  const [password, setPassword] = useState<string>();
+  const [email, setEmail] = useState<EmailInputValue>({
+    value: "",
+    isValid: true,
+  });
+  const [password, setPassword] = useState<PasswordInputValue>({
+    value: "",
+    isValid: true,
+  });
   const [loginFailed, setLoginFailed] = useState<boolean>(false);
 
   const styles = useStyleSheet(themedStyles);
@@ -39,7 +46,7 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
   );
 
   const onLoginButtonPressHandler = (): void => {
-    login(email, password);
+    login(email.value, password.value);
   };
 
   function onRegisterTap() {
@@ -47,111 +54,150 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
   }
 
   return (
-    <KeyboardAwareScrollView {...keyboardAvoidingViewDefaultProps}>
-      <View style={styles.brandContainer}>
-        <Text category="h5">Ligazo</Text>
-      </View>
-      <View style={styles.loginLabelContainer}>
-        <Text category="h2">{translate("translation:login:header")}</Text>
-      </View>
-      <View style={styles.formsContainer}>
-        <Input
-          label={translate("translation:auth:mail")}
-          placeholder={translate("translation:auth:mailPlaceholder")}
-          style={styles.formInput}
-          value={email}
-          status={loginFailed ? "danger" : undefined}
-          onChangeText={(text) => {
-            setEmail(text);
-            setLoginFailed(false);
-          }}
-        />
-        <Input
-          label={translate("translation:auth:password")}
-          placeholder={translate("translation:auth:passwordPlaceholder")}
-          style={styles.formInput}
-          secureTextEntry={true}
-          value={password}
-          status={loginFailed ? "danger" : undefined}
-          onChangeText={(text) => {
-            setPassword(text);
-            setLoginFailed(false);
-          }}
-        />
-        <View style={styles.loginFailedContainer}>
-          {loginFailed ? (
-            <Text style={styles.loginFailed} category="p2" status="danger">
-              {WRONG_EMAIL_PASSWORD}
+    <View style={styles.separatorContainer}>
+      <View style={styles.mainCenteredContainer}>
+        <View>
+          <View style={styles.headerContainer}>
+            <Text style={styles.loginLabel}>
+              {translate("translation:login:header")}
             </Text>
-          ) : undefined}
+          </View>
+
+          <View style={styles.inputContainer}>
+            <EmailInput
+              input={email}
+              onChangeText={(value) => {
+                setEmail(value);
+                setLoginFailed(false);
+              }}
+              validate={false}
+            />
+          </View>
+          <View style={styles.inputContainer}>
+            <PasswordInput
+              input={password}
+              validate={false}
+              onChangeText={(value) => {
+                setPassword(value);
+                setLoginFailed(false);
+              }}
+            />
+          </View>
+
+          <View style={styles.loginFailedContainer}>
+            {loginFailed ? (
+              <Text style={styles.loginFailed} category="p2" status="danger">
+                {WRONG_EMAIL_PASSWORD}
+              </Text>
+            ) : undefined}
+          </View>
+
+          <View style={styles.buttonContainer}>
+            <FilledButton
+              title={translate("translation:login:header")}
+              onPress={onLoginButtonPressHandler}
+            />
+          </View>
+
+          <View style={styles.forgottenPasswordContainer}>
+            <Text style={styles.forgottenPasswordLabel}>
+              {translate("translation:login:forgotPassword")}
+            </Text>
+          </View>
         </View>
-      </View>
-      <Button
-        style={styles.loginButton}
-        size="medium"
-        onPress={onLoginButtonPressHandler}
-      >
-        {translate("translation:login:header")}
-      </Button>
-      <View style={styles.forgottenPasswordContainer}>
-        <Text>{translate("translation:login:forgotPassword")}</Text>
       </View>
       <View style={styles.registerContainer}>
         <Text>
-          <Text>{translate("translation:login:notRegistered")}</Text>
-          <Text style={styles.boldText} onPress={() => onRegisterTap()}>
+          <Text style={styles.noAccountText}>
+            {translate("translation:login:notRegistered")}
+          </Text>
+          <Text> </Text>
+          <Text style={styles.registerText} onPress={() => onRegisterTap()}>
             {translate("translation:login:register")}
           </Text>
         </Text>
       </View>
-    </KeyboardAwareScrollView>
+    </View>
   );
 };
 
 const themedStyles = StyleService.create({
-  brandContainer: {
-    minHeight: 160,
-    paddingHorizontal: 16,
-    paddingTop: 50,
-    paddingBottom: 1,
-  },
-  loginLabelContainer: {
-    paddingHorizontal: 16,
-    paddingBottom: 5,
-  },
-  formsContainer: {
-    marginTop: 48,
-    paddingHorizontal: 16,
-  },
-  loginButton: {
-    marginVertical: 24,
-    marginHorizontal: 17,
-  },
-  formInput: {
-    marginTop: 16,
-  },
-  boldText: {
-    fontWeight: "bold",
-  },
-  loginFailed: {
-    marginTop: 5,
-  },
-  forgottenPasswordContainer: {
+  separatorContainer: {
+    marginTop: StatusBar.currentHeight,
     flex: 1,
+    flexDirection: "column",
+    flexGrow: 2,
+    justifyContent: "space-between",
+    backgroundColor: WHITE,
+  },
+  mainCenteredContainer: {
+    flex: 1,
+    flexDirection: "column",
     justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 50,
+    backgroundColor: WHITE,
+    flexGrow: 20,
+    alignItems: "stretch",
+    paddingHorizontal: 16,
+  },
+  headerContainer: {
+    marginBottom: 8,
+  },
+  loginLabel: {
+    fontSize: 23,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "bold",
+    lineHeight: 29,
+    color: PRIMARY_TEXT,
+  },
+  inputContainer: {
+    marginTop: 16,
   },
   loginFailedContainer: {
     flex: 1,
     alignItems: "center",
-    marginBottom: 30,
     justifyContent: "flex-end",
+  },
+  loginFailed: {
+    marginTop: 5,
+  },
+  buttonContainer: {
+    marginTop: 24,
+  },
+  forgottenPasswordContainer: {
+    marginTop: 24,
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  forgottenPasswordLabel: {
+    fontSize: 14,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "bold",
+    lineHeight: 18,
+    color: RED,
   },
   registerContainer: {
     flex: 1,
     alignItems: "center",
-    marginBottom: 30,
+    marginBottom: 24,
     justifyContent: "flex-end",
+  },
+  noAccountText: {
+    fontSize: 14,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "500",
+    lineHeight: 18,
+    color: PRIMARY_TEXT,
+  },
+  registerText: {
+    fontSize: 14,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "bold",
+    lineHeight: 18,
+    color: RED,
   },
 });

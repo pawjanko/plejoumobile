@@ -1,31 +1,32 @@
 import React, { useCallback, useState } from "react";
-import { View } from "react-native";
+import {StatusBar, View} from "react-native";
 import {
-  Button,
   CheckBox,
-  Input,
   StyleService,
   Text,
   useStyleSheet,
 } from "@ui-kitten/components";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { keyboardAvoidingViewDefaultProps } from "../../../components/ui/KeyboardAvoidingView";
 
 import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
-import {
-  isValueEmpty,
-  validateEmail,
-  validateName,
-  validatePassword,
-  validateTermsAccepted,
-} from "../../../services/validation/Validation";
+import { validateTermsAccepted } from "../../../services/validation/Validation";
 import { EMPTY_MESSAGE } from "../../../services/validation/ValidationMessages";
-import { Email, Name, Password, TermsAccepted } from "./RegisterInputTypes";
+import { TermsAccepted } from "./RegisterInputTypes";
 import { translate } from "../../../services/translation/Translate";
 import { useDispatch } from "react-redux";
 import { registerUser } from "../../../store/actions/auth/auth";
-import {CreateUserDto} from "../../../transport/dtos/CreateUserDto";
+import { FilledButton } from "../../../components/ui/FilledButton";
+import {
+  EmailInput,
+  EmailInputValue,
+} from "../../../components/auth/EmailInput";
+import {
+  PasswordInput,
+  PasswordInputValue,
+} from "../../../components/auth/PasswrodInput";
+import { NameInput, NameInputValue } from "../../../components/auth/NameInput";
+import { PRIMARY_TEXT, RED, WHITE } from "../../../constants/colors";
+import { CreateUserDto } from "../../../transport/dtos/CreateUserDto";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
   StackParamList,
@@ -40,23 +41,20 @@ export const RegisterScreen = (
   props: RegisterScreenProps
 ): React.ReactElement => {
   const dispatch = useDispatch();
-  const [name, setName] = useState<Name>({
-    inputValue: "",
-    correct: true,
-    errorMessage: EMPTY_MESSAGE,
+  const [name, setName] = useState<NameInputValue>({
+    value: "",
+    isValid: true,
   });
-  const [email, setEmail] = useState<Email>({
-    inputValue: "",
-    correct: true,
-    errorMessage: EMPTY_MESSAGE,
+  const [email, setEmail] = useState<EmailInputValue>({
+    value: "",
+    isValid: true,
   });
-  const [password, setPassword] = useState<Password>({
-    inputValue: "",
-    correct: true,
-    errorMessage: EMPTY_MESSAGE,
+  const [password, setPassword] = useState<PasswordInputValue>({
+    value: "",
+    isValid: true,
   });
   const [termsAccepted, setTermsAccepted] = useState<TermsAccepted>({
-    inputValue: false,
+    value: false,
     correct: true,
     errorMessage: EMPTY_MESSAGE,
   });
@@ -70,57 +68,9 @@ export const RegisterScreen = (
     [dispatch]
   );
 
-  function checkEmail(email: Email) {
-    try {
-      validateEmail(email.inputValue);
-      setEmail({
-        ...email,
-        correct: true,
-      });
-    } catch (err) {
-      setEmail({
-        ...email,
-        correct: false,
-        errorMessage: err.errorMessage,
-      });
-    }
-  }
-
-  function checkName(name: Name) {
-    try {
-      validateName(name.inputValue);
-      setName({
-        ...name,
-        correct: true,
-      });
-    } catch (err) {
-      setName({
-        ...name,
-        correct: false,
-        errorMessage: err.errorMessage,
-      });
-    }
-  }
-
-  function checkPassword(password: Password) {
-    try {
-      validatePassword(password.inputValue);
-      setPassword({
-        ...password,
-        correct: true,
-      });
-    } catch (err) {
-      setPassword({
-        ...password,
-        correct: false,
-        errorMessage: err.errorMessage,
-      });
-    }
-  }
-
   function checkTermsAccepted(termsAccepted: TermsAccepted) {
     try {
-      validateTermsAccepted(termsAccepted.inputValue);
+      validateTermsAccepted(termsAccepted.value);
       setTermsAccepted({
         ...termsAccepted,
         correct: true,
@@ -135,25 +85,19 @@ export const RegisterScreen = (
   }
 
   const onRegisterButtonPressHandler = () => {
-    checkEmail(email);
-    checkName(name);
-    checkPassword(password);
     checkTermsAccepted(termsAccepted);
 
     if (
-      email.correct &&
-      !isValueEmpty(email.inputValue) &&
-      name.correct &&
-      !isValueEmpty(name.inputValue) &&
-      password.correct &&
-      !isValueEmpty(password.inputValue) &&
+      email.isValid &&
+      name.isValid &&
+      password.isValid &&
       termsAccepted.correct &&
-      termsAccepted.inputValue
+      termsAccepted.value
     ) {
       register({
-        firstLastName: name.inputValue,
-        email: email.inputValue,
-        password: password.inputValue,
+        firstLastName: name.value,
+        email: email.value,
+        password: password.value,
       });
       props.navigation.navigate("Login");
     }
@@ -164,129 +108,157 @@ export const RegisterScreen = (
   }
 
   return (
-    <KeyboardAwareScrollView {...keyboardAvoidingViewDefaultProps}>
-      <View style={styles.brandContainer}>
-        <Text category="h5">Ligazo</Text>
-      </View>
-      <View style={styles.registerLabelContainer}>
-        <Text category="h2">{translate("translation:register:header")}</Text>
-      </View>
-      <View style={styles.formsContainer}>
-        <Input
-          label={translate("translation:register:firstLastName")}
-          placeholder={translate("translation:register:namePlaceholder")}
-          value={name.inputValue}
-          caption={name.correct ? undefined : name.errorMessage}
-          status={name.correct ? undefined : "danger"}
-          onChangeText={(text) =>
-            setName({ ...name, correct: true, inputValue: text })
-          }
-          onEndEditing={() => checkName(name)}
-        />
-        <Input
-          label={translate("translation:auth:mail")}
-          placeholder={translate("translation:auth:mailPlaceholder")}
-          style={styles.formInput}
-          value={email.inputValue}
-          caption={email.correct ? undefined : email.errorMessage}
-          status={email.correct ? undefined : "danger"}
-          onChangeText={(text: string) =>
-            setEmail({ ...email, correct: true, inputValue: text.trim() })
-          }
-          onEndEditing={() => checkEmail(email)}
-        />
-        <Input
-          label={translate("translation:auth:password")}
-          placeholder={translate("translation:auth:passwordPlaceholder")}
-          style={styles.formInput}
-          secureTextEntry={true}
-          value={password.inputValue}
-          caption={password.correct ? undefined : password.errorMessage}
-          status={password.correct ? undefined : "danger"}
-          onChangeText={(text) =>
-            setPassword({ ...password, correct: true, inputValue: text })
-          }
-          onEndEditing={() => checkPassword(password)}
-        />
-        <CheckBox
-          style={styles.termsCheckBox}
-          checked={termsAccepted.inputValue}
-          status={termsAccepted.correct ? undefined : "danger"}
-          onChange={(checked: boolean) =>
-            setTermsAccepted({
-              ...termsAccepted,
-              correct: checked,
-              inputValue: checked,
-            })
-          }
-        >
-          {translate("translation:register:terms")}
-        </CheckBox>
-        {termsAccepted.correct ? undefined : (
-          <Text
-            style={styles.termsValidationError}
-            category="p2"
-            status="danger"
+    <View style={styles.separatorContainer}>
+      <View style={styles.mainCenteredContainer}>
+        <View>
+          <View style={styles.headerContainer}>
+            <Text style={styles.registerLabel}>
+              {translate("translation:register:header")}
+            </Text>
+          </View>
+
+          <View style={styles.formContainer}>
+            <NameInput
+              input={name}
+              onChangeText={(value) => {
+                setName(value);
+              }}
+            />
+          </View>
+
+          <View style={styles.formContainer}>
+            <EmailInput
+              input={email}
+              onChangeText={(value) => {
+                setEmail(value);
+              }}
+              validate={true}
+            />
+          </View>
+
+          <View style={styles.formContainer}>
+            <PasswordInput
+              input={password}
+              validate={true}
+              onChangeText={(value) => {
+                setPassword(value);
+              }}
+            />
+          </View>
+
+          <CheckBox
+            style={styles.termsCheckBox}
+            checked={termsAccepted.value}
+            status={termsAccepted.correct ? undefined : "danger"}
+            onChange={(checked: boolean) =>
+              setTermsAccepted({
+                ...termsAccepted,
+                correct: checked,
+                value: checked,
+              })
+            }
           >
-            {termsAccepted.errorMessage}
-          </Text>
-        )}
+            {translate("translation:register:terms")}
+          </CheckBox>
+          {termsAccepted.correct ? undefined : (
+            <Text
+              style={styles.termsValidationError}
+              category="p2"
+              status="danger"
+            >
+              {termsAccepted.errorMessage}
+            </Text>
+          )}
+          <View style={styles.buttonContainer}>
+            <FilledButton
+              title={translate("translation:register:header")}
+              onPress={onRegisterButtonPressHandler}
+            />
+          </View>
+        </View>
       </View>
-      <Button
-        style={styles.registerButton}
-        size="medium"
-        onPress={onRegisterButtonPressHandler}
-      >
-        {translate("translation:register:header")}
-      </Button>
       <View style={styles.loginContainer}>
         <Text>
-          <Text>{translate("translation:register:alreadyRegisterd")}</Text>
-          <Text style={styles.boldText} onPress={() => onLoginPressHandler()}>
+          <Text style={styles.haveAccountText}>
+            {translate("translation:register:alreadyRegistered")}
+          </Text>
+          <Text> </Text>
+          <Text style={styles.loginText} onPress={() => onLoginPressHandler()}>
             {translate("translation:register:login")}
           </Text>
         </Text>
       </View>
-    </KeyboardAwareScrollView>
+    </View>
   );
 };
 
 const themedStyles = StyleService.create({
-  brandContainer: {
-    minHeight: 160,
+  separatorContainer: {
+    marginTop: StatusBar.currentHeight,
+    flex: 1,
+    flexDirection: "column",
+    flexGrow: 2,
+    justifyContent: "space-between",
+    backgroundColor: WHITE,
+  },
+  mainCenteredContainer: {
+    flex: 1,
+    flexDirection: "column",
+    justifyContent: "center",
+    backgroundColor: WHITE,
+    flexGrow: 20,
+    alignItems: "stretch",
     paddingHorizontal: 16,
-    paddingTop: 50,
-    paddingBottom: 1,
   },
-  registerLabelContainer: {
-    paddingHorizontal: 16,
-    paddingBottom: 5,
+  headerContainer: {
+    marginBottom: 8,
   },
-  formsContainer: {
-    marginTop: 48,
-    paddingHorizontal: 16,
+  registerLabel: {
+    fontSize: 23,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "bold",
+    lineHeight: 29,
+    color: PRIMARY_TEXT,
   },
-  registerButton: {
-    marginVertical: 24,
-    marginHorizontal: 16,
-    color: "#841584",
-  },
-  formInput: {
+  formContainer: {
     marginTop: 16,
   },
-  boldText: {
-    fontWeight: "bold",
-  },
   termsCheckBox: {
-    marginTop: 20,
+    marginTop: 24,
+    fontSize: 14,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "normal",
+    lineHeight: 18,
+    color: PRIMARY_TEXT,
   },
-  termsValidationError: {
-    marginTop: 5,
+  buttonContainer: {
+    marginTop: 24,
+  },
+  haveAccountText: {
+    fontSize: 14,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "500",
+    lineHeight: 18,
+    color: PRIMARY_TEXT,
   },
   loginContainer: {
     flex: 1,
     alignItems: "center",
-    marginBottom: 30,
+    marginBottom: 24,
     justifyContent: "flex-end",
+  },
+  termsValidationError: {
+    marginTop: 8,
+  },
+  loginText: {
+    fontSize: 14,
+    fontFamily: "Muli",
+    fontStyle: "normal",
+    fontWeight: "bold",
+    lineHeight: 18,
+    color: RED,
   },
 });

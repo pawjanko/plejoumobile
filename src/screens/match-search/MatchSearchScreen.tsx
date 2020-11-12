@@ -139,7 +139,6 @@ export const MatchSearchScreen = ({ navigation }: Props) => {
 
 const styles = StyleSheet.create({
   screen: {
-    // @ts-ignore
     marginTop: StatusBar.currentHeight,
     backgroundColor: BACKGROUND,
     height: "100%",
