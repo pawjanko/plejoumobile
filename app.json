@@ -24,6 +24,7 @@
     },
     "android": {
       "package": "com.ligazo.ligazomobile",
+      "softwareKeyboardLayoutMode": "pan",
       "versionCode": 1
     }
   }

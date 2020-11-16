@@ -58,10 +58,17 @@ export const MatchScreen = ({ route, navigation }: Props) => {
 
   useEffect(() => {
     setIsLoading(true);
-    loadMatchDetails().then(() => {
+    if (
+      matchDetails == undefined ||
+      matchDetails.id !== parseInt(route.params.id)
+    ) {
+      loadMatchDetails().then(() => {
+        setIsLoading(false);
+      });
+    } else {
       setIsLoading(false);
-    });
-  }, [dispatch, loadMatchDetails]);
+    }
+  }, [loadMatchDetails]);
 
   let displayedMatch;
   if (error) {
@@ -74,7 +81,7 @@ export const MatchScreen = ({ route, navigation }: Props) => {
   } else if (isLoading) {
     displayedMatch = (
       <View style={styles.centered}>
-        <ActivityIndicator size={"large"} testID={"activityIndicator"} />
+        <ActivityIndicator size={"large"} />
       </View>
     );
   } else if (!isLoading && matchDetails == null) {
