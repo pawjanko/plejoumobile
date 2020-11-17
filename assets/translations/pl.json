@@ -17,7 +17,15 @@
     "mail": "Email",
     "mailPlaceholder": "Wpisz swój email",
     "password": "Hasło",
-    "passwordPlaceholder": "Wpisz swoje hasło"
+    "passwordPlaceholder": "Wpisz swoje hasło",
+    "inputErrors": {
+      "wrongEmail": "Niepoprawny adres email",
+      "emptyField": "Pole nie może być puste",
+      "fieldTooLong": "Pole zawiera za dużo znaków",
+      "fieldTooShort": "Pole zbyt krótkie",
+      "termsNeedToBeChecked": "Musisz zaakceptować regulamin",
+      "emptyMessage": ""
+    }
   },
   "matchSearch": {
     "sort": {

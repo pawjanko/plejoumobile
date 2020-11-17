@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { RED, SECONDARY_TEXT } from "../../constants/colors";
+import { RED_ERROR, SECONDARY_TEXT } from "../../constants/colors";
 import { PlayersInput } from "./PlayersInput";
 import { translate } from "../../services/translation/Translate";
 
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontFamily: "Muli",
-    color: RED,
+    color: RED_ERROR,
     fontSize: 13,
     lineHeight: 16,
     fontWeight: "900",

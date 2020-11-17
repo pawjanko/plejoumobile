@@ -1,7 +1,6 @@
 import React from "react";
 import { Input } from "../ui/Input";
 import { translate } from "../../services/translation/Translate";
-import { WRONG_EMAIL_ADDRESS } from "../../services/validation/ValidationMessages";
 import { View } from "react-native";
 
 export type EmailInputValue = {
@@ -16,6 +15,8 @@ type Props = {
 };
 
 export const EmailInput = (props: Props) => {
+  const wrongEmail = translate("translation:auth:inputErrors:wrongEmail");
+
   const isEmailValid = (email: string): boolean => {
     let emailRegex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return emailRegex.test(email);
@@ -28,7 +29,7 @@ export const EmailInput = (props: Props) => {
         placeholder={translate("translation:auth:mailPlaceholder")}
         value={props.input.value}
         errorCaption={
-          props.validate && !props.input.isValid ? WRONG_EMAIL_ADDRESS : null
+          props.validate && !props.input.isValid ? wrongEmail : null
         }
         onChangeText={(value) => {
           props.onChangeText({

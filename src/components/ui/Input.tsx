@@ -1,6 +1,11 @@
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import React from "react";
-import { RED_ERROR, TEXT_PLACEHOLDER } from "../../constants/colors";
+import {
+  INDICATOR,
+  RED, RED_ERROR,
+  SECONDARY_TEXT,
+  TEXT_PLACEHOLDER,
+} from "../../constants/colors";
 
 type Props = {
   label: string;
@@ -30,7 +35,9 @@ export const Input = (props: Props) => {
         secureTextEntry={props.shouldBeMasked}
       />
       {props.errorCaption !== null ? (
-        <Text style={styles.status}>{props.errorCaption}</Text>
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorText}>{props.errorCaption}</Text>
+        </View>
       ) : (
         <></>
       )}
@@ -43,20 +50,13 @@ const styles = StyleSheet.create({
     fontFamily: "Muli",
     fontSize: 13,
     fontWeight: "600",
-    color: "#5C6484",
+    color: SECONDARY_TEXT,
     lineHeight: 16,
     height: 16,
   },
-  status: {
-    fontFamily: "Muli",
-    fontSize: 12,
-    marginTop: 4,
-    color: RED_ERROR,
-    lineHeight: 16,
-  },
   formInput: {
     borderRadius: 10,
-    borderColor: "#DBE1EE",
+    borderColor: INDICATOR,
     borderWidth: 1,
     backgroundColor: "white",
     height: 42,
@@ -65,5 +65,15 @@ const styles = StyleSheet.create({
     fontFamily: "Muli",
     marginTop: 4,
     paddingHorizontal: 16,
+  },
+  errorContainer: {
+    marginTop: 12,
+  },
+  errorText: {
+    fontFamily: "Muli",
+    color: RED_ERROR,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "900",
   },
 });

@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 import {
   INDICATOR,
   PRIMARY_TEXT,
-  RED,
+  RED_ERROR,
   SECONDARY_TEXT,
   WHITE,
 } from "../../constants/colors";
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontFamily: "Muli",
-    color: RED,
+    color: RED_ERROR,
     fontSize: 13,
     lineHeight: 16,
     fontWeight: "900",

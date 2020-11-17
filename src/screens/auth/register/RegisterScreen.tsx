@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import {StatusBar, View} from "react-native";
+import { StatusBar, View } from "react-native";
 import {
   CheckBox,
   StyleService,
@@ -9,8 +9,7 @@ import {
 
 import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { validateTermsAccepted } from "../../../services/validation/Validation";
-import { EMPTY_MESSAGE } from "../../../services/validation/ValidationMessages";
+import { isValueEmpty } from "../../../services/validation/Validation";
 import { TermsAccepted } from "./RegisterInputTypes";
 import { translate } from "../../../services/translation/Translate";
 import { useDispatch } from "react-redux";
@@ -25,7 +24,7 @@ import {
   PasswordInputValue,
 } from "../../../components/auth/PasswrodInput";
 import { NameInput, NameInputValue } from "../../../components/auth/NameInput";
-import { PRIMARY_TEXT, RED, WHITE } from "../../../constants/colors";
+import { PRIMARY_TEXT, RED, RED_ERROR, WHITE } from "../../../constants/colors";
 import { CreateUserDto } from "../../../transport/dtos/CreateUserDto";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
@@ -40,6 +39,10 @@ type RegisterScreenProps = {
 export const RegisterScreen = (
   props: RegisterScreenProps
 ): React.ReactElement => {
+  const termsNeedToBeChecked: string = translate(
+    "translation:auth:inputErrors:termsNeedToBeChecked"
+  );
+
   const dispatch = useDispatch();
   const [name, setName] = useState<NameInputValue>({
     value: "",
@@ -56,7 +59,7 @@ export const RegisterScreen = (
   const [termsAccepted, setTermsAccepted] = useState<TermsAccepted>({
     value: false,
     correct: true,
-    errorMessage: EMPTY_MESSAGE,
+    errorMessage: "",
   });
 
   const styles = useStyleSheet(themedStyles);
@@ -68,29 +71,32 @@ export const RegisterScreen = (
     [dispatch]
   );
 
-  function checkTermsAccepted(termsAccepted: TermsAccepted) {
-    try {
-      validateTermsAccepted(termsAccepted.value);
+  function checkTermsAccepted() {
+    if (termsAccepted.value) {
       setTermsAccepted({
         ...termsAccepted,
         correct: true,
       });
-    } catch (err) {
+    } else {
       setTermsAccepted({
         ...termsAccepted,
         correct: false,
-        errorMessage: err.errorMessage,
+        errorMessage: termsNeedToBeChecked,
       });
     }
   }
 
   const onRegisterButtonPressHandler = () => {
-    checkTermsAccepted(termsAccepted);
+    checkTermsAccepted();
+    let isEmailFilled = !isValueEmpty(email.value);
+    let isPasswordFilled = !isValueEmpty(password.value);
 
     if (
       email.isValid &&
+      isEmailFilled &&
       name.isValid &&
       password.isValid &&
+      isPasswordFilled &&
       termsAccepted.correct &&
       termsAccepted.value
     ) {
@@ -100,10 +106,31 @@ export const RegisterScreen = (
         password: password.value,
       });
       props.navigation.navigate("Login");
+    } else {
+      if (!isEmailFilled) {
+        setEmail({
+          ...email,
+          isValid: false,
+        });
+      }
+      if (!isPasswordFilled) {
+        setPassword({
+          ...password,
+          isValid: false,
+        });
+      }
     }
   };
 
   function onLoginPressHandler() {
+    setPassword({ isValid: true, value: "" });
+    setEmail({ isValid: true, value: "" });
+    setName({ isValid: true, value: "" });
+    setTermsAccepted({
+      correct: true,
+      value: false,
+      errorMessage: "",
+    });
     props.navigation.navigate("Login");
   }
 
@@ -161,13 +188,9 @@ export const RegisterScreen = (
             {translate("translation:register:terms")}
           </CheckBox>
           {termsAccepted.correct ? undefined : (
-            <Text
-              style={styles.termsValidationError}
-              category="p2"
-              status="danger"
-            >
-              {termsAccepted.errorMessage}
-            </Text>
+            <View style={styles.errorContainer}>
+              <Text style={styles.errorText}>{termsAccepted.errorMessage}</Text>
+            </View>
           )}
           <View style={styles.buttonContainer}>
             <FilledButton
@@ -250,9 +273,6 @@ const themedStyles = StyleService.create({
     marginBottom: 24,
     justifyContent: "flex-end",
   },
-  termsValidationError: {
-    marginTop: 8,
-  },
   loginText: {
     fontSize: 14,
     fontFamily: "Muli",
@@ -260,5 +280,15 @@ const themedStyles = StyleService.create({
     fontWeight: "bold",
     lineHeight: 18,
     color: RED,
+  },
+  errorContainer: {
+    marginTop: 12,
+  },
+  errorText: {
+    fontFamily: "Muli",
+    color: RED_ERROR,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "900",
   },
 });

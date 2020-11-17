@@ -17,7 +17,15 @@
     "mail": "Email",
     "mailPlaceholder": "Enter your email",
     "password": "Password",
-    "passwordPlaceholder": "Enter your password"
+    "passwordPlaceholder": "Enter your password",
+    "inputErrors": {
+      "wrongEmail": "Invalid email",
+      "emptyField": "Field can not be empty",
+      "fieldTooLong": "Field contains too much characters",
+      "fieldTooShort": "Field contains not enough characters",
+      "termsNeedToBeChecked": "Terms has to be accepted",
+      "emptyMessage": ""
+    }
   },
   "matchSearch": {
     "sort": {

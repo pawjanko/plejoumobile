@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { RED, SECONDARY_TEXT } from "../../constants/colors";
+import { RED_ERROR, SECONDARY_TEXT } from "../../constants/colors";
 import { translate } from "../../services/translation/Translate";
 import { Coordinates } from "../../model/user/Coordinates";
 import { UnfilledButton } from "../ui/UnfilledButton";
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontFamily: "Muli",
-    color: RED,
+    color: RED_ERROR,
     fontSize: 13,
     lineHeight: 16,
     fontWeight: "900",

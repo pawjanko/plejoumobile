@@ -15,8 +15,8 @@ import { FilledButton } from "../../../components/ui/FilledButton";
 import { PRIMARY_TEXT, RED, WHITE } from "../../../constants/colors";
 import { StackParamList } from "../../../navigations/AuthNavigator";
 import { translate } from "../../../services/translation/Translate";
-import { WRONG_EMAIL_PASSWORD } from "../../../services/validation/ValidationMessages";
 import { loginUser } from "../../../store/actions/auth/auth";
+import { isValueEmpty } from "../../../services/validation/Validation";
 
 type LoginScreenNavigationProp = StackNavigationProp<StackParamList, "Login">;
 
@@ -34,7 +34,6 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
     value: "",
     isValid: true,
   });
-  const [loginFailed, setLoginFailed] = useState<boolean>(false);
 
   const styles = useStyleSheet(themedStyles);
 
@@ -46,11 +45,35 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
   );
 
   const onLoginButtonPressHandler = (): void => {
-    login(email.value, password.value);
+    let isEmailFilled = !isValueEmpty(email.value);
+    let isPasswordFilled = !isValueEmpty(password.value);
+    if (
+      email.isValid &&
+      isEmailFilled &&
+      password.isValid &&
+      isPasswordFilled
+    ) {
+      login(email.value, password.value);
+    } else {
+      if (!isEmailFilled) {
+        setEmail({
+          ...email,
+          isValid: false,
+        });
+      }
+      if (!isPasswordFilled) {
+        setPassword({
+          ...password,
+          isValid: false,
+        });
+      }
+    }
   };
 
   function onRegisterTap() {
     props.navigation.navigate("Register");
+    setPassword({ isValid: true, value: "" });
+    setEmail({ isValid: true, value: "" });
   }
 
   return (
@@ -62,15 +85,13 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
               {translate("translation:login:header")}
             </Text>
           </View>
-
           <View style={styles.inputContainer}>
             <EmailInput
               input={email}
               onChangeText={(value) => {
                 setEmail(value);
-                setLoginFailed(false);
               }}
-              validate={false}
+              validate={true}
             />
           </View>
           <View style={styles.inputContainer}>
@@ -79,26 +100,15 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
               validate={false}
               onChangeText={(value) => {
                 setPassword(value);
-                setLoginFailed(false);
               }}
             />
           </View>
-
-          <View style={styles.loginFailedContainer}>
-            {loginFailed ? (
-              <Text style={styles.loginFailed} category="p2" status="danger">
-                {WRONG_EMAIL_PASSWORD}
-              </Text>
-            ) : undefined}
-          </View>
-
           <View style={styles.buttonContainer}>
             <FilledButton
               title={translate("translation:login:header")}
               onPress={onLoginButtonPressHandler}
             />
           </View>
-
           <View style={styles.forgottenPasswordContainer}>
             <Text style={styles.forgottenPasswordLabel}>
               {translate("translation:login:forgotPassword")}

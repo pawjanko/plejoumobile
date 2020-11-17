@@ -1,11 +1,6 @@
 import React from "react";
 import { Input } from "../ui/Input";
 import { translate } from "../../services/translation/Translate";
-import {
-  EMPTY_FIELD,
-  FIELD_TOO_LONG,
-  FIELD_TOO_SHORT,
-} from "../../services/validation/ValidationMessages";
 import { View } from "react-native";
 import { isValueEmpty } from "../../services/validation/Validation";
 
@@ -25,14 +20,24 @@ type ValidationResult = {
 };
 
 export const NameInput = (props: Props) => {
+  const emptyField: string = translate(
+    "translation:auth:inputErrors:emptyField"
+  );
+  const fieldTooShort: string = translate(
+    "translation:auth:inputErrors:fieldTooShort"
+  );
+  const fieldTooLong: string = translate(
+    "translation:auth:inputErrors:fieldTooLong"
+  );
+
   // TODO what with #!@#$%^ + whitespaces combinations ;)
   function validate(name: string): ValidationResult {
     if (isValueEmpty(name)) {
-      return { valid: false, message: EMPTY_FIELD };
+      return { valid: false, message: emptyField };
     } else if (name.length < 4) {
-      return { valid: false, message: FIELD_TOO_SHORT };
+      return { valid: false, message: fieldTooShort };
     } else if (name.length > 20) {
-      return { valid: false, message: FIELD_TOO_LONG };
+      return { valid: false, message: fieldTooLong };
     }
 
     return { valid: true, message: null };
