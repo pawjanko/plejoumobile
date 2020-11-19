@@ -17,7 +17,9 @@ type Props = {
 export const MatchCard = ({ match, onMatchPress }: Props) => {
   const priceText =
     //TODO fix backend values where Price can't be null and make below statement based on isFree value
-    match.price != null && match.price.amount != null
+    match.price != null &&
+    match.price.amount != null &&
+    match.price.amount !== 0
       ? match.price.amount + " " + match.price.currency
       : "Free";
   const startDate = mapToDate(new Date(match.startDate));

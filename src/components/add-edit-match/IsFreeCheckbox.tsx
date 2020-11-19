@@ -1,8 +1,8 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { BLUE, PRIMARY_TEXT, TEXT_PLACEHOLDER } from "../../constants/colors";
+import { StyleSheet, View } from "react-native";
+import { BLUE, INDICATOR, PRIMARY_TEXT, WHITE } from "../../constants/colors";
 import { translate } from "../../services/translation/Translate";
-import CheckBox from "@react-native-community/checkbox";
+import { CheckBox } from "react-native-elements";
 
 type Props = {
   inputValue: boolean;
@@ -14,16 +14,19 @@ export const IsFreeCheckbox = (props: Props) => {
 
   return (
     <View style={styles.freeMatchContainer}>
-      <View>
-        <CheckBox
-          tintColors={{ false: TEXT_PLACEHOLDER, true: BLUE }}
-          value={props.inputValue}
-          onValueChange={props.onValueChange}
-        />
-      </View>
-      <View style={styles.freeMatchDescriptionContainer}>
-        <Text style={styles.input}>{freeMatchFreeHeader}</Text>
-      </View>
+      <CheckBox
+        uncheckedColor={INDICATOR}
+        textStyle={styles.input}
+        containerStyle={styles.freeMatchDescriptionContainer}
+        title={freeMatchFreeHeader}
+        iconType={"material"}
+        checkedIcon={"check-box"}
+        uncheckedIcon={"check-box-outline-blank"}
+        checkedColor={BLUE}
+        size={28}
+        checked={props.inputValue}
+        onPress={() => props.onValueChange(!props.inputValue)}
+      />
     </View>
   );
 };
@@ -35,9 +38,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   freeMatchDescriptionContainer: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginLeft: 8,
+    backgroundColor: WHITE,
+    borderColor: WHITE,
+    marginLeft: 0,
+    padding: 0,
   },
   input: {
     width: "100%",

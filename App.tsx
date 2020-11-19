@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import * as eva from "@eva-design/eva";
 import { Provider } from "react-redux";
-import { ApplicationProvider } from "@ui-kitten/components";
 import { I18nextProvider } from "react-i18next";
 import i18next from "./src/config/i18n/i18next";
 import { AppNavigator } from "./src/navigations/AppNavigator";
@@ -37,9 +35,7 @@ export default () => {
     <>
       <I18nextProvider i18n={i18next}>
         <Provider store={store}>
-          <ApplicationProvider {...eva} theme={eva.light}>
-            <AppNavigator />
-          </ApplicationProvider>
+          <AppNavigator />
         </Provider>
       </I18nextProvider>
     </>

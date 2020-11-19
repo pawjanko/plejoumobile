@@ -2,7 +2,7 @@ import { StyleSheet, Text, TextInput, View } from "react-native";
 import React from "react";
 import {
   INDICATOR,
-  RED, RED_ERROR,
+  RED_ERROR,
   SECONDARY_TEXT,
   TEXT_PLACEHOLDER,
 } from "../../constants/colors";

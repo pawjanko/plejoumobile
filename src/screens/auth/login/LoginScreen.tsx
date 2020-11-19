@@ -1,7 +1,6 @@
 import { StackNavigationProp } from "@react-navigation/stack";
-import { StyleService, Text, useStyleSheet } from "@ui-kitten/components";
 import React, { useCallback, useState } from "react";
-import { StatusBar, View } from "react-native";
+import { StatusBar, StyleSheet, Text, View } from "react-native";
 import { useDispatch } from "react-redux";
 import {
   EmailInput,
@@ -34,8 +33,6 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
     value: "",
     isValid: true,
   });
-
-  const styles = useStyleSheet(themedStyles);
 
   const login = useCallback(
     async (email: string | undefined, password: string | undefined) => {
@@ -131,7 +128,7 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
   );
 };
 
-const themedStyles = StyleService.create({
+const styles = StyleSheet.create({
   separatorContainer: {
     marginTop: StatusBar.currentHeight,
     flex: 1,

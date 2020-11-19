@@ -1,11 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { StatusBar, View } from "react-native";
-import {
-  CheckBox,
-  StyleService,
-  Text,
-  useStyleSheet,
-} from "@ui-kitten/components";
+import { StatusBar, StyleSheet, Text, View } from "react-native";
 
 import { StackParamList } from "../../../navigations/AuthNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -24,8 +18,16 @@ import {
   PasswordInputValue,
 } from "../../../components/auth/PasswrodInput";
 import { NameInput, NameInputValue } from "../../../components/auth/NameInput";
-import { PRIMARY_TEXT, RED, RED_ERROR, WHITE } from "../../../constants/colors";
+import {
+  BLUE,
+  INDICATOR,
+  PRIMARY_TEXT,
+  RED,
+  RED_ERROR,
+  WHITE,
+} from "../../../constants/colors";
 import { CreateUserDto } from "../../../transport/dtos/CreateUserDto";
+import { CheckBox } from "react-native-elements";
 
 type RegisterScreenNavigationProp = StackNavigationProp<
   StackParamList,
@@ -62,8 +64,6 @@ export const RegisterScreen = (
     errorMessage: "",
   });
 
-  const styles = useStyleSheet(themedStyles);
-
   const register = useCallback(
     async (registrationData: CreateUserDto) => {
       await dispatch(registerUser(registrationData));
@@ -90,11 +90,13 @@ export const RegisterScreen = (
     checkTermsAccepted();
     let isEmailFilled = !isValueEmpty(email.value);
     let isPasswordFilled = !isValueEmpty(password.value);
+    let isNameFilled = !isValueEmpty(name.value);
 
     if (
       email.isValid &&
       isEmailFilled &&
       name.isValid &&
+      isNameFilled &&
       password.isValid &&
       isPasswordFilled &&
       termsAccepted.correct &&
@@ -116,6 +118,12 @@ export const RegisterScreen = (
       if (!isPasswordFilled) {
         setPassword({
           ...password,
+          isValid: false,
+        });
+      }
+      if (!isNameFilled) {
+        setName({
+          ...name,
           isValid: false,
         });
       }
@@ -150,6 +158,7 @@ export const RegisterScreen = (
               onChangeText={(value) => {
                 setName(value);
               }}
+              validate={true}
             />
           </View>
 
@@ -172,26 +181,31 @@ export const RegisterScreen = (
               }}
             />
           </View>
-
           <CheckBox
-            style={styles.termsCheckBox}
+            uncheckedColor={termsAccepted.correct ? INDICATOR : RED_ERROR}
+            textStyle={styles.termsCheckboxText}
+            containerStyle={styles.termsCheckBoxContainer}
+            title={translate("translation:register:terms")}
+            iconType={"material"}
+            checkedIcon={"check-box"}
+            uncheckedIcon={"check-box-outline-blank"}
+            checkedColor={BLUE}
+            size={28}
             checked={termsAccepted.value}
-            status={termsAccepted.correct ? undefined : "danger"}
-            onChange={(checked: boolean) =>
+            onPress={() =>
               setTermsAccepted({
                 ...termsAccepted,
-                correct: checked,
-                value: checked,
+                value: !termsAccepted.value,
+                correct: !termsAccepted.value,
               })
             }
-          >
-            {translate("translation:register:terms")}
-          </CheckBox>
+          />
           {termsAccepted.correct ? undefined : (
             <View style={styles.errorContainer}>
-              <Text style={styles.errorText}>{termsAccepted.errorMessage}</Text>
+              <Text style={styles.errorText}>{termsNeedToBeChecked}</Text>
             </View>
           )}
+
           <View style={styles.buttonContainer}>
             <FilledButton
               title={translate("translation:register:header")}
@@ -215,7 +229,7 @@ export const RegisterScreen = (
   );
 };
 
-const themedStyles = StyleService.create({
+const styles = StyleSheet.create({
   separatorContainer: {
     marginTop: StatusBar.currentHeight,
     flex: 1,
@@ -247,14 +261,20 @@ const themedStyles = StyleService.create({
   formContainer: {
     marginTop: 16,
   },
-  termsCheckBox: {
-    marginTop: 24,
+  termsCheckboxText: {
     fontSize: 14,
     fontFamily: "Muli",
     fontStyle: "normal",
     fontWeight: "normal",
     lineHeight: 18,
     color: PRIMARY_TEXT,
+  },
+  termsCheckBoxContainer: {
+    backgroundColor: WHITE,
+    marginTop: 16,
+    borderColor: WHITE,
+    marginLeft: 0,
+    padding: 0,
   },
   buttonContainer: {
     marginTop: 24,

@@ -11,6 +11,7 @@ export type NameInputValue = {
 
 type Props = {
   input: NameInputValue;
+  validate: boolean;
   onChangeText: (value: NameInputValue) => void;
 };
 
