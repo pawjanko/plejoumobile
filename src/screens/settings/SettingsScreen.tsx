@@ -1,12 +1,12 @@
 import React from "react";
-import {StyleSheet, View, Text} from "react-native";
+import { StyleSheet, View, Text } from "react-native";
 
 export const SettingScreen = () => {
-    return (
-        <View>
-            <Text>Settings screen</Text>
-        </View>
-    )
-}
+  return (
+    <View>
+      <Text>Settings screen</Text>
+    </View>
+  );
+};
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({});

@@ -57,9 +57,8 @@ const styles = StyleSheet.create({
   input: {
     width: "50%",
     marginLeft: 16,
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "normal",
     fontSize: 14,
     lineHeight: 18,
     color: PRIMARY_TEXT,

@@ -32,7 +32,7 @@ export const MyMatchesTopTabNavigator = () => {
         },
         labelStyle: {
           textTransform: "none",
-          fontFamily: "Muli",
+          fontFamily: "bold700",
           fontStyle: "normal",
           fontSize: 16,
           lineHeight: 20,

@@ -173,9 +173,8 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   addressText: {
-    fontFamily: "Muli",
+    fontFamily: "extraBold800",
     fontStyle: "normal",
-    fontWeight: "bold",
     fontSize: 23,
     lineHeight: 32,
     color: PRIMARY_TEXT,

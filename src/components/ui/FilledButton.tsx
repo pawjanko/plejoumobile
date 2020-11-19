@@ -28,9 +28,8 @@ const styles = StyleSheet.create({
     height: 42,
   },
   buttonText: {
-    fontFamily: "Muli",
+    fontFamily: "bold700",
     fontStyle: "normal",
-    fontWeight: "bold",
     fontSize: 14,
     lineHeight: 18,
     textAlign: "center",

@@ -70,9 +70,8 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   inputHeaderText: {
-    fontFamily: "Muli",
+    fontFamily: "semiBold600",
     fontStyle: "normal",
-    fontWeight: "normal",
     lineHeight: 16,
     fontSize: 13,
     color: SECONDARY_TEXT,

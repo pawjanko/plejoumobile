@@ -252,9 +252,8 @@ const styles = StyleSheet.create({
   },
   registerLabel: {
     fontSize: 23,
-    fontFamily: "Muli",
-    fontStyle: "normal",
-    fontWeight: "bold",
+    fontFamily: "extraBold800",
+    fontWeight: "normal",
     lineHeight: 29,
     color: PRIMARY_TEXT,
   },
@@ -263,7 +262,7 @@ const styles = StyleSheet.create({
   },
   termsCheckboxText: {
     fontSize: 14,
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
     fontWeight: "normal",
     lineHeight: 18,
@@ -281,9 +280,8 @@ const styles = StyleSheet.create({
   },
   haveAccountText: {
     fontSize: 14,
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "500",
     lineHeight: 18,
     color: PRIMARY_TEXT,
   },
@@ -295,9 +293,8 @@ const styles = StyleSheet.create({
   },
   loginText: {
     fontSize: 14,
-    fontFamily: "Muli",
+    fontFamily: "bold700",
     fontStyle: "normal",
-    fontWeight: "bold",
     lineHeight: 18,
     color: RED,
   },
@@ -305,10 +302,9 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   errorText: {
-    fontFamily: "Muli",
+    fontFamily: "semiBold600",
     color: RED_ERROR,
     fontSize: 13,
     lineHeight: 16,
-    fontWeight: "900",
   },
 });

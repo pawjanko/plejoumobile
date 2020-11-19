@@ -89,9 +89,8 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   descriptionText: {
-    fontFamily: "Muli",
+    fontFamily: "semiBold600",
     fontStyle: "normal",
-    fontWeight: "600",
     lineHeight: 16,
     fontSize: 13,
     color: SECONDARY_TEXT,
@@ -111,9 +110,8 @@ const styles = StyleSheet.create({
   input: {
     transform: [{ scaleX: 0.95 }, { scaleY: 0.95 }],
     width: "100%",
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "normal",
     fontSize: 14,
     lineHeight: 18,
     color: PRIMARY_TEXT,
@@ -122,10 +120,9 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   errorText: {
-    fontFamily: "Muli",
+    fontFamily: "semiBold600",
     color: RED_ERROR,
     fontSize: 13,
     lineHeight: 16,
-    fontWeight: "900",
   },
 });

@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
-import { INDICATOR, TEXT_PLACEHOLDER, WHITE } from "../../constants/colors";
+import {
+  INDICATOR,
+  PRIMARY_TEXT,
+  TEXT_PLACEHOLDER,
+  WHITE,
+} from "../../constants/colors";
 
 type Props = {
   onChange: (
@@ -78,6 +83,11 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
   },
   input: {
+    fontFamily: "regular400",
+    fontStyle: "normal",
+    fontSize: 14,
+    lineHeight: 18,
+    color: PRIMARY_TEXT,
     flex: 1,
     marginLeft: 16,
     marginRight: 16,

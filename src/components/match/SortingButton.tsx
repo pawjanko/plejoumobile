@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   touchedText: {
     backgroundColor: BLUE,
     color: WHITE,
-    fontFamily: "Muli",
+    fontFamily: "bold700",
     fontStyle: "normal",
     fontWeight: "bold",
     lineHeight: 16,
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   untouchedText: {
     backgroundColor: BACKGROUND,
     color: PRIMARY_TEXT,
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
     fontWeight: "400",
     lineHeight: 16,

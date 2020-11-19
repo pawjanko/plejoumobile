@@ -14,7 +14,10 @@ createAuthRefreshInterceptor(axios, refreshTokenAuthLogic);
 
 const fetchFonts = () => {
   return Font.loadAsync({
-    Muli: require("./assets/fonts/Muli.ttf"),
+    regular400: require("./assets/fonts/Mulish-Regular-400.ttf"),
+    semiBold600: require("./assets/fonts/Mulish-SemiBold-600.ttf"),
+    bold700: require("./assets/fonts/Mulish-Bold-700.ttf"),
+    extraBold800: require("./assets/fonts/Mulish-ExtraBold-800.ttf"),
   });
 };
 

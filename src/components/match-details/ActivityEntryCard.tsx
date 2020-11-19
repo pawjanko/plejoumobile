@@ -51,9 +51,8 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   dateTimeText: {
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "normal",
     lineHeight: 16,
     fontSize: 13,
     color: PRIMARY_TEXT,
@@ -64,9 +63,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   descriptionText: {
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "normal",
     lineHeight: 18,
     fontSize: 14,
     color: PRIMARY_TEXT,

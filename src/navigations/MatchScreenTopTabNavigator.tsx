@@ -53,7 +53,7 @@ export const MatchScreenTopTabNavigator = (props: Props) => {
         },
         labelStyle: {
           textTransform: "none",
-          fontFamily: "Muli",
+          fontFamily: "bold700",
           fontStyle: "normal",
           fontSize: 16,
           lineHeight: 20,

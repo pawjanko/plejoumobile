@@ -101,9 +101,8 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   headerText: {
-    fontFamily: "Muli",
+    fontFamily: "bold700",
     fontStyle: "normal",
-    fontWeight: "bold",
     lineHeight: 18,
     fontSize: 14,
     color: PRIMARY_TEXT,
@@ -113,9 +112,8 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   dateText: {
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "normal",
     lineHeight: 18,
     fontSize: 14,
     color: PRIMARY_TEXT,
@@ -143,9 +141,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   dataText: {
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "normal",
     lineHeight: 16,
     fontSize: 13,
     color: PRIMARY_TEXT,

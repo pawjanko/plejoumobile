@@ -23,9 +23,8 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   headerText: {
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "normal",
     fontSize: 14,
     lineHeight: 18,
     color: PRIMARY_TEXT,

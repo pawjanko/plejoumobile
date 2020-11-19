@@ -48,9 +48,8 @@ const styles = StyleSheet.create({
     height: 32,
   },
   participantNameText: {
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     fontStyle: "normal",
-    fontWeight: "normal",
     lineHeight: 18,
     fontSize: 14,
     color: PRIMARY_TEXT,

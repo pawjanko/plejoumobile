@@ -99,6 +99,7 @@ const styles = StyleSheet.create({
   },
   headerButtonText: {
     fontSize: 16,
+    fontFamily: "bold700",
     color: BLUE,
   },
 });

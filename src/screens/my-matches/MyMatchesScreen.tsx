@@ -56,7 +56,6 @@ export const MyMatchesScreen = () => {
 
 const styles = StyleSheet.create({
   screen: {
-    // @ts-ignore
     marginTop: StatusBar.currentHeight,
     backgroundColor: BACKGROUND,
     height: "100%",
@@ -71,9 +70,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   headerText: {
-    fontFamily: "Muli",
+    fontFamily: "extraBold800",
     fontStyle: "normal",
-    fontWeight: "bold",
     fontSize: 23,
     lineHeight: 32,
     color: PRIMARY_TEXT,

@@ -30,9 +30,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   buttonText: {
-    fontFamily: "Muli",
+    fontFamily: "bold700",
     fontStyle: "normal",
-    fontWeight: "bold",
     fontSize: 14,
     lineHeight: 18,
     textAlign: "center",

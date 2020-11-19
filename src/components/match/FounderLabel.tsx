@@ -28,9 +28,8 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   text: {
-    fontFamily: "Muli",
+    fontFamily: "bold700",
     fontStyle: "normal",
-    fontWeight: "bold",
     lineHeight: 16,
     fontSize: 13,
     color: BLUE,

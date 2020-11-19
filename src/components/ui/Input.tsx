@@ -47,9 +47,8 @@ export const Input = (props: Props) => {
 
 const styles = StyleSheet.create({
   label: {
-    fontFamily: "Muli",
+    fontFamily: "semiBold600",
     fontSize: 13,
-    fontWeight: "600",
     color: SECONDARY_TEXT,
     lineHeight: 16,
     height: 16,
@@ -62,7 +61,7 @@ const styles = StyleSheet.create({
     height: 42,
     fontSize: 14,
     lineHeight: 18,
-    fontFamily: "Muli",
+    fontFamily: "regular400",
     marginTop: 4,
     paddingHorizontal: 16,
   },
@@ -70,7 +69,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   errorText: {
-    fontFamily: "Muli",
+    fontFamily: "semiBold600",
     color: RED_ERROR,
     fontSize: 13,
     lineHeight: 16,

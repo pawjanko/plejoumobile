@@ -7,7 +7,10 @@ import { translate } from "../../../services/translation/Translate";
 import { User } from "../../../model/user/User";
 import { ParticipantCard } from "../../../components/match-details/ParticipantCard";
 
-type MatchScreenRouteProp = RouteProp<MatchSearchStackParamList, "Participants">;
+type MatchScreenRouteProp = RouteProp<
+  MatchSearchStackParamList,
+  "Participants"
+>;
 
 type Props = {
   route: MatchScreenRouteProp;
@@ -57,9 +60,8 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   headerText: {
-    fontFamily: "Muli",
+    fontFamily: "extraBold800",
     fontStyle: "normal",
-    fontWeight: "bold",
     lineHeight: 29,
     fontSize: 23,
     color: PRIMARY_TEXT,
