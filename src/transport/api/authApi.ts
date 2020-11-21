@@ -1,5 +1,6 @@
 import axios from "axios";
 import { CreateUserDto } from "../dtos/CreateUserDto";
+import { PasswordChangeLinkRequestDto } from "../dtos/PasswordChangeLinkRequestDto";
 
 export const getTokens = (formData: URLSearchParams) => {
   return axios.post(
@@ -39,4 +40,17 @@ export const createUser = (dto: CreateUserDto) => {
       "Content-Type": "application/json",
     },
   });
+};
+
+export const resetPassword = (dto: PasswordChangeLinkRequestDto) => {
+  return axios.post(
+    "http://localhost:8080/v1/passwords/links",
+    JSON.stringify(dto),
+    {
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+    }
+  );
 };

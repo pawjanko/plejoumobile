@@ -6,7 +6,9 @@ import { store } from "../../store/store";
 // attach access token to each request
 axios.interceptors.request.use((request) => {
   let accessToken = store.getState().auth.tokens.accessToken;
-  request.headers["Authorization"] = `Bearer ${accessToken}`;
+  if (accessToken !== null) {
+    request.headers["Authorization"] = `Bearer ${accessToken}`;
+  }
   return request;
 });
 

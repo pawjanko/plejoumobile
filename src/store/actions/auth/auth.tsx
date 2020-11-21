@@ -3,20 +3,23 @@ import {
   FETCH_TOKENS_FROM_STORAGE,
   LOGIN_USER,
   OBTAIN_TOKENS,
+  OBTAIN_TOKENS_FAILED,
   REFRESH_TOKENS,
   REGISTER_USER,
+  REGISTER_USER_FAILED, RESET_PASSWORD, RESET_PASSWORD_FAILED,
   STORE_TOKENS,
   STORED_TOKENS_EXPIRED,
 } from "../../types/auth/auth";
 import {
   createUser,
   getTokens,
-  refreshToken,
+  refreshToken, resetPassword,
 } from "../../../transport/api/authApi";
 import { store } from "../../store";
 import AsyncStorage from "@react-native-community/async-storage";
 import { CreateUserDto } from "../../../transport/dtos/CreateUserDto";
 import { getUserId } from "../../../util/jwt";
+import {PasswordChangeLinkRequestDto} from "../../../transport/dtos/PasswordChangeLinkRequestDto";
 
 export const registerUser = (dto: CreateUserDto) => {
   return async (dispatch: any) => {
@@ -24,12 +27,13 @@ export const registerUser = (dto: CreateUserDto) => {
     try {
       let response = await createUser(dto);
 
-      if (response.status !== 200) {
+      if (response.status !== 201) {
         throw new Error("Not a valid response");
       }
 
       dispatch(obtainTokens(dto.email, dto.password));
     } catch (e) {
+      dispatch({ type: REGISTER_USER_FAILED });
       console.log(e);
     }
   };
@@ -73,6 +77,7 @@ export const obtainTokens = (email: string, password: string) => {
         )
       );
     } catch (e) {
+      dispatch({ type: OBTAIN_TOKENS_FAILED });
       console.log(e);
     }
   };
@@ -186,4 +191,20 @@ const saveAuthDataToStorage = (
       refreshTokenExpiryDate: refreshTokenExpirationDate.toISOString(),
     })
   );
+};
+
+export const forgotPassword = (dto: PasswordChangeLinkRequestDto) => {
+  return async (dispatch: any) => {
+    dispatch({ type: RESET_PASSWORD });
+    try {
+      let response = await resetPassword(dto);
+
+      if (response.status !== 201) {
+        throw new Error("Not a valid response");
+      }
+    } catch (e) {
+      dispatch({ type: RESET_PASSWORD_FAILED });
+      console.log(e);
+    }
+  };
 };

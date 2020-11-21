@@ -44,6 +44,9 @@ export const RegisterScreen = (
   const termsNeedToBeChecked: string = translate(
     "translation:auth:inputErrors:termsNeedToBeChecked"
   );
+  const header = translate("translation:register:header");
+  const alreadyRegistered = translate("translation:register:alreadyRegistered");
+  const login = translate("translation:register:login");
 
   const dispatch = useDispatch();
   const [name, setName] = useState<NameInputValue>({
@@ -147,9 +150,7 @@ export const RegisterScreen = (
       <View style={styles.mainCenteredContainer}>
         <View>
           <View style={styles.headerContainer}>
-            <Text style={styles.registerLabel}>
-              {translate("translation:register:header")}
-            </Text>
+            <Text style={styles.registerLabel}>{header}</Text>
           </View>
 
           <View style={styles.formContainer}>
@@ -208,7 +209,7 @@ export const RegisterScreen = (
 
           <View style={styles.buttonContainer}>
             <FilledButton
-              title={translate("translation:register:header")}
+              title={header}
               onPress={onRegisterButtonPressHandler}
             />
           </View>
@@ -216,12 +217,10 @@ export const RegisterScreen = (
       </View>
       <View style={styles.loginContainer}>
         <Text>
-          <Text style={styles.haveAccountText}>
-            {translate("translation:register:alreadyRegistered")}
-          </Text>
+          <Text style={styles.haveAccountText}>{alreadyRegistered}</Text>
           <Text> </Text>
           <Text style={styles.loginText} onPress={() => onLoginPressHandler()}>
-            {translate("translation:register:login")}
+            {login}
           </Text>
         </Text>
       </View>

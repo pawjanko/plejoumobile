@@ -9,12 +9,12 @@
   },
   "login": {
     "header": "Zaloguj się",
-    "forgotPassword": "Zapomniałeś hasło?",
+    "forgotPassword": "Zapomniałeś hasła?",
     "notRegistered": "Nie masz konta?",
     "register": "Zarejestruj się!"
   },
   "auth": {
-    "mail": "Email",
+    "mail": "Adres email",
     "mailPlaceholder": "Wpisz swój email",
     "password": "Hasło",
     "passwordPlaceholder": "Wpisz swoje hasło",
@@ -26,6 +26,11 @@
       "termsNeedToBeChecked": "Musisz zaakceptować regulamin",
       "emptyMessage": ""
     }
+  },
+  "forgotPassword": {
+    "header": "Zapomniałeś hasła?",
+    "resetPassword": "Zresetuj hasło",
+    "information": "Na podany adres email zostanie wysłany link resetujący twoje hasło"
   },
   "matchSearch": {
     "sort": {

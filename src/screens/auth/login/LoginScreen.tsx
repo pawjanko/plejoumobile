@@ -24,6 +24,11 @@ type LoginScreenProps = {
 };
 
 export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
+  const header = translate("translation:login:header");
+  const forgotPassword = translate("translation:login:forgotPassword");
+  const notRegistered = translate("translation:login:notRegistered");
+  const registered = translate("translation:login:register");
+
   const dispatch = useDispatch();
   const [email, setEmail] = useState<EmailInputValue>({
     value: "",
@@ -78,9 +83,7 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
       <View style={styles.mainCenteredContainer}>
         <View>
           <View style={styles.headerContainer}>
-            <Text style={styles.loginLabel}>
-              {translate("translation:login:header")}
-            </Text>
+            <Text style={styles.headerText}>{header}</Text>
           </View>
           <View style={styles.inputContainer}>
             <EmailInput
@@ -101,26 +104,24 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
             />
           </View>
           <View style={styles.buttonContainer}>
-            <FilledButton
-              title={translate("translation:login:header")}
-              onPress={onLoginButtonPressHandler}
-            />
+            <FilledButton title={header} onPress={onLoginButtonPressHandler} />
           </View>
           <View style={styles.forgottenPasswordContainer}>
-            <Text style={styles.forgottenPasswordLabel}>
-              {translate("translation:login:forgotPassword")}
+            <Text
+              style={styles.forgottenPasswordLabel}
+              onPress={() => props.navigation.navigate("ForgotPassword")}
+            >
+              {forgotPassword}
             </Text>
           </View>
         </View>
       </View>
       <View style={styles.registerContainer}>
         <Text>
-          <Text style={styles.noAccountText}>
-            {translate("translation:login:notRegistered")}
-          </Text>
+          <Text style={styles.noAccountText}>{notRegistered}</Text>
           <Text> </Text>
           <Text style={styles.registerText} onPress={() => onRegisterTap()}>
-            {translate("translation:login:register")}
+            {registered}
           </Text>
         </Text>
       </View>
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
   headerContainer: {
     marginBottom: 8,
   },
-  loginLabel: {
+  headerText: {
     fontSize: 23,
     fontFamily: "extraBold800",
     fontStyle: "normal",
@@ -172,7 +173,6 @@ const styles = StyleSheet.create({
   },
   forgottenPasswordContainer: {
     marginTop: 24,
-    flex: 1,
     justifyContent: "center",
     alignItems: "center",
   },
