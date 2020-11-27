@@ -9,7 +9,7 @@ import {
 import { useDispatch } from "react-redux";
 import { translate } from "../../services/translation/Translate";
 import { BACKGROUND, PRIMARY_TEXT } from "../../constants/colors";
-import { fetchUserMatches } from "../../store/actions/my-matches/matches";
+import { fetchUserMatches } from "../../store/actions/my-matches/my-matches";
 import { MyMatchesTopTabNavigator } from "../../navigations/MyMatchesTopTabNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { MyMatchesStackParamList } from "../../navigations/MyMatchesNavigator";
@@ -19,6 +19,7 @@ export type MyMatchesScreenNavigationProp = StackNavigationProp<
   "MyMatches"
 >;
 
+//TODO check if passing matches from here wouldn;t be a better idea (slightly slow component rendering)
 export const MyMatchesScreen = () => {
   const myMatchesHeader = translate("translation:myMatches:header");
 

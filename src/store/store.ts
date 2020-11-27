@@ -5,12 +5,14 @@ import { composeWithDevTools } from "redux-devtools-extension";
 import ReduxThunk from "redux-thunk";
 import matchDetailsReducer from "./reducers/match-details/match-details";
 import myMatchesReducer from "./reducers/my-matches/my-matches";
+import {userReducer} from "./reducers/user/user";
 
 const rootReducer = combineReducers({
   matches: matchesReducer,
   auth: authReducer,
   matchDetails: matchDetailsReducer,
-  myMatches: myMatchesReducer
+  myMatches: myMatchesReducer,
+  user: userReducer
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

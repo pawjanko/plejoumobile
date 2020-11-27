@@ -115,5 +115,16 @@
     "header": "Moje wydarzenia",
     "active": "Aktywne",
     "finished": "Zakończone"
+  },
+  "userProfile": {
+    "greatPerformance": "Super gra",
+    "teamPlayer": "Team player",
+    "didNotCome": "Nie przyszedł",
+    "didNotPay": "Nie zapłacił",
+    "wasLate": "Spóźnił się",
+    "wellPrepared": "Przygotowany",
+    "aboutMeHeader": "O mnie",
+    "aboutMePlaceholder": "Wpisz coś o sobię",
+    "errorHeadline": "Wystąpił błąd"
   }
 }

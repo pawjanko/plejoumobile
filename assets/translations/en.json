@@ -115,5 +115,16 @@
     "header": "My matches",
     "active": "Active",
     "finished": "Finished"
+  },
+  "userProfile": {
+    "greatPerformance": "Great performance",
+    "teamPlayer": "Team player",
+    "didNotCome": "Didn't come",
+    "didNotPay": "Didn't pay",
+    "wasLate": "Was late",
+    "wellPrepared": "Well prepared",
+    "aboutMeHeader": "About me",
+    "aboutMePlaceholder": "Write something about yourself",
+    "errorHeadline": "Error occurred"
   }
 }

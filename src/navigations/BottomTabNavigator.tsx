@@ -1,9 +1,9 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { SettingScreen } from "../screens/settings/SettingsScreen";
 import { Image, StyleSheet, View } from "react-native";
 import { MyMatchesNavigator } from "./MyMatchesNavigator";
 import { MatchSearchNavigator } from "./MatchSearchNavigator";
+import { UserNavigator } from "./UserNavigator";
 
 const Tab = createBottomTabNavigator();
 
@@ -18,7 +18,7 @@ export const BottomTabNavigator = () => {
           shadowRadius: 16,
           shadowBlur: -2,
           shadowOffset: 0,
-          elevation: 6,
+          elevation: 16,
           shadowOpacity: 0.5,
           borderTopWidth: 0,
         },
@@ -62,8 +62,8 @@ export const BottomTabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="Settings"
-        component={SettingScreen}
+        name="UserNavigator"
+        component={UserNavigator}
         options={{
           tabBarLabel: "Profile",
           tabBarIcon: ({ focused }) => (
