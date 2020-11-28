@@ -6,13 +6,14 @@ import {
   Text,
   View,
 } from "react-native";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { translate } from "../../services/translation/Translate";
 import { BACKGROUND, PRIMARY_TEXT } from "../../constants/colors";
 import { fetchUserMatches } from "../../store/actions/my-matches/my-matches";
 import { MyMatchesTopTabNavigator } from "../../navigations/MyMatchesTopTabNavigator";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { MyMatchesStackParamList } from "../../navigations/MyMatchesNavigator";
+import { RootState } from "../../store/store";
 
 export type MyMatchesScreenNavigationProp = StackNavigationProp<
   MyMatchesStackParamList,
@@ -23,12 +24,12 @@ export type MyMatchesScreenNavigationProp = StackNavigationProp<
 export const MyMatchesScreen = () => {
   const myMatchesHeader = translate("translation:myMatches:header");
 
+  const { userId } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const loadMatches = useCallback(async () => {
-    //TODO should be userId from authData
-    dispatch(fetchUserMatches("573e1fb3-c1bc-4567-8fcd-d10f8e369123"));
+    dispatch(fetchUserMatches(userId));
   }, [dispatch]);
 
   useEffect(() => {

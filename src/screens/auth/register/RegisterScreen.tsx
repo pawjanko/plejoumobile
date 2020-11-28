@@ -56,6 +56,7 @@ export const RegisterScreen = (
   const [email, setEmail] = useState<EmailInputValue>({
     value: "",
     isValid: true,
+    hasEditingEnded: false,
   });
   const [password, setPassword] = useState<PasswordInputValue>({
     value: "",

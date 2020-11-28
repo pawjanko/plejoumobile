@@ -126,5 +126,11 @@
     "aboutMeHeader": "About me",
     "aboutMePlaceholder": "Write something about yourself",
     "errorHeadline": "Error occurred"
+  },
+  "settings": {
+    "settings": "Settings",
+    "general": "General",
+    "resetPassword": "Reset password",
+    "logout": "Log out"
   }
 }

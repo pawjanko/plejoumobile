@@ -126,5 +126,11 @@
     "aboutMeHeader": "O mnie",
     "aboutMePlaceholder": "Wpisz coś o sobię",
     "errorHeadline": "Wystąpił błąd"
+  },
+  "settings": {
+    "settings": "Ustawienia",
+    "general": "Ogólne",
+    "resetPassword": "Zresetuj hasło",
+    "logout": "Wyloguj się"
   }
 }

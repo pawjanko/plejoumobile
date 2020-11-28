@@ -33,6 +33,7 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
   const [email, setEmail] = useState<EmailInputValue>({
     value: "",
     isValid: true,
+    hasEditingEnded: false,
   });
   const [password, setPassword] = useState<PasswordInputValue>({
     value: "",

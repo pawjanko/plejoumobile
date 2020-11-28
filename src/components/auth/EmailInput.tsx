@@ -6,6 +6,7 @@ import { View } from "react-native";
 export type EmailInputValue = {
   value: string;
   isValid: boolean;
+  hasEditingEnded: boolean;
 };
 
 type Props = {
@@ -35,12 +36,14 @@ export const EmailInput = (props: Props) => {
           props.onChangeText({
             value: value,
             isValid: true,
+            hasEditingEnded: false,
           });
         }}
         onEndEditing={() => {
           props.onChangeText({
             value: props.input.value,
             isValid: isEmailValid(props.input.value),
+            hasEditingEnded: true,
           });
         }}
         shouldBeMasked={false}

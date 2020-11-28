@@ -7,13 +7,14 @@ import {
   Text,
   View,
 } from "react-native";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { fetchUserMatches } from "../../store/actions/my-matches/my-matches";
 import { Match } from "../../model/match/Match";
 import { MatchCard } from "../match/MatchCard";
 import { translate } from "../../services/translation/Translate";
 import { BACKGROUND } from "../../constants/colors";
 import { MyMatchesScreenNavigationProp } from "../../screens/my-matches/MyMatchesScreen";
+import { RootState } from "../../store/store";
 
 export type Props = {
   navigation: MyMatchesScreenNavigationProp;
@@ -25,12 +26,13 @@ export type Props = {
 export const MyMatches = (props: Props) => {
   const refreshMessage = translate("translation:myMatches:refresh");
   const errorMessage = translate("translation:myMatches:errorHeadline");
+
+  const { userId } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   //TODO why is it here?
   const loadMatches = useCallback(async () => {
-    //TODO should be userId from authData
-    dispatch(fetchUserMatches("573e1fb3-c1bc-4567-8fcd-d10f8e369123"));
+    dispatch(fetchUserMatches(userId));
   }, [dispatch]);
 
   const pressItemHandler = (match: Match) => {
