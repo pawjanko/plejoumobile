@@ -32,6 +32,18 @@
     "resetPassword": "Reset your password",
     "information": "A link resetting your password will be sent to the given email address"
   },
+  "changePassword": {
+    "header": "Set new password",
+    "newPassword": "New password",
+    "repeatNewPassword": "Repeat new password",
+    "saveChanges": "Save changes",
+    "newPasswordPlaceholder": "Enter your new password",
+    "repeatNewPasswordPlaceholder": "Repeat your new password",
+    "inputErrors": {
+      "differentInputs": "Inputs must be identical",
+      "inputsAreEmpty": "Inputs can not be empty"
+    }
+  },
   "matchSearch": {
     "sort": {
       "distance": "Nearest",

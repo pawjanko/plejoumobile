@@ -32,6 +32,18 @@
     "resetPassword": "Zresetuj hasło",
     "information": "Na podany adres email zostanie wysłany link resetujący twoje hasło"
   },
+  "changePassword": {
+    "header": "Ustaw nowe hasło",
+    "newPassword": "Nowe hasło",
+    "repeatNewPassword": "Powtórz nowe hasło",
+    "saveChanges": "Zapisz zmiany",
+    "newPasswordPlaceholder": "Wpisz swoje nowe hasło",
+    "repeatNewPasswordPlaceholder": "Powtórz swoje nowe hasło",
+    "inputErrors": {
+      "differentInputs": "Wpisane wartości muszą być identyczne",
+      "inputsAreEmpty": "Wartości nie mogą być puste"
+    }
+  },
   "matchSearch": {
     "sort": {
       "distance": "Najbliższy",

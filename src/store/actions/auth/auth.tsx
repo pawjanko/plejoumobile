@@ -1,4 +1,6 @@
 import {
+  CHANGE_PASSWORD,
+  CHANGE_PASSWORD_FAILED,
   EMPTY_STORAGE,
   FETCH_TOKENS_FROM_STORAGE,
   LOGIN_USER,
@@ -13,18 +15,14 @@ import {
   STORE_TOKENS,
   STORED_TOKENS_EXPIRED,
 } from "../../types/auth/auth";
-import {
-  createUser,
-  getTokens,
-  refreshToken,
-  resetPassword,
-} from "../../../transport/api/authApi";
-import { store } from "../../store";
+import {changePassword, createUser, getTokens, refreshToken, resetPassword,} from "../../../transport/api/authApi";
+import {store} from "../../store";
 import AsyncStorage from "@react-native-community/async-storage";
-import { CreateUserDto } from "../../../transport/dtos/CreateUserDto";
-import { getUserId } from "../../../util/jwt";
-import { PasswordChangeLinkRequestDto } from "../../../transport/dtos/PasswordChangeLinkRequestDto";
-import { YellowBox } from "react-native";
+import {CreateUserDto} from "../../../transport/dtos/CreateUserDto";
+import {getUserId} from "../../../util/jwt";
+import {PasswordChangeLinkRequestDto} from "../../../transport/dtos/PasswordChangeLinkRequestDto";
+import {YellowBox} from "react-native";
+import {ChangePasswordDto} from "../../../transport/dtos/ChangePasswordDto";
 
 export const registerUser = (dto: CreateUserDto) => {
   return async (dispatch: any) => {
@@ -169,6 +167,22 @@ export const forgotPassword = (dto: PasswordChangeLinkRequestDto) => {
       }
     } catch (e) {
       dispatch({ type: RESET_PASSWORD_FAILED });
+      console.log(e);
+    }
+  };
+};
+
+export const setNewPassword = (dto: ChangePasswordDto) => {
+  return async (dispatch: any) => {
+    dispatch({ type: CHANGE_PASSWORD });
+    try {
+      let response = await changePassword(dto);
+
+      if (response.status !== 200) {
+        throw new Error("Not a valid response");
+      }
+    } catch (e) {
+      dispatch({ type: CHANGE_PASSWORD_FAILED });
       console.log(e);
     }
   };

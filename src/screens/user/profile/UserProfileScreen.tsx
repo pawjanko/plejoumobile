@@ -9,15 +9,15 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { INDICATOR, PRIMARY_TEXT, RED, WHITE } from "../../constants/colors";
+import { INDICATOR, PRIMARY_TEXT, RED, WHITE } from "../../../constants/colors";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { UserStackParamList } from "../../navigations/UserNavigator";
-import { translate } from "../../services/translation/Translate";
-import { RatesComponent } from "../../components/user/RatesComponent";
+import { UserStackParamList } from "../../../navigations/UserNavigator";
+import { translate } from "../../../services/translation/Translate";
+import { RatesComponent } from "../../../components/user/RatesComponent";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchUser } from "../../store/actions/user/user";
-import { RootState } from "../../store/store";
-import { DescriptionInput } from "../../components/user/DescriptionInput";
+import { fetchUser } from "../../../store/actions/user/user";
+import { RootState } from "../../../store/store";
+import { DescriptionInput } from "../../../components/user/DescriptionInput";
 
 type UserProfileNavigationProps = StackNavigationProp<
   UserStackParamList,
@@ -27,6 +27,7 @@ type UserProfileNavigationProps = StackNavigationProp<
 type Props = {
   navigation: UserProfileNavigationProps;
 };
+
 export const UserProfileScreen = ({ navigation }: Props) => {
   const errorHeadline = translate("translation:userProfile:errorHeadline");
 
@@ -73,14 +74,14 @@ export const UserProfileScreen = ({ navigation }: Props) => {
         >
           <Image
             style={styles.icon}
-            source={require("../../../assets/icons/settings/settings.png")}
+            source={require("../../../../assets/icons/settings/settings.png")}
           />
         </TouchableOpacity>
         {/*TODO add feature responsible for adding a photo. e.g. Avatar + Accessory. Investigate problem with flickering*/}
         <View style={styles.avatarContainer}>
           <Image
             style={styles.avatar}
-            source={require("../../../assets/icons/avatar/avatar.png")}
+            source={require("../../../../assets/icons/avatar/avatar.png")}
           />
         </View>
         <View style={styles.headerContainer}>

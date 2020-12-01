@@ -13,6 +13,8 @@ type Props = {
   input: PasswordInputValue;
   validate: boolean;
   onChangeText: (value: PasswordInputValue) => void;
+  inputHeader: string;
+  inputPlaceholder: string;
 };
 
 type ValidationResult = {
@@ -45,8 +47,8 @@ export const PasswordInput = (props: Props) => {
   return (
     <View>
       <Input
-        label={translate("translation:auth:password")}
-        placeholder={translate("translation:auth:passwordPlaceholder")}
+        label={props.inputHeader}
+        placeholder={props.inputPlaceholder}
         value={props.input.value}
         errorCaption={
           props.validate && !props.input.isValid

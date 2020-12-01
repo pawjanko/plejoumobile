@@ -1,16 +1,30 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { INDICATOR, PRIMARY_TEXT, RED, WHITE } from "../../constants/colors";
-import { EmailInput, EmailInputValue } from "../../components/auth/EmailInput";
+import { INDICATOR, PRIMARY_TEXT, RED, WHITE } from "../../../constants/colors";
+import {
+  EmailInput,
+  EmailInputValue,
+} from "../../../components/auth/EmailInput";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../../store/store";
-import { translate } from "../../services/translation/Translate";
-import { UnfilledButton } from "../../components/ui/UnfilledButton";
-import { ModifyUserDto } from "../../transport/dtos/ModifyUserDto";
-import { changeUser } from "../../store/actions/user/user";
-import { logout } from "../../store/actions/auth/auth";
+import { RootState } from "../../../store/store";
+import { translate } from "../../../services/translation/Translate";
+import { UnfilledButton } from "../../../components/ui/UnfilledButton";
+import { ModifyUserDto } from "../../../transport/dtos/ModifyUserDto";
+import { changeUser } from "../../../store/actions/user/user";
+import { logout } from "../../../store/actions/auth/auth";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { UserStackParamList } from "../../../navigations/UserNavigator";
 
-export const SettingsScreen = () => {
+type SettingsNavigationProps = StackNavigationProp<
+  UserStackParamList,
+  "Settings"
+>;
+
+type Props = {
+  navigation: SettingsNavigationProps;
+};
+
+export const SettingsScreen = ({ navigation }: Props) => {
   const settings = translate("translation:settings:settings");
   const general = translate("translation:settings:general");
   const resetPassword = translate("translation:settings:resetPassword");
@@ -59,7 +73,12 @@ export const SettingsScreen = () => {
         />
       </View>
       <View style={styles.resetPasswordContainer}>
-        <Text style={styles.resetPasswordLabel} onPress={() => {}}>
+        <Text
+          style={styles.resetPasswordLabel}
+          onPress={() => {
+            navigation.navigate("ChangePassword");
+          }}
+        >
           {resetPassword}
         </Text>
       </View>

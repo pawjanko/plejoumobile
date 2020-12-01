@@ -9,7 +9,7 @@ import {
 import {
   PasswordInput,
   PasswordInputValue,
-} from "../../../components/auth/PasswrodInput";
+} from "../../../components/auth/PasswordInput";
 import { FilledButton } from "../../../components/ui/FilledButton";
 import { PRIMARY_TEXT, RED, WHITE } from "../../../constants/colors";
 import { StackParamList } from "../../../navigations/AuthNavigator";
@@ -28,6 +28,10 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
   const forgotPassword = translate("translation:login:forgotPassword");
   const notRegistered = translate("translation:login:notRegistered");
   const registered = translate("translation:login:register");
+  const passwordInputHeader = translate("translation:auth:password");
+  const passwordInputPlaceholder = translate(
+    "translation:auth:passwordPlaceholder"
+  );
 
   const dispatch = useDispatch();
   const [email, setEmail] = useState<EmailInputValue>({
@@ -102,6 +106,8 @@ export const LoginScreen = (props: LoginScreenProps): React.ReactElement => {
               onChangeText={(value) => {
                 setPassword(value);
               }}
+              inputHeader={passwordInputHeader}
+              inputPlaceholder={passwordInputPlaceholder}
             />
           </View>
           <View style={styles.buttonContainer}>

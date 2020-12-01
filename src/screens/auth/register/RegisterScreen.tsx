@@ -16,7 +16,7 @@ import {
 import {
   PasswordInput,
   PasswordInputValue,
-} from "../../../components/auth/PasswrodInput";
+} from "../../../components/auth/PasswordInput";
 import { NameInput, NameInputValue } from "../../../components/auth/NameInput";
 import {
   BLUE,
@@ -47,6 +47,10 @@ export const RegisterScreen = (
   const header = translate("translation:register:header");
   const alreadyRegistered = translate("translation:register:alreadyRegistered");
   const login = translate("translation:register:login");
+  const passwordInputHeader = translate("translation:auth:password");
+  const passwordInputPlaceholder = translate(
+    "translation:auth:passwordPlaceholder"
+  );
 
   const dispatch = useDispatch();
   const [name, setName] = useState<NameInputValue>({
@@ -181,6 +185,8 @@ export const RegisterScreen = (
               onChangeText={(value) => {
                 setPassword(value);
               }}
+              inputHeader={passwordInputHeader}
+              inputPlaceholder={passwordInputPlaceholder}
             />
           </View>
           <CheckBox
