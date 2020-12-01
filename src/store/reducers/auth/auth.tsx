@@ -2,6 +2,7 @@ import {
   AuthActionTypes,
   AuthsState,
   EMPTY_STORAGE,
+  LOGOUT,
   STORE_TOKENS,
   STORED_TOKENS_EXPIRED,
 } from "../../types/auth/auth";
@@ -36,6 +37,8 @@ const authReducer = (
         ...state,
         isFetchingTokenFromStorage: action.isFetchingTokenFromStorage,
       };
+    case LOGOUT:
+      return initialState;
     default:
       return state;
   }

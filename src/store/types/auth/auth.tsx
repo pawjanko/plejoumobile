@@ -18,6 +18,7 @@ export const EMPTY_STORAGE = "EMPTY_STORAGE";
 export const STORED_TOKENS_EXPIRED = "STORED_TOKENS_EXPIRED";
 export const RESET_PASSWORD = "RESET_PASSWORD";
 export const RESET_PASSWORD_FAILED = "RESET_PASSWORD_FAILED";
+export const LOGOUT = "LOGOUT";
 
 interface OBTAIN_TOKENS {
   type: typeof OBTAIN_TOKENS;
@@ -72,6 +73,10 @@ interface RESET_PASSWORD_FAILED {
   type: typeof RESET_PASSWORD_FAILED;
 }
 
+interface LOGOUT {
+  type: typeof LOGOUT;
+}
+
 export type AuthActionTypes =
   | STORE_TOKENS
   | REFRESH_TOKENS
@@ -84,4 +89,5 @@ export type AuthActionTypes =
   | EMPTY_STORAGE
   | STORED_TOKENS_EXPIRED
   | RESET_PASSWORD
-  | RESET_PASSWORD_FAILED;
+  | RESET_PASSWORD_FAILED
+  | LOGOUT;

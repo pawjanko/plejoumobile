@@ -2,24 +2,29 @@ import {
   EMPTY_STORAGE,
   FETCH_TOKENS_FROM_STORAGE,
   LOGIN_USER,
+  LOGOUT,
   OBTAIN_TOKENS,
   OBTAIN_TOKENS_FAILED,
   REFRESH_TOKENS,
   REGISTER_USER,
-  REGISTER_USER_FAILED, RESET_PASSWORD, RESET_PASSWORD_FAILED,
+  REGISTER_USER_FAILED,
+  RESET_PASSWORD,
+  RESET_PASSWORD_FAILED,
   STORE_TOKENS,
   STORED_TOKENS_EXPIRED,
 } from "../../types/auth/auth";
 import {
   createUser,
   getTokens,
-  refreshToken, resetPassword,
+  refreshToken,
+  resetPassword,
 } from "../../../transport/api/authApi";
 import { store } from "../../store";
 import AsyncStorage from "@react-native-community/async-storage";
 import { CreateUserDto } from "../../../transport/dtos/CreateUserDto";
 import { getUserId } from "../../../util/jwt";
-import {PasswordChangeLinkRequestDto} from "../../../transport/dtos/PasswordChangeLinkRequestDto";
+import { PasswordChangeLinkRequestDto } from "../../../transport/dtos/PasswordChangeLinkRequestDto";
+import { YellowBox } from "react-native";
 
 export const registerUser = (dto: CreateUserDto) => {
   return async (dispatch: any) => {
@@ -76,6 +81,7 @@ export const obtainTokens = (email: string, password: string) => {
           false
         )
       );
+      dispatch(setLogoutTimer(responseData.refresh_expires_in));
     } catch (e) {
       dispatch({ type: OBTAIN_TOKENS_FAILED });
       console.log(e);
@@ -110,34 +116,10 @@ export const getRefreshedAccessToken = async (tokenToRefresh: string) => {
     )
   );
 
-  return Promise.resolve(responseData.access_token);
-};
+  // @ts-ignore
+  store.dispatch(setLogoutTimer(responseData.refresh_expires_in));
 
-const authenticate = (
-  token: string,
-  refreshToken: string,
-  tokenExpirationDate: Date,
-  refreshTokenExpirationDate: Date,
-  isFetchingTokenFromStorage: boolean
-) => {
-  return async (dispatch: any) => {
-    try {
-      dispatch({
-        type: STORE_TOKENS,
-        userId: getUserId(token),
-        tokens: {
-          accessToken: token,
-          refreshToken: refreshToken,
-          lastUpdate: Date.now(),
-          accessTokenExpiresIn: tokenExpirationDate,
-          refreshTokenExpiresIn: refreshTokenExpirationDate,
-        },
-        isFetchingTokenFromStorage: isFetchingTokenFromStorage,
-      });
-    } catch (e) {
-      console.log(e);
-    }
-  };
+  return Promise.resolve(responseData.access_token);
 };
 
 export const emptyStorage = () => {
@@ -176,8 +158,55 @@ export const fetchTokensFromStorage = () => {
   };
 };
 
-const convertMsToDate = (milliseconds: string) => {
-  return new Date(new Date().getTime() + parseInt(milliseconds) * 1000);
+export const forgotPassword = (dto: PasswordChangeLinkRequestDto) => {
+  return async (dispatch: any) => {
+    dispatch({ type: RESET_PASSWORD });
+    try {
+      let response = await resetPassword(dto);
+
+      if (response.status !== 201) {
+        throw new Error("Not a valid response");
+      }
+    } catch (e) {
+      dispatch({ type: RESET_PASSWORD_FAILED });
+      console.log(e);
+    }
+  };
+};
+
+export const logout = () => {
+  return async (dispatch: any) => {
+    clearLogoutTimer();
+    await AsyncStorage.removeItem("authData");
+    dispatch({ type: LOGOUT });
+  };
+};
+
+const authenticate = (
+  token: string,
+  refreshToken: string,
+  tokenExpirationDate: Date,
+  refreshTokenExpirationDate: Date,
+  isFetchingTokenFromStorage: boolean
+) => {
+  return async (dispatch: any) => {
+    try {
+      dispatch({
+        type: STORE_TOKENS,
+        userId: getUserId(token),
+        tokens: {
+          accessToken: token,
+          refreshToken: refreshToken,
+          lastUpdate: Date.now(),
+          accessTokenExpiresIn: tokenExpirationDate,
+          refreshTokenExpiresIn: refreshTokenExpirationDate,
+        },
+        isFetchingTokenFromStorage: isFetchingTokenFromStorage,
+      });
+    } catch (e) {
+      console.log(e);
+    }
+  };
 };
 
 const saveAuthDataToStorage = (
@@ -193,18 +222,24 @@ const saveAuthDataToStorage = (
   );
 };
 
-export const forgotPassword = (dto: PasswordChangeLinkRequestDto) => {
-  return async (dispatch: any) => {
-    dispatch({ type: RESET_PASSWORD });
-    try {
-      let response = await resetPassword(dto);
+const convertMsToDate = (milliseconds: string) => {
+  return new Date(new Date().getTime() + parseInt(milliseconds) * 1000);
+};
 
-      if (response.status !== 201) {
-        throw new Error("Not a valid response");
-      }
-    } catch (e) {
-      dispatch({ type: RESET_PASSWORD_FAILED });
-      console.log(e);
-    }
+YellowBox.ignoreWarnings(["Setting a timer"]); //https://github.com/facebook/react-native/issues/12981#issuecomment-652745831
+
+let timer: any;
+const setLogoutTimer = (expirationTime: number) => {
+  return (dispatch: any) => {
+    const expirationTimeInSeconds = expirationTime * 1000;
+    timer = setTimeout(() => {
+      dispatch(logout());
+    }, expirationTimeInSeconds);
   };
+};
+
+const clearLogoutTimer = () => {
+  if (timer) {
+    clearTimeout(timer);
+  }
 };

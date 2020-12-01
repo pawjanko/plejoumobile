@@ -8,12 +8,13 @@ import { translate } from "../../services/translation/Translate";
 import { UnfilledButton } from "../../components/ui/UnfilledButton";
 import { ModifyUserDto } from "../../transport/dtos/ModifyUserDto";
 import { changeUser } from "../../store/actions/user/user";
+import { logout } from "../../store/actions/auth/auth";
 
 export const SettingsScreen = () => {
   const settings = translate("translation:settings:settings");
   const general = translate("translation:settings:general");
   const resetPassword = translate("translation:settings:resetPassword");
-  const logout = translate("translation:settings:logout");
+  const logoutTitle = translate("translation:settings:logout");
 
   const { user } = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
@@ -35,6 +36,10 @@ export const SettingsScreen = () => {
       }
     }
   }, [email.hasEditingEnded]);
+
+  const logoutHandler = () => {
+    dispatch(logout());
+  };
 
   return (
     <View style={styles.screen}>
@@ -60,7 +65,7 @@ export const SettingsScreen = () => {
       </View>
       <View style={styles.border} />
       <View style={styles.logoutButtonContainer}>
-        <UnfilledButton title={logout} onPress={() => {}} />
+        <UnfilledButton title={logoutTitle} onPress={logoutHandler} />
       </View>
     </View>
   );

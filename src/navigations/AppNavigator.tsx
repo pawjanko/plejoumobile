@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import { NavigationContainer } from "@react-navigation/native";
 import { AuthNavigator } from "./AuthNavigator";
 import AsyncStorage from "@react-native-community/async-storage";
 import { SplashScreen } from "../screens/splash/SplashScreen";
@@ -20,6 +19,7 @@ export const AppNavigator = () => {
   const isFetchingTokenFromStorage = useSelector(
     (state: RootState) => state.auth.isFetchingTokenFromStorage
   );
+
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -48,15 +48,10 @@ export const AppNavigator = () => {
     tryLogin().catch((reason) =>
       console.log("Reason returned when trying to login " + reason)
     );
-  }, [dispatch]);
+  }, [dispatch, isFetchingTokenFromStorage]);
 
   if (isFetchingTokenFromStorage) {
     return <SplashScreen />;
   }
-  return (
-    <NavigationContainer>
-      {hasValidAccessToken && <BottomTabNavigator />}
-      {!hasValidAccessToken && <AuthNavigator />}
-    </NavigationContainer>
-  );
+  return hasValidAccessToken ? <BottomTabNavigator /> : <AuthNavigator />;
 };

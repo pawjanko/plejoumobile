@@ -9,6 +9,7 @@ import { store } from "./src/store/store";
 import createAuthRefreshInterceptor from "axios-auth-refresh";
 import axios from "axios";
 import { refreshTokenAuthLogic } from "./src/transport/interceptors/authInterceptors";
+import { NavigationContainer } from "@react-navigation/native";
 
 createAuthRefreshInterceptor(axios, refreshTokenAuthLogic);
 
@@ -38,7 +39,9 @@ export default () => {
     <>
       <I18nextProvider i18n={i18next}>
         <Provider store={store}>
-          <AppNavigator />
+          <NavigationContainer>
+            <AppNavigator />
+          </NavigationContainer>
         </Provider>
       </I18nextProvider>
     </>
